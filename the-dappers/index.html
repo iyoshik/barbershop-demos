@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=2027-17">
+  <link rel="stylesheet" href="styles.css?v=2027-18">
 </head>
 <body>
   <div class="page">
@@ -52,132 +52,12 @@
           <span class="page-title-line page-title-line--the">THE</span>
           <span class="page-title-line page-title-line--brand">DAPPERS</span>
         </h1>
-        <p class="page-lead">Оберіть пакет послуг, додайте побажання та зручний спосіб отримання — картка сертифіката оновиться миттєво й акуратно запакується у фірмовий конверт.</p>
+        <p class="page-lead">Оберіть пакет послуг, заповніть побажання та зручний спосіб отримання — після перевірки готового сертифіката ми запакуємо його у фірмовий конверт.</p>
       </section>
 
-      <!-- Live Certificate Preview (IMG_2886.png / ref_05 Reference Edition) -->
-      <section class="preview-section" aria-label="Живий макет подарункового сертифіката">
-        <div class="plaque-shell plaque-shell--cert">
-          <!-- Full Corner-Anchored Photorealistic Garland Over Certificate Corners -->
-          <div class="garland-rig garland-rig--cert" data-garland="cert" aria-hidden="true">
-            <img class="garland-rope-img" src="assets/decor/rope_pine_arch.png" alt="" width="912" height="396" decoding="async">
-          </div>
-
-          <article id="printable-certificate" class="framed-block cert-card" aria-live="polite">
-            <!-- Volumetric green pine sprigs tucked cleanly inside bottom corners (IMG_2886 reference) -->
-            <img class="cert-bottom-pine cert-bottom-pine--bl" src="assets/decor/pine_sprig_l.png" alt="" width="199" height="84" aria-hidden="true" decoding="async">
-            <img class="cert-bottom-pine cert-bottom-pine--br" src="assets/decor/pine_sprig_r.png" alt="" width="200" height="95" aria-hidden="true" decoding="async">
-
-            <div class="cert-inner">
-              <!-- Classic Poster Brand Emblem (fix_ref_02_certificate_poster_target / ref_05) -->
-              <div class="cert-header-centered">
-                <div class="cert-brand">
-                  <img
-                    id="cert-logo-img"
-                    class="cert-logo-img"
-                    src="assets/decor/emblem_the_dappers_2027.png"
-                    width="640"
-                    height="483"
-                    alt="THE DAPPERS — New Year 2027 Special Edition Barbershop"
-                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='assets/logo_the_dappers_transparent.png';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.classList.add('is-screen-blend');this.src='assets/logo_the_dappers.jpg';}else{this.hidden=true;var fb=document.getElementById('cert-logo-fallback');if(fb)fb.hidden=false;}"
-                  >
-                  <div id="cert-logo-fallback" class="cert-logo-fallback" hidden>
-                    <span class="cert-logo-name">THE DAPPERS</span>
-                    <span class="cert-logo-sep" aria-hidden="true">•</span>
-                    <span class="cert-logo-est">EST. 2025</span>
-                  </div>
-                </div>
-                <h2 id="cert-doc-title" class="cert-doc-title">ПОДАРУНКОВИЙ СЕРТИФІКАТ</h2>
-                <p id="cert-doc-subtitle" class="cert-doc-subtitle">НА ПОСЛУГИ БАРБЕРШОПУ</p>
-              </div>
-
-              <!-- Clean Printable Certificate Fields (ZERO technical delivery/contact data!) -->
-              <div class="cert-structured-grid">
-                <dl class="cert-fields">
-                  <div class="cert-field-row">
-                    <dt>Для кого:</dt>
-                    <dd id="cert-recipient-value" class="is-empty">—</dd>
-                  </div>
-                  <div class="cert-field-row">
-                    <dt>Пакет:</dt>
-                    <dd id="cert-package-name">Стрижка комплексна</dd>
-                  </div>
-                  <div class="cert-field-row">
-                    <dt>Сума / номінал:</dt>
-                    <dd id="cert-package-price" class="is-gold">800–1 100 грн</dd>
-                  </div>
-                  <div class="cert-field-row" id="cert-sender-row" hidden>
-                    <dt>Від кого:</dt>
-                    <dd id="cert-sender-value" class="is-empty">—</dd>
-                  </div>
-                  <div class="cert-field-row cert-field-row--meta">
-                    <dt>Дата видачі:</dt>
-                    <dd><span id="cert-issue-date">17.12.2026</span> · <span id="cert-serial">№ 2027-017</span></dd>
-                  </div>
-                </dl>
-              </div>
-
-              <!-- Holiday Plaque & Wish -->
-              <div class="cert-wish-plaque">
-                <span class="cert-wish-plaque-tag">З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027</span>
-                <p id="cert-wish-preview" class="cert-wish-preview">«З Новим роком 2027!»</p>
-              </div>
-
-              <!-- Built-In Barbershop Contact Block + Scannable Branded QR Codes -->
-              <div class="cert-mini-vcard">
-                <div class="cert-mini-vcard-head">THE DAPPERS BARBERSHOP · ДНІПРО</div>
-                <div class="cert-mini-vcard-lines">
-                  <span id="cert-vcard-address">Дніпро, вул. Короленка, 2К, ЖК «MOZART», 2-й поверх</span>
-                  <span id="cert-vcard-meta">Пн–Нд 10:00–21:00</span>
-                </div>
-                <div class="cert-qr-strip">
-                  <a id="cert-qr-booking-link" class="qr-card" href="https://dappers.altegio.me" target="_blank" rel="noopener noreferrer">
-                    <img id="qr-booking-img" class="qr-img" src="assets/decor/qr_booking.png" alt="QR онлайн-запис" width="186" height="186" decoding="async">
-                    <span class="qr-caption">Онлайн-запис</span>
-                    <span class="qr-sub">dappers.altegio.me &#8599;</span>
-                  </a>
-                  <a id="cert-qr-tg-link" class="qr-card" href="https://t.me/Vl_Yosh" target="_blank" rel="noopener noreferrer">
-                    <img id="qr-tg-img" class="qr-img" src="assets/decor/qr_tg_test.png" alt="QR Telegram" width="186" height="186" decoding="async">
-                    <span class="qr-caption">Telegram</span>
-                    <span id="cert-qr-tg-handle" class="qr-sub">@Vl_Yosh &#8599;</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- Hidden Admin-Only Print / PNG Export + Certificate Registry (revealed only in Admin Mode) -->
-        <div id="admin-cert-bar" class="admin-panel" hidden aria-label="Панель адміністратора">
-          <div class="admin-panel-head">
-            <span class="admin-panel-label">Режим адміністратора · Видача та реєстр</span>
-            <button id="admin-exit-btn" class="admin-exit-btn" type="button">Сховати</button>
-          </div>
-          <div class="cert-quick-actions">
-            <button id="quick-print-btn" class="btn-chip" type="button">Друкувати / PDF</button>
-            <button id="quick-png-btn" class="btn-chip btn-chip--gold" type="button">Зберегти PNG</button>
-          </div>
-
-          <div class="admin-registry" id="admin-registry-block">
-            <div class="admin-registry-head">
-              <span class="admin-registry-title">Журнал сертифікатів</span>
-              <span id="admin-registry-count" class="admin-registry-count">0 записів</span>
-            </div>
-            <div id="admin-registry-list" class="admin-registry-list">
-              <!-- Rendered by app.js -->
-            </div>
-            <div class="admin-registry-actions">
-              <button id="registry-export-csv-btn" class="btn-chip btn-chip--sm" type="button">Експорт CSV</button>
-              <button id="registry-export-json-btn" class="btn-chip btn-chip--sm btn-chip--gold" type="button">Експорт JSON</button>
-              <button id="registry-clear-btn" class="btn-chip btn-chip--sm btn-chip--muted" type="button">Очистити</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Package Selection Panel (3 service packages) -->
+      <!-- Step 1: Package Selection Panel (3 service packages) -->
       <!-- TODO: обсудить с руководством акцию -10% на бронь января -->
-      <div class="plaque-shell">
+      <div id="form-start" class="plaque-shell">
         <div class="garland-rig garland-rig--panel" data-garland="panel-1" aria-hidden="true">
           <img class="garland-rope-img" src="assets/decor/rope_pine_arch.png" alt="" width="912" height="396" loading="lazy" decoding="async">
         </div>
@@ -197,7 +77,7 @@
         </section>
       </div>
 
-      <!-- Certificate Personalization & Delivery Dropdown Panel -->
+      <!-- Step 1b: Certificate Personalization & Delivery Dropdown Panel -->
       <div class="plaque-shell">
         <div class="garland-rig garland-rig--panel" data-garland="panel-2" aria-hidden="true">
           <img class="garland-rope-img" src="assets/decor/rope_pine_arch.png" alt="" width="912" height="396" loading="lazy" decoding="async">
@@ -206,7 +86,7 @@
         <section class="framed-block panel panel--details" aria-label="Оформлення та спосіб отримання">
           <div class="panel-inner">
             <div class="panel-header">
-              <h2 class="panel-heading">Оформлення сертифіката</h2>
+              <h2 class="panel-heading">Заповніть сертифікат</h2>
             </div>
 
             <div class="control-grid">
@@ -284,18 +164,155 @@
 
             <div class="cta-block">
               <button
-                id="pack-cta"
+                id="review-cta"
                 class="btn-primary"
                 type="button"
               >
-                <span id="pack-cta-text">Оформити та упакувати сертифікат</span>
+                <span id="review-cta-text">Перевірити сертифікат</span>
                 <span class="btn-arrow" aria-hidden="true">&#8594;</span>
               </button>
-              <p id="cta-helper" class="cta-helper">Подарунковий сертифікат акуратно запакується у фірмовий конверт</p>
+              <p id="cta-helper" class="cta-helper">Спочатку покажемо готовий сертифікат для перевірки, потім упакуємо у конверт</p>
             </div>
           </div>
         </section>
       </div>
+
+      <!-- Step 2: Filled Certificate Review (HIDDEN until user clicks "Перевірити сертифікат" — no empty cert on initial load!) -->
+      <section id="certificate-review-section" class="preview-section review-section" hidden aria-label="Перевірка заповненого сертифіката">
+        <div class="review-intro">
+          <span class="review-kicker">КРОК 2 · ПЕРЕВІРКА ДАНИХ</span>
+          <h2 class="review-title">Перевірте ваш сертифікат</h2>
+          <p class="review-lead">Переконайтеся, що всі дані зазначено вірно. Якщо все підходить — натисніть «Підтверджую» для упаковки у конверт.</p>
+        </div>
+
+        <div class="plaque-shell plaque-shell--cert">
+          <!-- Full Corner-Anchored Photorealistic Garland Over Certificate Corners -->
+          <div class="garland-rig garland-rig--cert" data-garland="cert" aria-hidden="true">
+            <img class="garland-rope-img" src="assets/decor/rope_pine_arch.png" alt="" width="912" height="396" decoding="async">
+          </div>
+
+          <article id="printable-certificate" class="framed-block cert-card" aria-live="polite">
+            <!-- Volumetric green pine sprigs tucked cleanly inside bottom corners -->
+            <img class="cert-bottom-pine cert-bottom-pine--bl" src="assets/decor/pine_sprig_l.png" alt="" width="199" height="84" aria-hidden="true" decoding="async">
+            <img class="cert-bottom-pine cert-bottom-pine--br" src="assets/decor/pine_sprig_r.png" alt="" width="200" height="95" aria-hidden="true" decoding="async">
+
+            <div class="cert-inner">
+              <!-- Classic Poster Brand Emblem -->
+              <div class="cert-header-centered">
+                <div class="cert-brand">
+                  <img
+                    id="cert-logo-img"
+                    class="cert-logo-img"
+                    src="assets/decor/emblem_the_dappers_2027.png"
+                    width="640"
+                    height="483"
+                    alt="THE DAPPERS — New Year 2027 Special Edition Barbershop"
+                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='assets/logo_the_dappers_transparent.png';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.classList.add('is-screen-blend');this.src='assets/logo_the_dappers.jpg';}else{this.hidden=true;var fb=document.getElementById('cert-logo-fallback');if(fb)fb.hidden=false;}"
+                  >
+                  <div id="cert-logo-fallback" class="cert-logo-fallback" hidden>
+                    <span class="cert-logo-name">THE DAPPERS</span>
+                    <span class="cert-logo-sep" aria-hidden="true">•</span>
+                    <span class="cert-logo-est">EST. 2025</span>
+                  </div>
+                </div>
+                <h2 id="cert-doc-title" class="cert-doc-title">ПОДАРУНКОВИЙ СЕРТИФІКАТ</h2>
+                <p id="cert-doc-subtitle" class="cert-doc-subtitle">НА ПОСЛУГИ БАРБЕРШОПУ</p>
+              </div>
+
+              <!-- Clean Printable Certificate Fields (ZERO technical delivery/contact data!) -->
+              <div class="cert-structured-grid">
+                <dl class="cert-fields">
+                  <div class="cert-field-row">
+                    <dt>Для кого:</dt>
+                    <dd id="cert-recipient-value" class="is-empty">—</dd>
+                  </div>
+                  <div class="cert-field-row">
+                    <dt>Пакет:</dt>
+                    <dd id="cert-package-name">Стрижка комплексна</dd>
+                  </div>
+                  <div class="cert-field-row">
+                    <dt>Сума / номінал:</dt>
+                    <dd id="cert-package-price" class="is-gold">800–1 100 грн</dd>
+                  </div>
+                  <div class="cert-field-row" id="cert-sender-row" hidden>
+                    <dt>Від кого:</dt>
+                    <dd id="cert-sender-value" class="is-empty">—</dd>
+                  </div>
+                  <div class="cert-field-row cert-field-row--meta">
+                    <dt>Дата видачі:</dt>
+                    <dd><span id="cert-issue-date">17.12.2026</span> · <span id="cert-serial">№ 2027-017</span></dd>
+                  </div>
+                </dl>
+              </div>
+
+              <!-- Holiday Plaque & Wish -->
+              <div class="cert-wish-plaque">
+                <span class="cert-wish-plaque-tag">З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027</span>
+                <p id="cert-wish-preview" class="cert-wish-preview">«З Новим роком 2027!»</p>
+              </div>
+
+              <!-- Built-In Barbershop Contact Block + Scannable Branded QR Codes -->
+              <div class="cert-mini-vcard">
+                <div class="cert-mini-vcard-head">THE DAPPERS BARBERSHOP · ДНІПРО</div>
+                <div class="cert-mini-vcard-lines">
+                  <span id="cert-vcard-address">Дніпро, вул. Короленка, 2К, ЖК «MOZART», 2-й поверх</span>
+                  <span id="cert-vcard-meta">Пн–Нд 10:00–21:00</span>
+                </div>
+                <div class="cert-qr-strip">
+                  <a id="cert-qr-booking-link" class="qr-card" href="https://dappers.altegio.me" target="_blank" rel="noopener noreferrer">
+                    <img id="qr-booking-img" class="qr-img" src="assets/decor/qr_booking.png" alt="QR онлайн-запис" width="186" height="186" decoding="async">
+                    <span class="qr-caption">Онлайн-запис</span>
+                    <span class="qr-sub">dappers.altegio.me &#8599;</span>
+                  </a>
+                  <a id="cert-qr-tg-link" class="qr-card" href="https://t.me/Vl_Yosh" target="_blank" rel="noopener noreferrer">
+                    <img id="qr-tg-img" class="qr-img" src="assets/decor/qr_tg_test.png" alt="QR Telegram" width="186" height="186" decoding="async">
+                    <span class="qr-caption">Telegram</span>
+                    <span id="cert-qr-tg-handle" class="qr-sub">@Vl_Yosh &#8599;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Review Confirmation Actions: Confirm -> Envelope Ceremony OR Return to Edit -->
+        <div class="review-actions">
+          <button id="confirm-pack-btn" class="btn-primary" type="button">
+            <span>Підтверджую</span>
+            <span class="btn-arrow" aria-hidden="true">&#10003;</span>
+          </button>
+          <button id="review-edit-btn" class="btn-secondary btn-secondary--accent" type="button">
+            Змінити дані
+          </button>
+        </div>
+      </section>
+
+      <!-- Hidden Admin-Only Print / PNG Export + Certificate Registry (revealed only in Admin Mode) -->
+      <section id="admin-cert-bar" class="admin-panel" hidden aria-label="Панель адміністратора">
+        <div class="admin-panel-head">
+          <span class="admin-panel-label">Режим адміністратора · Видача та реєстр</span>
+          <button id="admin-exit-btn" class="admin-exit-btn" type="button">Сховати</button>
+        </div>
+        <div class="cert-quick-actions">
+          <button id="quick-print-btn" class="btn-chip" type="button">Друкувати / PDF</button>
+          <button id="quick-png-btn" class="btn-chip btn-chip--gold" type="button">Зберегти PNG</button>
+        </div>
+
+        <div class="admin-registry" id="admin-registry-block">
+          <div class="admin-registry-head">
+            <span class="admin-registry-title">Журнал сертифікатів</span>
+            <span id="admin-registry-count" class="admin-registry-count">0 записів</span>
+          </div>
+          <div id="admin-registry-list" class="admin-registry-list">
+            <!-- Rendered by app.js -->
+          </div>
+          <div class="admin-registry-actions">
+            <button id="registry-export-csv-btn" class="btn-chip btn-chip--sm" type="button">Експорт CSV</button>
+            <button id="registry-export-json-btn" class="btn-chip btn-chip--sm btn-chip--gold" type="button">Експорт JSON</button>
+            <button id="registry-clear-btn" class="btn-chip btn-chip--sm btn-chip--muted" type="button">Очистити</button>
+          </div>
+        </div>
+      </section>
 
       <!-- Mini Business Card with Corner-Anchored Full Garland (clickable QR cards only, no duplicate buttons) -->
       <div class="plaque-shell">
@@ -499,48 +516,36 @@
             </dl>
           </section>
 
-          <!-- Electronic Certificate Flow: Payment Gate (no direct client-browser bypass) -->
-          <section id="payment-gate-box" class="payment-gate-box" aria-label="Онлайн-оплата сертифіката">
+          <!-- Step 3: Payment Method Choice Under Sealed Envelope (Online vs Cash) -->
+          <section id="payment-choice-box" class="payment-gate-box" aria-label="Вибір способу оплати">
             <div class="payment-gate-head">
-              <span class="payment-gate-title">Онлайн-оплата сертифіката</span>
-              <span id="payment-status-pill" class="payment-status-pill is-pending">Очікує оплати</span>
+              <span class="payment-gate-title">Оберіть спосіб оплати</span>
+              <span id="payment-status-pill" class="payment-status-pill is-pending">Очікує вибору</span>
             </div>
-            <p id="payment-gate-note" class="payment-gate-note">Після онлайн-оплати та підтвердження замовлення сертифікат буде надіслано обраним каналом.</p>
-            <button id="pay-confirm-btn" class="btn-primary" type="button">
-              <span id="pay-confirm-text">Оплатити онлайн · 800–1 100 грн</span>
-              <span class="btn-arrow" aria-hidden="true">&#8594;</span>
-            </button>
+            <p id="payment-gate-note" class="payment-gate-note">Оберіть зручний варіант оплати, щоб завершити оформлення подарункового сертифіката.</p>
+
+            <div id="payment-choice-buttons" class="payment-choice-grid">
+              <button id="pay-online-btn" class="btn-primary" type="button">
+                <span id="pay-online-text">Оплатити онлайн</span>
+                <span class="btn-arrow" aria-hidden="true">&#8594;</span>
+              </button>
+              <button id="pay-cash-btn" class="btn-secondary btn-secondary--accent" type="button">
+                <span id="pay-cash-text">Оплата готівкою</span>
+              </button>
+            </div>
+
             <a
-              id="paid-order-confirm-btn"
+              id="order-finish-btn"
               class="btn-primary"
               href="https://t.me/Vl_Yosh"
               target="_blank"
               rel="noopener noreferrer"
               hidden
             >
-              <span id="paid-order-confirm-text">Завершити оформлення</span>
+              <span id="order-finish-text">Завершити оформлення</span>
               <span class="btn-arrow" aria-hidden="true">&#8599;</span>
             </a>
             <p id="e-delivery-status" class="e-delivery-status" hidden></p>
-          </section>
-
-          <!-- Branded Envelope Flow: Pure Gift Confirmation Status (zero technical statuses) -->
-          <section id="envelope-status-box" class="envelope-status-box" hidden aria-label="Статус подарункового оформлення">
-            <div class="payment-gate-head">
-              <span class="payment-gate-title">Сертифікат у фірмовому конверті</span>
-              <span class="payment-status-pill is-ready">Оформлено</span>
-            </div>
-            <p class="payment-gate-note">Ми дбайливо підготуємо подарунковий сертифікат у фірмовому конверті THE DAPPERS і зв'яжемося з вами для зручного отримання.</p>
-            <a
-              id="envelope-confirm-btn"
-              class="btn-primary"
-              href="https://t.me/Vl_Yosh"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span id="envelope-confirm-text">Підтвердити оформлення</span>
-              <span class="btn-arrow" aria-hidden="true">&#8599;</span>
-            </a>
           </section>
 
           <!-- Hidden Admin-Only Approval, Print, PNG & Dispatch Tools (NEVER visible to regular clients) -->
@@ -596,6 +601,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2027-17"></script>
+  <script src="app.js?v=2027-18"></script>
 </body>
 </html>

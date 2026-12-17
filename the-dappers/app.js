@@ -181,8 +181,12 @@ const CONFIG = {
     deliverySelect: document.getElementById("delivery-select"),
     deliveryContactLabel: document.getElementById("delivery-contact-label"),
     deliveryContactInput: document.getElementById("delivery-contact-input"),
-    packCta: document.getElementById("pack-cta"),
-    packCtaText: document.getElementById("pack-cta-text"),
+    formStart: document.getElementById("form-start"),
+    reviewSection: document.getElementById("certificate-review-section"),
+    reviewCta: document.getElementById("review-cta"),
+    reviewCtaText: document.getElementById("review-cta-text"),
+    confirmPackBtn: document.getElementById("confirm-pack-btn"),
+    reviewEditBtn: document.getElementById("review-edit-btn"),
     ctaHelper: document.getElementById("cta-helper"),
 
     vcardHoursPill: document.getElementById("vcard-hours-pill"),
@@ -213,18 +217,17 @@ const CONFIG = {
     envSumWish: document.getElementById("env-sum-wish"),
     envSumSerial: document.getElementById("env-sum-serial"),
 
-    paymentGateBox: document.getElementById("payment-gate-box"),
+    paymentChoiceBox: document.getElementById("payment-choice-box"),
     paymentStatusPill: document.getElementById("payment-status-pill"),
     paymentGateNote: document.getElementById("payment-gate-note"),
-    payConfirmBtn: document.getElementById("pay-confirm-btn"),
-    payConfirmText: document.getElementById("pay-confirm-text"),
-    paidOrderConfirmBtn: document.getElementById("paid-order-confirm-btn"),
-    paidOrderConfirmText: document.getElementById("paid-order-confirm-text"),
+    paymentChoiceButtons: document.getElementById("payment-choice-buttons"),
+    payOnlineBtn: document.getElementById("pay-online-btn"),
+    payOnlineText: document.getElementById("pay-online-text"),
+    payCashBtn: document.getElementById("pay-cash-btn"),
+    payCashText: document.getElementById("pay-cash-text"),
+    orderFinishBtn: document.getElementById("order-finish-btn"),
+    orderFinishText: document.getElementById("order-finish-text"),
     eDeliveryStatus: document.getElementById("e-delivery-status"),
-
-    envelopeStatusBox: document.getElementById("envelope-status-box"),
-    envelopeConfirmBtn: document.getElementById("envelope-confirm-btn"),
-    envelopeConfirmText: document.getElementById("envelope-confirm-text"),
 
     adminOverlayBox: document.getElementById("admin-overlay-box"),
     adminOrderIdTag: document.getElementById("admin-order-id-tag"),
@@ -451,7 +454,7 @@ const CONFIG = {
         "orderId", "serial", "issueDate", "createdAt", "packageTitle", "price",
         "recipient", "sender", "wish", "certificateType",
         "deliveryChannel", "deliveryLabel", "deliveryContact",
-        "paymentStatus", "paidAt", "adminApproved", "approvedAt",
+        "paymentMethod", "paymentStatus", "paidAt", "adminApproved", "approvedAt",
         "deliveryStatus", "sentAt", "adminRoute"
       ];
       const escapeCell = (val) => `"${String(val == null ? "" : val).replace(/"/g, '""')}"`;
@@ -486,15 +489,16 @@ const CONFIG = {
   }
 
   function formatPaymentLabel(status) {
-    if (status === "paid") return "Оплачено ✓";
-    if (status === "on_pickup") return "При отриманні";
-    return "Очікує оплати";
+    if (status === "paid") return "Онлайн · Оплачено ✓";
+    if (status === "cash_pending") return "Готівкою · Очікує зв'язку";
+    return "Очікує вибору оплати";
   }
 
   function formatDeliveryStatusLabel(status) {
     if (status === "sent") return "Картинку відправлено ✓";
     if (status === "approved_ready_to_send") return "Дозволено до відправки ✓";
     if (status === "awaiting_admin_approval") return "Очікує підтвердження адміна";
+    if (status === "cash_callback_requested") return "Заявка на зв'язок (готівка)";
     if (status === "preparing") return "У підготовці (конверт)";
     return "Очікує оплати";
   }
@@ -630,6 +634,10 @@ const CONFIG = {
     const certTypeLabel = isElectronicChannel(delivery.id) ? "Електронний" : "У фірмовому конверті";
     const approvalStatus = order && order.adminApproved ? "Підтверджено ✓" : "Потребує підтвердження";
 
+    const payMethodLabel = order && order.paymentMethod === "cash"
+      ? "Оплата готівкою (зв'язатися з клієнтом)"
+      : (order && order.paymentMethod === "online" ? "Оплата онлайн" : "Ще не обрано");
+
     const adminLines = [
       "",
       "────────────────────────",
@@ -637,6 +645,7 @@ const CONFIG = {
       `Тип: ${certTypeLabel}`,
       `Канал отримання: ${delivery.label}`,
       `${delivery.contactLabel}: ${contactVal || "не вказано"}`,
+      `Спосіб оплати: ${payMethodLabel}`,
       `Статус оплати: ${payStatus}`
     ];
 
@@ -723,9 +732,9 @@ const CONFIG = {
     if (els.qrBookingImg) els.qrBookingImg.src = CONFIG.qrBookingSrc;
     if (els.qrTgImg) els.qrTgImg.src = qrTgSrc;
 
-    if (els.packCtaText) els.packCtaText.textContent = CONFIG.ctaLabel;
+    if (els.reviewCtaText) els.reviewCtaText.textContent = "Перевірити сертифікат";
     if (els.ctaHelper) {
-      els.ctaHelper.textContent = "Подарунковий сертифікат акуратно запакується у фірмовий конверт";
+      els.ctaHelper.textContent = "Спочатку покажемо готовий сертифікат для перевірки, потім упакуємо у конверт";
     }
 
     if (els.vcardHoursPill) els.vcardHoursPill.textContent = CONFIG.schedule;
@@ -927,7 +936,8 @@ const CONFIG = {
       deliveryChannel: delivery.id,
       deliveryLabel: delivery.label,
       deliveryContact: getActiveDeliveryContact(),
-      paymentStatus: electronic ? "pending" : "on_pickup",
+      paymentMethod: null,
+      paymentStatus: "unselected",
       paidAt: null,
       adminApproved: false,
       approvedAt: null,
@@ -947,55 +957,64 @@ const CONFIG = {
     const electronic = isElectronicChannel(delivery.id);
     const order = state.activeOrder;
     const isPaid = Boolean(order && order.paymentStatus === "paid");
+    const isCash = Boolean(order && order.paymentMethod === "cash");
     const isApproved = Boolean(order && order.adminApproved === true);
     const isSent = Boolean(order && order.deliveryStatus === "sent");
+    const hasChosenPayment = isPaid || isCash;
     const canDispatchImage = CertificateRegistry.canSendElectronicImage(order);
     const adminMessage = buildAdminRequestMessage();
     const adminTgUrl = buildAdminTelegramUrl(adminMessage);
 
-    if (els.paymentGateBox) els.paymentGateBox.hidden = !electronic;
-    if (els.envelopeStatusBox) els.envelopeStatusBox.hidden = electronic;
-
-    if (electronic) {
-      if (els.paymentStatusPill) {
-        els.paymentStatusPill.textContent = isSent
-          ? "Надіслано ✓"
-          : (isPaid ? "Оплату підтверджено ✓" : "Очікує оплати");
-        els.paymentStatusPill.classList.toggle("is-paid", isPaid || isSent);
-        els.paymentStatusPill.classList.toggle("is-pending", !isPaid && !isSent);
+    if (els.paymentStatusPill) {
+      if (isSent) {
+        els.paymentStatusPill.textContent = "Надіслано ✓";
+      } else if (isPaid) {
+        els.paymentStatusPill.textContent = "Оплату підтверджено ✓";
+      } else if (isCash) {
+        els.paymentStatusPill.textContent = "Оформлено ✓";
+      } else {
+        els.paymentStatusPill.textContent = "Очікує вибору";
       }
+      els.paymentStatusPill.classList.toggle("is-paid", isPaid || isCash || isSent);
+      els.paymentStatusPill.classList.toggle("is-pending", !hasChosenPayment && !isSent);
+    }
 
-      if (els.paymentGateNote) {
-        if (isSent) {
-          els.paymentGateNote.textContent = `Сертифікат підтверджено та підготовлено до отримання у ${delivery.label}.`;
-        } else if (isPaid) {
-          els.paymentGateNote.textContent = `Дякуємо за оплату! Завершіть оформлення — після перевірки сертифікат буде надіслано у ${delivery.label}.`;
-        } else {
-          els.paymentGateNote.textContent = `Після онлайн-оплати та підтвердження замовлення сертифікат буде надіслано у ${delivery.label}.`;
-        }
+    if (els.paymentGateNote) {
+      if (isSent) {
+        els.paymentGateNote.textContent = `Сертифікат підтверджено та підготовлено до отримання у ${delivery.label}.`;
+      } else if (isPaid) {
+        els.paymentGateNote.textContent = electronic
+          ? `Дякуємо за онлайн-оплату! Після фінальної перевірки сертифікат буде надіслано у ${delivery.label}.`
+          : `Дякуємо за онлайн-оплату! Ми підготуємо ваш сертифікат у фірмовому конверті THE DAPPERS і зв'яжемося для зручного отримання.`;
+      } else if (isCash) {
+        els.paymentGateNote.textContent = `Дякуємо! Ми зв'яжемося з вами найближчим часом, щоб узгодити оплату готівкою та зручне отримання сертифіката.`;
+      } else {
+        els.paymentGateNote.textContent = `Оберіть зручний спосіб оплати — онлайн (${pkg.price}) або готівкою при отриманні.`;
       }
+    }
 
-      if (els.payConfirmBtn && els.payConfirmText) {
-        els.payConfirmBtn.hidden = isPaid;
-        els.payConfirmText.textContent = `Оплатити онлайн · ${pkg.price}`;
-      }
+    if (els.paymentChoiceButtons) {
+      els.paymentChoiceButtons.hidden = hasChosenPayment;
+    }
 
-      if (els.paidOrderConfirmBtn && els.paidOrderConfirmText) {
-        els.paidOrderConfirmBtn.hidden = !isPaid;
-        els.paidOrderConfirmBtn.href = adminTgUrl;
-        els.paidOrderConfirmText.textContent = "Завершити оформлення";
-      }
+    if (els.payOnlineText) {
+      els.payOnlineText.textContent = `Оплатити онлайн · ${pkg.price}`;
+    }
 
-      if (els.eDeliveryStatus) {
-        els.eDeliveryStatus.hidden = !isSent;
-        if (isSent) {
-          els.eDeliveryStatus.textContent = `Картинку сертифіката дозволено та передано (${delivery.label}) ✓`;
-        }
-      }
-    } else if (els.envelopeConfirmBtn) {
-      els.envelopeConfirmBtn.href = adminTgUrl;
-      if (els.envelopeConfirmText) {
-        els.envelopeConfirmText.textContent = "Підтвердити оформлення";
+    if (els.payCashText) {
+      els.payCashText.textContent = "Оплата готівкою";
+    }
+
+    if (els.orderFinishBtn && els.orderFinishText) {
+      els.orderFinishBtn.hidden = !hasChosenPayment;
+      els.orderFinishBtn.href = adminTgUrl;
+      els.orderFinishText.textContent = "Завершити оформлення";
+    }
+
+    if (els.eDeliveryStatus) {
+      els.eDeliveryStatus.hidden = !isSent;
+      if (isSent) {
+        els.eDeliveryStatus.textContent = `Картинку сертифіката дозволено та передано (${delivery.label}) ✓`;
       }
     }
 
@@ -1032,11 +1051,10 @@ const CONFIG = {
   }
 
   function handleOnlinePaymentConfirm() {
-    if (!isElectronicChannel(state.deliveryId)) return;
     if (!state.activeOrder) {
       createOrUpdateActiveOrder();
     }
-    // Idempotent guard: never duplicate payment confirmation
+    // Idempotent guard: never duplicate online payment confirmation
     if (state.activeOrder.paymentStatus === "paid") return;
 
     const gateway = (CONFIG.paymentGatewayUrl || "").trim();
@@ -1049,15 +1067,39 @@ const CONFIG = {
       );
     }
 
+    const electronic = isElectronicChannel(state.activeOrder.deliveryChannel);
     state.activeOrder = CertificateRegistry.update(
       state.activeOrder.orderId,
       {
+        paymentMethod: "online",
         paymentStatus: "paid",
         paidAt: new Date().toISOString(),
         adminApproved: false,
-        deliveryStatus: "awaiting_admin_approval"
+        deliveryStatus: electronic ? "awaiting_admin_approval" : "preparing"
       },
       "order.paid"
+    ) || state.activeOrder;
+
+    renderAdminRegistry();
+    updatePaymentAndDeliveryUI();
+  }
+
+  function handleCashPaymentConfirm() {
+    if (!state.activeOrder) {
+      createOrUpdateActiveOrder();
+    }
+    // Idempotent guard: never overwrite an already paid online order or duplicate cash selection
+    if (state.activeOrder.paymentStatus === "paid" || state.activeOrder.paymentMethod === "cash") return;
+
+    state.activeOrder = CertificateRegistry.update(
+      state.activeOrder.orderId,
+      {
+        paymentMethod: "cash",
+        paymentStatus: "cash_pending",
+        adminApproved: false,
+        deliveryStatus: "cash_callback_requested"
+      },
+      "order.cash_selected"
     ) || state.activeOrder;
 
     renderAdminRegistry();
@@ -1452,6 +1494,30 @@ const CONFIG = {
     }
   }
 
+  function scrollToElement(el) {
+    if (el && typeof el.scrollIntoView === "function") {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function openCertificateReview() {
+    updateUI();
+    if (els.reviewSection) {
+      els.reviewSection.hidden = false;
+      scrollToElement(els.reviewSection);
+    }
+  }
+
+  function returnToFormEdit() {
+    if (els.overlay && !els.overlay.hidden) {
+      closeEnvelopeOverlay();
+    }
+    scrollToElement(els.formStart || els.recipientInput);
+    if (els.recipientInput && typeof els.recipientInput.focus === "function") {
+      setTimeout(() => els.recipientInput.focus(), 260);
+    }
+  }
+
   function triggerEnvelopeAnimation() {
     els.envelopeStage.classList.remove("is-packing");
     void els.envelopeStage.offsetWidth;
@@ -1573,7 +1639,8 @@ const CONFIG = {
     if (els.overlayPngBtn) els.overlayPngBtn.addEventListener("click", exportCertificatePng);
     if (els.overlayCopyCleanBtn) els.overlayCopyCleanBtn.addEventListener("click", copyCleanCertificateText);
 
-    if (els.payConfirmBtn) els.payConfirmBtn.addEventListener("click", handleOnlinePaymentConfirm);
+    if (els.payOnlineBtn) els.payOnlineBtn.addEventListener("click", handleOnlinePaymentConfirm);
+    if (els.payCashBtn) els.payCashBtn.addEventListener("click", handleCashPaymentConfirm);
     if (els.adminApproveBtn) els.adminApproveBtn.addEventListener("click", handleAdminApproveElectronic);
     if (els.adminDispatchImageBtn) els.adminDispatchImageBtn.addEventListener("click", handleAdminDispatchElectronicImage);
 
@@ -1595,10 +1662,12 @@ const CONFIG = {
       });
     }
 
-    els.packCta.addEventListener("click", openEnvelopeOverlay);
+    if (els.reviewCta) els.reviewCta.addEventListener("click", openCertificateReview);
+    if (els.confirmPackBtn) els.confirmPackBtn.addEventListener("click", openEnvelopeOverlay);
+    if (els.reviewEditBtn) els.reviewEditBtn.addEventListener("click", returnToFormEdit);
     els.overlayClose.addEventListener("click", closeEnvelopeOverlay);
     els.overlayBackdrop.addEventListener("click", closeEnvelopeOverlay);
-    els.overlayEditBtn.addEventListener("click", closeEnvelopeOverlay);
+    els.overlayEditBtn.addEventListener("click", returnToFormEdit);
     els.overlayReplayBtn.addEventListener("click", triggerEnvelopeAnimation);
 
     document.addEventListener("keydown", (event) => {

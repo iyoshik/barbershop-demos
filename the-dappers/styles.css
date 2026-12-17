@@ -465,12 +465,56 @@ textarea {
 }
 
 /* ============================================================
-   Live Printable Gift Certificate Card (ref_05 composition)
+   Step 2: Filled Certificate Review Section (revealed on review)
    ============================================================ */
 .preview-section {
   display: flex;
   flex-direction: column;
+  gap: 12px;
+}
+
+.review-section {
+  animation: fadeSlideIn 280ms var(--ease-luxury);
+}
+
+.review-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  padding: 6px 4px 0;
+}
+
+.review-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.review-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent-bright);
+  line-height: 1.15;
+}
+
+.review-lead {
+  margin: 0;
+  max-width: 340px;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.review-actions {
+  display: flex;
+  flex-direction: column;
   gap: 10px;
+  padding-top: 4px;
 }
 
 .cert-card {
@@ -2186,6 +2230,12 @@ textarea {
   color: var(--accent-bright);
 }
 
+.payment-choice-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .payment-gate-note {
   margin: 0;
   font-size: 12.5px;
@@ -2492,6 +2542,8 @@ textarea {
 
   .topbar,
   .intro,
+  .review-intro,
+  .review-actions,
   .garland-rig--panel,
   .admin-panel,
   .panel,
@@ -2499,6 +2551,10 @@ textarea {
   .footer,
   .overlay {
     display: none !important;
+  }
+
+  #certificate-review-section {
+    display: flex !important;
   }
 
   .page {
