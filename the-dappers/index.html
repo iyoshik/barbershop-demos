@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=2027-15">
+  <link rel="stylesheet" href="styles.css?v=2027-16">
 </head>
 <body>
   <div class="page">
@@ -143,15 +143,30 @@
           </article>
         </div>
 
-        <!-- Hidden Admin-Only Print / PNG Export Bar (revealed only in Admin Mode) -->
+        <!-- Hidden Admin-Only Print / PNG Export + Certificate Registry (revealed only in Admin Mode) -->
         <div id="admin-cert-bar" class="admin-panel" hidden aria-label="Панель адміністратора">
           <div class="admin-panel-head">
-            <span class="admin-panel-label">Режим адміністратора · Видача та друк</span>
+            <span class="admin-panel-label">Режим адміністратора · Видача та реєстр</span>
             <button id="admin-exit-btn" class="admin-exit-btn" type="button">Сховати</button>
           </div>
           <div class="cert-quick-actions">
             <button id="quick-print-btn" class="btn-chip" type="button">Друкувати / PDF</button>
             <button id="quick-png-btn" class="btn-chip btn-chip--gold" type="button">Зберегти PNG</button>
+          </div>
+
+          <div class="admin-registry" id="admin-registry-block">
+            <div class="admin-registry-head">
+              <span class="admin-registry-title">Журнал сертифікатів</span>
+              <span id="admin-registry-count" class="admin-registry-count">0 записів</span>
+            </div>
+            <div id="admin-registry-list" class="admin-registry-list">
+              <!-- Rendered by app.js -->
+            </div>
+            <div class="admin-registry-actions">
+              <button id="registry-export-csv-btn" class="btn-chip btn-chip--sm" type="button">Експорт CSV</button>
+              <button id="registry-export-json-btn" class="btn-chip btn-chip--sm btn-chip--gold" type="button">Експорт JSON</button>
+              <button id="registry-clear-btn" class="btn-chip btn-chip--sm btn-chip--muted" type="button">Очистити</button>
+            </div>
           </div>
         </div>
       </section>
@@ -260,7 +275,7 @@
                 autocomplete="email"
                 placeholder="name@example.com"
               >
-              <p class="field-privacy-note">Контакт передається лише адміністратору — на сертифікаті не відображається</p>
+              <p class="field-privacy-note">Контакт потрібен лише для доставки — на самому сертифікаті не відображається</p>
             </div>
 
             <div class="cta-block">
@@ -272,7 +287,7 @@
                 <span id="pack-cta-text">Оформити та упакувати сертифікат</span>
                 <span class="btn-arrow" aria-hidden="true">&#8594;</span>
               </button>
-              <p id="cta-helper" class="cta-helper">Сертифікат упакується у фірмовий конверт із готовою заявкою для адміністратора</p>
+              <p id="cta-helper" class="cta-helper">Подарунковий сертифікат акуратно запакується у фірмовий конверт</p>
             </div>
           </div>
         </section>
@@ -446,11 +461,11 @@
             </div>
           </div>
 
-          <!-- Back of Envelope: Admin Order Summary -->
-          <section class="env-summary" aria-label="Дані заявки для адміністратора">
+          <!-- Clean Client Gift Summary (no admin/technical routing wording) -->
+          <section class="env-summary" aria-label="Деталі подарункового сертифіката">
             <div class="env-summary-head">
               <span class="env-summary-brand">THE DAPPERS • 2027</span>
-              <span id="env-summary-scenario" class="env-summary-tag">Заявка адміністратору</span>
+              <span id="env-summary-scenario" class="env-summary-tag">Подарунковий сертифікат</span>
             </div>
             <dl class="env-summary-list">
               <div class="env-summary-row">
@@ -474,21 +489,59 @@
                 <dd id="env-sum-delivery">Email</dd>
               </div>
               <div class="env-summary-row">
-                <dt>Контакт</dt>
-                <dd id="env-sum-contact">не вказано</dd>
-              </div>
-              <div class="env-summary-row">
                 <dt>Номер</dt>
                 <dd id="env-sum-serial">№ 2027-017</dd>
               </div>
             </dl>
           </section>
 
-          <!-- Hidden Admin-Only Print, PNG & Clean Text Export inside Envelope Overlay -->
-          <section id="admin-overlay-box" class="admin-export-box" hidden aria-label="Макет сертифіката для адміністратора">
+          <!-- Electronic Certificate Flow: Payment Gate before E-Delivery Dispatch -->
+          <section id="payment-gate-box" class="payment-gate-box" aria-label="Онлайн-оплата та отримання сертифіката">
+            <div class="payment-gate-head">
+              <span class="payment-gate-title">Онлайн-оплата сертифіката</span>
+              <span id="payment-status-pill" class="payment-status-pill is-pending">Очікує оплати</span>
+            </div>
+            <p id="payment-gate-note" class="payment-gate-note">Після підтвердження оплати сертифікат буде готовий до відправки обраним каналом.</p>
+            <button id="pay-confirm-btn" class="btn-primary" type="button">
+              <span id="pay-confirm-text">Оплатити онлайн · 800–1 100 грн</span>
+              <span class="btn-arrow" aria-hidden="true">&#8594;</span>
+            </button>
+            <a
+              id="e-delivery-btn"
+              class="btn-secondary btn-secondary--accent is-locked"
+              href="#"
+              aria-disabled="true"
+              tabindex="-1"
+            >
+              <span id="e-delivery-text">Відправка відкриється після оплати</span>
+            </a>
+            <p id="e-delivery-status" class="e-delivery-status" hidden></p>
+          </section>
+
+          <!-- Branded Envelope Flow: Pure Gift Confirmation Status (zero admin routing jargon) -->
+          <section id="envelope-status-box" class="envelope-status-box" hidden aria-label="Статус подарункового оформлення">
+            <div class="payment-gate-head">
+              <span class="payment-gate-title">Сертифікат у фірмовому конверті</span>
+              <span class="payment-status-pill is-ready">Оформлено</span>
+            </div>
+            <p class="payment-gate-note">Ми дбайливо підготуємо подарунковий сертифікат у фірмовому конверті THE DAPPERS і зв'яжемося з вами для зручного отримання.</p>
+            <a
+              id="envelope-confirm-btn"
+              class="btn-primary"
+              href="https://t.me/Vl_Yosh"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span id="envelope-confirm-text">Підтвердити отримання</span>
+              <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </section>
+
+          <!-- Hidden Admin-Only Print, PNG, Clean Text & Admin Order Tools (NEVER visible to regular clients) -->
+          <section id="admin-overlay-box" class="admin-export-box" hidden aria-label="Інструменти адміністратора">
             <div class="admin-export-head">
-              <span class="control-label">Адмін · Чистий сертифікат для видачі</span>
-              <span class="admin-export-tag">PDF / PNG / Email</span>
+              <span class="control-label">Адмін · Видача, друк та заявка</span>
+              <span class="admin-export-tag">PDF / PNG / TG</span>
             </div>
             <div class="overlay-actions-row">
               <button id="overlay-print-btn" class="btn-chip" type="button">Друкувати / PDF</button>
@@ -497,6 +550,16 @@
             <button id="overlay-copy-clean-btn" class="btn-chip" type="button">
               <span id="overlay-copy-clean-text">Скопіювати чистий сертифікат для клієнта</span>
             </button>
+            <a
+              id="overlay-admin-send-link"
+              class="btn-chip btn-chip--gold"
+              href="https://t.me/Vl_Yosh"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span id="overlay-admin-send-text">Відкрити заявку в Telegram (@Vl_Yosh) ↗</span>
+            </a>
+            <pre id="overlay-message-preview" class="message-preview"></pre>
           </section>
 
           <!-- Mini Business Card inside Envelope Overlay -->
@@ -529,29 +592,8 @@
             </div>
           </section>
 
-          <!-- Ready Request / Email Preview -->
-          <section class="overlay-preview" aria-label="Прев'ю тексту заявки">
-            <div class="overlay-preview-head">
-              <span class="control-label">Готовий текст сертифіката та заявки</span>
-            </div>
-            <pre id="overlay-message-preview" class="message-preview"></pre>
-          </section>
-
-          <!-- Overlay Actions (no auto-send: requires explicit click) -->
+          <!-- Clean Client Overlay Controls -->
           <div class="overlay-actions">
-            <a
-              id="overlay-send-link"
-              class="btn-primary"
-              href="https://t.me/Vl_Yosh"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span id="overlay-send-text">Надіслати в Telegram</span>
-              <span class="btn-arrow" aria-hidden="true">&#8599;</span>
-            </a>
-            <button id="overlay-copy-btn" class="btn-secondary btn-secondary--accent" type="button">
-              <span id="overlay-copy-text">Скопіювати текст</span>
-            </button>
             <div class="overlay-actions-row">
               <button id="overlay-replay-btn" class="btn-secondary" type="button">Повторити анімацію</button>
               <button id="overlay-edit-btn" class="btn-secondary" type="button">Змінити дані</button>
@@ -562,6 +604,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2027-15"></script>
+  <script src="app.js?v=2027-16"></script>
 </body>
 </html>

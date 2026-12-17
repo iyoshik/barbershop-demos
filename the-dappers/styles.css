@@ -902,6 +902,136 @@ textarea {
   color: var(--accent);
 }
 
+.btn-chip--sm {
+  min-height: 36px;
+  padding: 7px 10px;
+  font-size: 11.5px;
+}
+
+.btn-chip--muted {
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+/* Admin Certificate Registry List */
+.admin-registry {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(200, 157, 84, 0.22);
+}
+
+.admin-registry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.admin-registry-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+
+.admin-registry-count {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.admin-registry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.registry-empty {
+  margin: 0;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(14, 15, 18, 0.65);
+  border: 1px dashed rgba(139, 109, 54, 0.34);
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.registry-row {
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(14, 15, 18, 0.78);
+  border: 1px solid rgba(42, 46, 56, 0.92);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.registry-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.registry-serial {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.registry-date {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.registry-main {
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.registry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.registry-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.registry-badge--paid,
+.registry-badge--sent {
+  border-color: rgba(200, 157, 84, 0.52);
+  background: rgba(13, 27, 19, 0.85);
+  color: var(--accent-bright);
+}
+
+.registry-badge--pending {
+  border-color: rgba(139, 109, 54, 0.5);
+  color: var(--accent);
+}
+
+.admin-registry-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+}
+
 .btn-chip:hover {
   background: var(--surface-active);
   border-color: #E2BE79;
@@ -1785,7 +1915,7 @@ textarea {
   right: 0;
   height: 112px;
   transform-origin: top center;
-  transform: rotateX(-165deg);
+  transform: rotateX(-176deg);
   z-index: 1;
   pointer-events: none;
   will-change: transform;
@@ -1880,28 +2010,29 @@ textarea {
   height: 9px;
 }
 
+/* Smooth, Unhurried Realistic Envelope Choreography (~2.1s tuck + fold, gentle brass seal) */
 .envelope-stage.is-packing .env-mini-cert {
-  animation: certSlideIn 760ms var(--ease-luxury) 260ms forwards;
+  animation: certSlideIn 1150ms cubic-bezier(0.25, 0.85, 0.35, 1) 240ms forwards;
 }
 
 .envelope-stage.is-packing .env-flap-wrap {
-  animation: flapClose 680ms var(--ease-luxury) 880ms forwards;
+  animation: flapClose 1050ms cubic-bezier(0.32, 0.04, 0.22, 1) 1180ms forwards;
 }
 
 .envelope-stage.is-packing .env-seal-wrap {
-  animation: sealStamp 440ms var(--ease-luxury) 1440ms forwards;
+  animation: sealStamp 680ms cubic-bezier(0.22, 1, 0.36, 1) 2080ms forwards;
 }
 
 .envelope-stage.is-packing .env-star--1 {
-  animation: starTwinkle 2400ms ease-in-out 1650ms infinite;
+  animation: starTwinkle 2800ms ease-in-out 2480ms infinite;
 }
 
 .envelope-stage.is-packing .env-star--2 {
-  animation: starTwinkle 2800ms ease-in-out 1950ms infinite;
+  animation: starTwinkle 3200ms ease-in-out 2720ms infinite;
 }
 
 .envelope-stage.is-packing .env-star--3 {
-  animation: starTwinkle 3100ms ease-in-out 2200ms infinite;
+  animation: starTwinkle 3500ms ease-in-out 2960ms infinite;
 }
 
 @keyframes certSlideIn {
@@ -1909,25 +2040,31 @@ textarea {
     transform: translateY(0) scale(1);
     opacity: 1;
   }
-  30% {
-    transform: translateY(-8px) scale(1.01);
+  18% {
+    transform: translateY(-6px) scale(1.01);
     opacity: 1;
   }
+  82% {
+    transform: translateY(74px) scale(0.96);
+    opacity: 0.92;
+  }
   100% {
-    transform: translateY(82px) scale(0.94);
-    opacity: 0.08;
+    transform: translateY(90px) scale(0.94);
+    opacity: 0;
   }
 }
 
 @keyframes flapClose {
   0% {
-    transform: rotateX(-165deg);
+    transform: rotateX(-176deg);
     z-index: 1;
   }
-  44% {
+  47% {
+    transform: rotateX(-92deg);
     z-index: 1;
   }
-  45% {
+  49% {
+    transform: rotateX(-88deg);
     z-index: 5;
   }
   100% {
@@ -1939,15 +2076,15 @@ textarea {
 @keyframes sealStamp {
   0% {
     opacity: 0;
-    transform: scale(1.42);
+    transform: translateY(-7px) scale(1.22);
   }
-  70% {
+  65% {
     opacity: 1;
-    transform: scale(0.95);
+    transform: translateY(1px) scale(0.97);
   }
   100% {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -1960,6 +2097,77 @@ textarea {
     opacity: 0.88;
     transform: scale(1.06);
   }
+}
+
+/* Payment Gate (Electronic) & Gift Confirmation (Branded Envelope) */
+.payment-gate-box,
+.envelope-status-box {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(155deg, rgba(13, 27, 19, 0.56), rgba(14, 15, 18, 0.84));
+  border: 1px solid rgba(200, 157, 84, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.payment-gate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.payment-gate-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+.payment-status-pill {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(200, 157, 84, 0.42);
+  background: rgba(23, 25, 30, 0.9);
+  color: var(--accent);
+}
+
+.payment-status-pill.is-paid,
+.payment-status-pill.is-ready {
+  border-color: var(--accent);
+  background: rgba(13, 27, 19, 0.92);
+  color: var(--accent-bright);
+}
+
+.payment-gate-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.42;
+}
+
+.btn-secondary.is-locked {
+  opacity: 0.48;
+  cursor: not-allowed;
+  pointer-events: none;
+  border-style: dashed;
+  border-color: rgba(139, 109, 54, 0.45);
+  color: var(--text-muted);
+}
+
+.e-delivery-status {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-bright);
+  text-align: center;
 }
 
 /* Envelope Summary & Admin Export */
@@ -2289,8 +2497,8 @@ textarea {
   }
 
   .envelope-stage.is-packing .env-mini-cert {
-    transform: translateY(82px) scale(0.94);
-    opacity: 0.08;
+    transform: translateY(90px) scale(0.94);
+    opacity: 0;
   }
 
   .envelope-stage.is-packing .env-flap-wrap {

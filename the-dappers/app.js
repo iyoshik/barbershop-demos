@@ -19,6 +19,10 @@ const CONFIG = {
   contactValue: "Vl_Yosh",
   phone: "",
   ctaLabel: "Оформити та упакувати сертифікат",
+  // Registry persistence & external integration hooks (optional backend API / payment acquiring)
+  registryStorageKey: "the_dappers_certificates_2027_v1",
+  registryApiUrl: "",
+  paymentGatewayUrl: "",
   notes: [
     "Вартість послуги залежить від категорії майстра",
     "Діють знижки на комплекси",
@@ -112,8 +116,9 @@ const CONFIG = {
 
   function makeSerialNumber() {
     const now = new Date();
-    const code = String(((now.getDate() * 17 + now.getHours() * 7 + now.getMinutes()) % 900) + 100);
-    return `№ 2027-${code}`;
+    const rand = Math.floor(100 + Math.random() * 900);
+    const tail = String((now.getMinutes() * 13 + now.getSeconds() * 7 + rand) % 900 + 100);
+    return `№ 2027-${tail}`;
   }
 
   const state = {
@@ -131,6 +136,7 @@ const CONFIG = {
     },
     issueDate: formatToday(),
     serial: makeSerialNumber(),
+    activeOrder: null,
     adminMode: false
   };
 
@@ -160,6 +166,11 @@ const CONFIG = {
     adminTrigger: document.getElementById("admin-trigger"),
     quickPrintBtn: document.getElementById("quick-print-btn"),
     quickPngBtn: document.getElementById("quick-png-btn"),
+    adminRegistryCount: document.getElementById("admin-registry-count"),
+    adminRegistryList: document.getElementById("admin-registry-list"),
+    registryExportCsvBtn: document.getElementById("registry-export-csv-btn"),
+    registryExportJsonBtn: document.getElementById("registry-export-json-btn"),
+    registryClearBtn: document.getElementById("registry-clear-btn"),
 
     packageList: document.getElementById("package-list"),
     recipientInput: document.getElementById("recipient-input"),
@@ -198,26 +209,36 @@ const CONFIG = {
     envSumFromRow: document.getElementById("env-sum-from-row"),
     envSumFrom: document.getElementById("env-sum-from"),
     envSumDelivery: document.getElementById("env-sum-delivery"),
-    envSumContact: document.getElementById("env-sum-contact"),
     envSumPackage: document.getElementById("env-sum-package"),
     envSumWish: document.getElementById("env-sum-wish"),
     envSumSerial: document.getElementById("env-sum-serial"),
+
+    paymentGateBox: document.getElementById("payment-gate-box"),
+    paymentStatusPill: document.getElementById("payment-status-pill"),
+    paymentGateNote: document.getElementById("payment-gate-note"),
+    payConfirmBtn: document.getElementById("pay-confirm-btn"),
+    payConfirmText: document.getElementById("pay-confirm-text"),
+    eDeliveryBtn: document.getElementById("e-delivery-btn"),
+    eDeliveryText: document.getElementById("e-delivery-text"),
+    eDeliveryStatus: document.getElementById("e-delivery-status"),
+
+    envelopeStatusBox: document.getElementById("envelope-status-box"),
+    envelopeConfirmBtn: document.getElementById("envelope-confirm-btn"),
+    envelopeConfirmText: document.getElementById("envelope-confirm-text"),
 
     adminOverlayBox: document.getElementById("admin-overlay-box"),
     overlayPrintBtn: document.getElementById("overlay-print-btn"),
     overlayPngBtn: document.getElementById("overlay-png-btn"),
     overlayCopyCleanBtn: document.getElementById("overlay-copy-clean-btn"),
     overlayCopyCleanText: document.getElementById("overlay-copy-clean-text"),
+    overlayAdminSendLink: document.getElementById("overlay-admin-send-link"),
+    overlayAdminSendText: document.getElementById("overlay-admin-send-text"),
     overlayVcardAddress: document.getElementById("overlay-vcard-address"),
     overlayVcardSchedule: document.getElementById("overlay-vcard-schedule"),
     overlayVcardPhone: document.getElementById("overlay-vcard-phone"),
     overlayBookingLink: document.getElementById("overlay-booking-link"),
     overlayBrandTgLink: document.getElementById("overlay-brand-tg-link"),
     overlayMessagePreview: document.getElementById("overlay-message-preview"),
-    overlaySendLink: document.getElementById("overlay-send-link"),
-    overlaySendText: document.getElementById("overlay-send-text"),
-    overlayCopyBtn: document.getElementById("overlay-copy-btn"),
-    overlayCopyText: document.getElementById("overlay-copy-text"),
     overlayReplayBtn: document.getElementById("overlay-replay-btn"),
     overlayEditBtn: document.getElementById("overlay-edit-btn")
   };
@@ -304,7 +325,194 @@ const CONFIG = {
     return (state.deliveryContacts[state.deliveryId] || "").trim();
   }
 
-  // 100% CLEAN Certificate Text for Client / Email (ZERO technical delivery or buyer contact info!)
+  function isElectronicChannel(deliveryId) {
+    return deliveryId !== "envelope";
+  }
+
+  // ============================================================
+  // Certificate Registry (localStorage + external DB/API hooks)
+  // ============================================================
+  const CertificateRegistry = {
+    getAll() {
+      if (typeof localStorage === "undefined") return [];
+      try {
+        const raw = localStorage.getItem(CONFIG.registryStorageKey);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    },
+
+    saveAll(records) {
+      if (typeof localStorage === "undefined") return;
+      try {
+        localStorage.setItem(CONFIG.registryStorageKey, JSON.stringify(records));
+      } catch (_) {}
+    },
+
+    upsert(record) {
+      const list = this.getAll();
+      const idx = list.findIndex((item) => item.serial === record.serial);
+      if (idx >= 0) {
+        list[idx] = Object.assign({}, list[idx], record);
+      } else {
+        list.unshift(record);
+      }
+      this.saveAll(list.slice(0, 500));
+      this.syncToApi(record);
+      return record;
+    },
+
+    update(serial, patch) {
+      const list = this.getAll();
+      const idx = list.findIndex((item) => item.serial === serial);
+      if (idx < 0) return null;
+      list[idx] = Object.assign({}, list[idx], patch);
+      this.saveAll(list);
+      this.syncToApi(list[idx]);
+      return list[idx];
+    },
+
+    // Optional external DB / Google Sheet / Webhook sync hook
+    syncToApi(record) {
+      const url = (CONFIG.registryApiUrl || "").trim();
+      if (!url || typeof fetch !== "function") return;
+      try {
+        fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        }).catch(() => {});
+      } catch (_) {}
+    },
+
+    clear() {
+      this.saveAll([]);
+    },
+
+    toCsv() {
+      const cols = [
+        "serial", "issueDate", "createdAt", "packageTitle", "price",
+        "recipient", "sender", "wish", "certificateType",
+        "deliveryChannel", "deliveryLabel", "deliveryContact",
+        "paymentStatus", "paidAt", "deliveryStatus", "sentAt", "adminRoute"
+      ];
+      const escapeCell = (val) => `"${String(val == null ? "" : val).replace(/"/g, '""')}"`;
+      const rows = [cols.join(",")];
+      this.getAll().forEach((rec) => {
+        rows.push(cols.map((k) => escapeCell(rec[k])).join(","));
+      });
+      return "\uFEFF" + rows.join("\n");
+    },
+
+    toJson() {
+      return JSON.stringify(this.getAll(), null, 2);
+    }
+  };
+
+  if (typeof window !== "undefined") {
+    window.THE_DAPPERS_REGISTRY = CertificateRegistry;
+  }
+
+  function downloadTextFile(filename, content, mimeType) {
+    try {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (_) {}
+  }
+
+  function formatPaymentLabel(status) {
+    if (status === "paid") return "Оплачено ✓";
+    if (status === "on_pickup") return "При отриманні";
+    return "Очікує оплати";
+  }
+
+  function formatDeliveryStatusLabel(status) {
+    if (status === "sent") return "Відправлено ✓";
+    if (status === "ready_to_send") return "Готовий до відправки";
+    if (status === "preparing") return "У підготовці (конверт)";
+    return "Заблоковано до оплати";
+  }
+
+  function renderAdminRegistry() {
+    if (!els.adminRegistryList || !els.adminRegistryCount) return;
+    const list = CertificateRegistry.getAll();
+    els.adminRegistryCount.textContent = `${list.length} запис(ів)`;
+    els.adminRegistryList.innerHTML = "";
+
+    if (list.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "registry-empty";
+      empty.textContent = "Журнал порожній. Оформлені сертифікати з'являться тут автоматично.";
+      els.adminRegistryList.appendChild(empty);
+      return;
+    }
+
+    list.slice(0, 25).forEach((rec) => {
+      const row = document.createElement("div");
+      row.className = "registry-row";
+
+      const top = document.createElement("div");
+      top.className = "registry-row-top";
+
+      const serialEl = document.createElement("span");
+      serialEl.className = "registry-serial";
+      serialEl.textContent = rec.serial;
+
+      const dateEl = document.createElement("span");
+      dateEl.className = "registry-date";
+      dateEl.textContent = rec.issueDate;
+
+      top.appendChild(serialEl);
+      top.appendChild(dateEl);
+
+      const main = document.createElement("div");
+      main.className = "registry-main";
+      main.textContent = `${rec.recipient || "—"} · ${rec.packageTitle} (${rec.price})`;
+
+      const meta = document.createElement("div");
+      meta.className = "registry-meta";
+
+      const typeBadge = document.createElement("span");
+      typeBadge.className = "registry-badge";
+      typeBadge.textContent = rec.certificateType === "envelope" ? "Конверт" : `Електронний · ${rec.deliveryLabel}`;
+
+      const payBadge = document.createElement("span");
+      payBadge.className = `registry-badge ${rec.paymentStatus === "paid" ? "registry-badge--paid" : "registry-badge--pending"}`;
+      payBadge.textContent = formatPaymentLabel(rec.paymentStatus);
+
+      const delivBadge = document.createElement("span");
+      delivBadge.className = `registry-badge ${rec.deliveryStatus === "sent" ? "registry-badge--sent" : ""}`;
+      delivBadge.textContent = formatDeliveryStatusLabel(rec.deliveryStatus);
+
+      meta.appendChild(typeBadge);
+      meta.appendChild(payBadge);
+      meta.appendChild(delivBadge);
+
+      if (rec.deliveryContact) {
+        const contactBadge = document.createElement("span");
+        contactBadge.className = "registry-badge";
+        contactBadge.textContent = rec.deliveryContact;
+        meta.appendChild(contactBadge);
+      }
+
+      row.appendChild(top);
+      row.appendChild(main);
+      row.appendChild(meta);
+      els.adminRegistryList.appendChild(row);
+    });
+  }
+
+  // 100% CLEAN Certificate Text for Client / Email / Direct / Viber (ZERO technical or admin info!)
   function buildCleanCertificateText() {
     const pkg = getActivePackage();
     const cleanName = state.recipientName.trim();
@@ -354,31 +562,59 @@ const CONFIG = {
     return lines.join("\n");
   }
 
-  // Admin Order Request Text (sent to @Vl_Yosh in testMode; appends channel + contact ONLY for administrator)
+  // Internal Admin Order Payload (routed to @Vl_Yosh in testMode; hidden from regular clients!)
   function buildAdminRequestMessage() {
     const delivery = getActiveDelivery();
     const contactVal = getActiveDeliveryContact();
     const cleanCert = buildCleanCertificateText();
+    const payStatus = state.activeOrder
+      ? formatPaymentLabel(state.activeOrder.paymentStatus)
+      : (isElectronicChannel(delivery.id) ? "Очікує оплати" : "При отриманні");
+    const certTypeLabel = isElectronicChannel(delivery.id) ? "Електронний" : "У фірмовому конверті";
 
     const adminBlock = [
       "",
       "────────────────────────",
-      "ДАНІ ДОСТАВКИ (ЛИШЕ ДЛЯ АДМІНІСТРАТОРА):",
-      `Спосіб отримання: ${delivery.label}`,
-      `${delivery.contactLabel}: ${contactVal || "не вказано"}`
+      `Тип: ${certTypeLabel}`,
+      `Канал отримання: ${delivery.label}`,
+      `${delivery.contactLabel}: ${contactVal || "не вказано"}`,
+      `Статус оплати: ${payStatus}`
     ].join("\n");
 
     return `${cleanCert}${adminBlock}`;
   }
 
-  function buildSendUrl(message) {
+  function buildAdminTelegramUrl(message) {
     return `https://t.me/${CONFIG.contactValue}?text=${encodeURIComponent(message)}`;
+  }
+
+  // Client E-Delivery Channel URL (ONLY unlocked after paymentStatus === "paid"!)
+  function buildClientDeliveryUrl(channelId, contactVal, cleanCertText) {
+    const cleanContact = (contactVal || "").trim();
+    if (channelId === "email") {
+      const subject = encodeURIComponent(`${CONFIG.brandName} — Подарунковий сертифікат 2027 (${state.serial})`);
+      return `mailto:${encodeURIComponent(cleanContact)}?subject=${subject}&body=${encodeURIComponent(cleanCertText)}`;
+    }
+    if (channelId === "telegram") {
+      const cleanUser = cleanContact.replace(/^@/, "").replace(/\s+/g, "");
+      const target = CONFIG.testMode ? CONFIG.contactValue : (cleanUser && /^[a-zA-Z0-9_]{4,}$/.test(cleanUser) ? cleanUser : CONFIG.contactValue);
+      return `https://t.me/${target}?text=${encodeURIComponent(cleanCertText)}`;
+    }
+    if (channelId === "viber") {
+      return `viber://forward?text=${encodeURIComponent(cleanCertText)}`;
+    }
+    if (channelId === "instagram") {
+      const igUser = cleanContact.replace(/^@/, "").replace(/[^a-zA-Z0-9._]/g, "");
+      return igUser ? `https://ig.me/m/${encodeURIComponent(igUser)}` : "https://www.instagram.com/direct/inbox/";
+    }
+    return buildAdminTelegramUrl(buildAdminRequestMessage());
   }
 
   function setAdminMode(enabled, persist = true) {
     state.adminMode = Boolean(enabled);
     if (els.adminCertBar) els.adminCertBar.hidden = !state.adminMode;
     if (els.adminOverlayBox) els.adminOverlayBox.hidden = !state.adminMode;
+    if (state.adminMode) renderAdminRegistry();
     if (persist && typeof sessionStorage !== "undefined") {
       try {
         if (state.adminMode) {
@@ -448,7 +684,7 @@ const CONFIG = {
 
     if (els.packCtaText) els.packCtaText.textContent = CONFIG.ctaLabel;
     if (els.ctaHelper) {
-      els.ctaHelper.textContent = "Сертифікат упакується у фірмовий конверт із готовою заявкою для адміністратора";
+      els.ctaHelper.textContent = "Подарунковий сертифікат акуратно запакується у фірмовий конверт";
     }
 
     if (els.vcardHoursPill) els.vcardHoursPill.textContent = CONFIG.schedule;
@@ -616,34 +852,201 @@ const CONFIG = {
     }
   }
 
+  function createOrUpdateActiveOrder() {
+    const pkg = getActivePackage();
+    const delivery = getActiveDelivery();
+    const electronic = isElectronicChannel(delivery.id);
+    const existing = state.activeOrder && state.activeOrder.serial === state.serial ? state.activeOrder : null;
+
+    // Preserve paid status ONLY if user hasn't changed package or switched away from electronic
+    const keepPaid = Boolean(
+      existing &&
+      electronic &&
+      existing.certificateType === "electronic" &&
+      existing.packageId === pkg.id &&
+      existing.paymentStatus === "paid"
+    );
+
+    const record = {
+      serial: state.serial,
+      createdAt: existing ? existing.createdAt : new Date().toISOString(),
+      issueDate: state.issueDate,
+      packageId: pkg.id,
+      packageTitle: pkg.title,
+      price: pkg.price,
+      recipient: state.recipientName.trim() || "—",
+      sender: state.senderName.trim(),
+      wish: state.wish.trim(),
+      certificateType: electronic ? "electronic" : "envelope",
+      deliveryChannel: delivery.id,
+      deliveryLabel: delivery.label,
+      deliveryContact: getActiveDeliveryContact(),
+      paymentStatus: electronic ? (keepPaid ? "paid" : "pending") : "on_pickup",
+      paidAt: keepPaid && existing ? existing.paidAt : null,
+      deliveryStatus: electronic
+        ? (keepPaid ? (existing.deliveryStatus === "sent" ? "sent" : "ready_to_send") : "awaiting_payment")
+        : "preparing",
+      sentAt: keepPaid && existing ? existing.sentAt : null,
+      adminRoute: `@${CONFIG.contactValue}`
+    };
+
+    state.activeOrder = CertificateRegistry.upsert(record);
+    renderAdminRegistry();
+    return state.activeOrder;
+  }
+
+  function updatePaymentAndDeliveryUI() {
+    const pkg = getActivePackage();
+    const delivery = getActiveDelivery();
+    const electronic = isElectronicChannel(delivery.id);
+    const order = state.activeOrder;
+    const isPaid = Boolean(order && order.paymentStatus === "paid");
+    const isSent = Boolean(order && order.deliveryStatus === "sent");
+    const adminMessage = buildAdminRequestMessage();
+
+    if (els.paymentGateBox) els.paymentGateBox.hidden = !electronic;
+    if (els.envelopeStatusBox) els.envelopeStatusBox.hidden = electronic;
+
+    if (electronic) {
+      if (els.paymentStatusPill) {
+        els.paymentStatusPill.textContent = isPaid ? "Оплату підтверджено ✓" : "Очікує оплати";
+        els.paymentStatusPill.classList.toggle("is-paid", isPaid);
+        els.paymentStatusPill.classList.toggle("is-pending", !isPaid);
+      }
+
+      if (els.paymentGateNote) {
+        els.paymentGateNote.textContent = isPaid
+          ? `Оплату підтверджено. Натисніть кнопку нижче, щоб надіслати чистий сертифікат у ${delivery.label}.`
+          : `Після підтвердження онлайн-оплати сертифікат відкриється для відправки у ${delivery.label}.`;
+      }
+
+      if (els.payConfirmBtn && els.payConfirmText) {
+        els.payConfirmBtn.hidden = isPaid;
+        els.payConfirmText.textContent = `Оплатити онлайн · ${pkg.price}`;
+      }
+
+      if (els.eDeliveryBtn && els.eDeliveryText) {
+        if (isPaid) {
+          const cleanCert = buildCleanCertificateText();
+          els.eDeliveryBtn.classList.remove("is-locked");
+          els.eDeliveryBtn.setAttribute("aria-disabled", "false");
+          els.eDeliveryBtn.removeAttribute("tabindex");
+          els.eDeliveryBtn.href = buildClientDeliveryUrl(delivery.id, getActiveDeliveryContact(), cleanCert);
+          if (delivery.id !== "email" && delivery.id !== "viber") {
+            els.eDeliveryBtn.setAttribute("target", "_blank");
+            els.eDeliveryBtn.setAttribute("rel", "noopener noreferrer");
+          } else {
+            els.eDeliveryBtn.removeAttribute("target");
+            els.eDeliveryBtn.removeAttribute("rel");
+          }
+          els.eDeliveryText.textContent = `Надіслати сертифікат у ${delivery.label} ↗`;
+        } else {
+          els.eDeliveryBtn.classList.add("is-locked");
+          els.eDeliveryBtn.setAttribute("aria-disabled", "true");
+          els.eDeliveryBtn.setAttribute("tabindex", "-1");
+          els.eDeliveryBtn.href = "#";
+          els.eDeliveryText.textContent = `Відправка у ${delivery.label} відкриється після оплати`;
+        }
+      }
+
+      if (els.eDeliveryStatus) {
+        els.eDeliveryStatus.hidden = !isSent;
+        if (isSent) {
+          els.eDeliveryStatus.textContent =
+            delivery.id === "instagram"
+              ? "Текст сертифіката скопійовано та готовий до відправки в Instagram Direct ✓"
+              : `Сертифікат передано до відправки (${delivery.label}) ✓`;
+        }
+      }
+    } else if (els.envelopeConfirmBtn) {
+      els.envelopeConfirmBtn.href = buildAdminTelegramUrl(adminMessage);
+      if (els.envelopeConfirmText) {
+        els.envelopeConfirmText.textContent = "Підтвердити оформлення";
+      }
+    }
+
+    if (els.overlayAdminSendLink) {
+      els.overlayAdminSendLink.href = buildAdminTelegramUrl(adminMessage);
+    }
+    if (els.overlayAdminSendText) {
+      els.overlayAdminSendText.textContent = `Відкрити заявку в Telegram (@${CONFIG.contactValue}) ↗`;
+    }
+    if (els.overlayMessagePreview) {
+      els.overlayMessagePreview.textContent = adminMessage;
+    }
+  }
+
+  function handleOnlinePaymentConfirm() {
+    if (!isElectronicChannel(state.deliveryId)) return;
+    if (!state.activeOrder) {
+      createOrUpdateActiveOrder();
+    }
+
+    const gateway = (CONFIG.paymentGatewayUrl || "").trim();
+    if (gateway && typeof window !== "undefined" && typeof window.open === "function") {
+      const sep = gateway.includes("?") ? "&" : "?";
+      window.open(`${gateway}${sep}serial=${encodeURIComponent(state.serial)}`, "_blank", "noopener,noreferrer");
+    }
+
+    state.activeOrder = CertificateRegistry.update(state.serial, {
+      paymentStatus: "paid",
+      paidAt: new Date().toISOString(),
+      deliveryStatus: "ready_to_send"
+    }) || state.activeOrder;
+
+    renderAdminRegistry();
+    updatePaymentAndDeliveryUI();
+  }
+
+  function handleElectronicDispatch(event) {
+    // Hard payment gate: NEVER dispatch electronic certificate without confirmed payment!
+    if (!state.activeOrder || state.activeOrder.paymentStatus !== "paid") {
+      if (event && typeof event.preventDefault === "function") event.preventDefault();
+      return;
+    }
+
+    const delivery = getActiveDelivery();
+    if (delivery.id === "instagram") {
+      const cleanCert = buildCleanCertificateText();
+      copyTextToClipboard(cleanCert, null, "");
+    }
+
+    state.activeOrder = CertificateRegistry.update(state.serial, {
+      deliveryStatus: "sent",
+      sentAt: new Date().toISOString()
+    }) || state.activeOrder;
+
+    renderAdminRegistry();
+    updatePaymentAndDeliveryUI();
+  }
+
   function updateOverlayContent() {
     const pkg = getActivePackage();
     const delivery = getActiveDelivery();
     const cleanName = state.recipientName.trim();
     const cleanSender = state.senderName.trim();
     const cleanWish = state.wish.trim();
-    const contactVal = getActiveDeliveryContact();
-    const adminMessage = buildAdminRequestMessage();
 
     els.envCardPackage.textContent = pkg.title;
     els.envCardPrice.textContent = pkg.price;
     els.envCardRecipient.textContent = `Для кого: ${cleanName || "—"}`;
 
-    if (els.envSummaryScenario) els.envSummaryScenario.textContent = "Заявка адміністратору";
+    if (els.envSummaryScenario) {
+      els.envSummaryScenario.textContent = isElectronicChannel(delivery.id)
+        ? "Електронний сертифікат"
+        : "У фірмовому конверті";
+    }
     els.envSumTo.textContent = cleanName || "—";
     if (els.envSumFromRow && els.envSumFrom) {
       els.envSumFromRow.hidden = !cleanSender;
       els.envSumFrom.textContent = cleanSender || "—";
     }
     if (els.envSumDelivery) els.envSumDelivery.textContent = delivery.label;
-    if (els.envSumContact) els.envSumContact.textContent = contactVal || "не вказано";
     els.envSumPackage.textContent = `${pkg.title} (${pkg.price})`;
     els.envSumWish.textContent = cleanWish || "—";
     if (els.envSumSerial) els.envSumSerial.textContent = `${state.issueDate} · ${state.serial}`;
 
-    els.overlayMessagePreview.textContent = adminMessage;
-    els.overlaySendLink.href = buildSendUrl(adminMessage);
-    els.overlaySendText.textContent = `Надіслати заявку в Telegram (@${CONFIG.contactValue})`;
+    updatePaymentAndDeliveryUI();
   }
 
   function updateUI() {
@@ -978,6 +1381,8 @@ const CONFIG = {
       closeOverlayTimer = null;
     }
 
+    // Register or update certificate order in localStorage/API registry on checkout
+    createOrUpdateActiveOrder();
     updateOverlayContent();
     els.overlay.hidden = false;
     document.body.classList.add("is-modal-open");
@@ -1012,10 +1417,6 @@ const CONFIG = {
     } else {
       fallbackCopy(text, markCopied, labelEl);
     }
-  }
-
-  function copyMessageText() {
-    copyTextToClipboard(buildAdminRequestMessage(), els.overlayCopyText, "Скопіювати текст");
   }
 
   function copyCleanCertificateText() {
@@ -1089,12 +1490,32 @@ const CONFIG = {
     if (els.overlayPngBtn) els.overlayPngBtn.addEventListener("click", exportCertificatePng);
     if (els.overlayCopyCleanBtn) els.overlayCopyCleanBtn.addEventListener("click", copyCleanCertificateText);
 
+    if (els.payConfirmBtn) els.payConfirmBtn.addEventListener("click", handleOnlinePaymentConfirm);
+    if (els.eDeliveryBtn) els.eDeliveryBtn.addEventListener("click", handleElectronicDispatch);
+
+    if (els.registryExportCsvBtn) {
+      els.registryExportCsvBtn.addEventListener("click", () => {
+        downloadTextFile("the-dappers-certificates-2027.csv", CertificateRegistry.toCsv(), "text/csv;charset=utf-8");
+      });
+    }
+    if (els.registryExportJsonBtn) {
+      els.registryExportJsonBtn.addEventListener("click", () => {
+        downloadTextFile("the-dappers-certificates-2027.json", CertificateRegistry.toJson(), "application/json;charset=utf-8");
+      });
+    }
+    if (els.registryClearBtn) {
+      els.registryClearBtn.addEventListener("click", () => {
+        CertificateRegistry.clear();
+        state.activeOrder = null;
+        renderAdminRegistry();
+      });
+    }
+
     els.packCta.addEventListener("click", openEnvelopeOverlay);
     els.overlayClose.addEventListener("click", closeEnvelopeOverlay);
     els.overlayBackdrop.addEventListener("click", closeEnvelopeOverlay);
     els.overlayEditBtn.addEventListener("click", closeEnvelopeOverlay);
     els.overlayReplayBtn.addEventListener("click", triggerEnvelopeAnimation);
-    els.overlayCopyBtn.addEventListener("click", copyMessageText);
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !els.overlay.hidden) {
@@ -1388,6 +1809,7 @@ const CONFIG = {
   els.wishInput.value = state.wish;
   bindEvents();
   initAdminMode();
+  renderAdminRegistry();
   updateUI();
   hydrateGarlandRigs();
   initIndependentScrollPhysics();
