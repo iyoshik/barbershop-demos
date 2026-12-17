@@ -101,6 +101,7 @@ const CONFIG = {
   };
 
   const els = {
+    heroGarlandImg: document.getElementById("hero-garland-img"),
     logoImg: document.getElementById("cert-logo-img"),
     logoFallback: document.getElementById("cert-logo-fallback"),
     docTitle: document.getElementById("cert-doc-title"),
@@ -218,20 +219,16 @@ const CONFIG = {
     }
   }
 
-  function createPackageOrnamentSvg() {
-    const ns = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("class", "pkg-ornament-svg");
-    svg.setAttribute("width", "24");
-    svg.setAttribute("height", "28");
-    svg.setAttribute("viewBox", "0 0 52 58");
-    svg.setAttribute("aria-hidden", "true");
-
-    const use = document.createElementNS(ns, "use");
-    use.setAttribute("href", "#sym-ornament-scissors");
-    svg.appendChild(use);
-
-    return svg;
+  function createPackageBaubleImg() {
+    const img = document.createElement("img");
+    img.className = "pkg-bauble-img";
+    img.src = "assets/bauble_2027.jpg";
+    img.alt = "";
+    img.width = 38;
+    img.height = 38;
+    img.decoding = "async";
+    img.setAttribute("aria-hidden", "true");
+    return img;
   }
 
   function getActiveScenario() {
@@ -429,7 +426,7 @@ const CONFIG = {
       const ornamentWrap = document.createElement("span");
       ornamentWrap.className = "pkg-ornament-wrap";
       ornamentWrap.setAttribute("aria-hidden", "true");
-      ornamentWrap.appendChild(createPackageOrnamentSvg());
+      ornamentWrap.appendChild(createPackageBaubleImg());
 
       const info = document.createElement("span");
       info.className = "package-info";
@@ -634,50 +631,6 @@ const CONFIG = {
     return lines;
   }
 
-  function drawCanvasPineCorner(ctx, cx, cy, flipX, flipY) {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(flipX, flipY);
-    ctx.lineCap = "round";
-
-    // Subtle dark pine underlay
-    ctx.strokeStyle = "rgba(25, 51, 35, 0.72)";
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.quadraticCurveTo(75, 42, 165, 58);
-    ctx.moveTo(0, 0);
-    ctx.quadraticCurveTo(36, 75, 52, 165);
-    ctx.stroke();
-
-    // Fine gold/bronze needles
-    ctx.strokeStyle = "rgba(200, 157, 84, 0.55)";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.quadraticCurveTo(75, 42, 170, 60);
-    ctx.moveTo(0, 0);
-    ctx.quadraticCurveTo(36, 75, 54, 170);
-    for (let i = 1; i <= 6; i += 1) {
-      const x = i * 24;
-      const y = i * 9;
-      ctx.moveTo(x, y);
-      ctx.lineTo(x + 22, y - 16);
-      ctx.moveTo(x, y);
-      ctx.lineTo(x + 10, y + 24);
-    }
-    for (let i = 1; i <= 6; i += 1) {
-      const x = i * 8;
-      const y = i * 24;
-      ctx.moveTo(x, y);
-      ctx.lineTo(x + 24, y - 8);
-      ctx.moveTo(x, y);
-      ctx.lineTo(x - 14, y + 20);
-    }
-    ctx.stroke();
-    ctx.restore();
-  }
-
   function exportCertificatePng() {
     const canvas = document.createElement("canvas");
     const W = 1080;
@@ -702,7 +655,22 @@ const CONFIG = {
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Double perimeter gold-bronze frame (ref_05)
+    // Subtle 3D green pine & barber bauble garland at top of certificate
+    if (els.heroGarlandImg && els.heroGarlandImg.complete && els.heroGarlandImg.naturalWidth > 0) {
+      try {
+        ctx.save();
+        ctx.globalAlpha = 0.88;
+        ctx.drawImage(els.heroGarlandImg, 64, 62, W - 128, 172);
+        const fade = ctx.createLinearGradient(0, 165, 0, 240);
+        fade.addColorStop(0, "rgba(18, 20, 25, 0)");
+        fade.addColorStop(1, "rgba(18, 20, 25, 1)");
+        ctx.fillStyle = fade;
+        ctx.fillRect(60, 165, W - 120, 80);
+        ctx.restore();
+      } catch (_) {}
+    }
+
+    // Clean double perimeter gold-bronze frame (ref_05, zero spiderwebs)
     ctx.strokeStyle = "#C89D54";
     ctx.lineWidth = 3;
     ctx.strokeRect(42, 42, W - 84, H - 84);
@@ -710,82 +678,52 @@ const CONFIG = {
     ctx.lineWidth = 1.5;
     ctx.strokeRect(58, 58, W - 116, H - 116);
 
-    // Midpoint diamond clasps
-    const clasps = [
-      [W / 2, 42],
-      [W / 2, H - 42],
-      [42, H / 2],
-      [W - 42, H / 2]
-    ];
-    clasps.forEach(([x, y]) => {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.fillStyle = "#0E0F12";
-      ctx.strokeStyle = "#C89D54";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(0, -14);
-      ctx.lineTo(14, 0);
-      ctx.lineTo(0, 14);
-      ctx.lineTo(-14, 0);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-    });
-
-    // 4-corner engraved pine sprigs
-    drawCanvasPineCorner(ctx, 52, 52, 1, 1);
-    drawCanvasPineCorner(ctx, W - 52, 52, -1, 1);
-    drawCanvasPineCorner(ctx, 52, H - 52, 1, -1);
-    drawCanvasPineCorner(ctx, W - 52, H - 52, -1, -1);
-
     // Edition badge
     ctx.textAlign = "center";
     ctx.fillStyle = "#E8CA90";
     ctx.font = "600 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-    ctx.fillText("NEW YEAR 2027 • SPECIAL EDITION", W / 2, 134);
+    ctx.fillText("NEW YEAR 2027 • SPECIAL EDITION", W / 2, 266);
 
     // Real Logo or Clean Wordmark
-    let cursorY = 272;
+    let cursorY = 398;
     if (els.logoImg && els.logoImg.complete && els.logoImg.naturalWidth > 0) {
-      const targetH = 112;
+      const targetH = 104;
       const ratio = els.logoImg.naturalWidth / els.logoImg.naturalHeight;
-      const targetW = Math.min(280, targetH * ratio);
+      const targetW = Math.min(260, targetH * ratio);
       const drawH = targetW / ratio;
       const bx = (W - targetW - 36) / 2;
-      const by = 166;
+      const by = 294;
       ctx.fillStyle = "#000000";
-      ctx.fillRect(bx, by, targetW + 36, drawH + 24);
+      ctx.fillRect(bx, by, targetW + 36, drawH + 22);
       ctx.strokeStyle = "rgba(200, 157, 84, 0.55)";
       ctx.lineWidth = 2;
-      ctx.strokeRect(bx, by, targetW + 36, drawH + 24);
+      ctx.strokeRect(bx, by, targetW + 36, drawH + 22);
       try {
-        ctx.drawImage(els.logoImg, bx + 18, by + 12, targetW, drawH);
+        ctx.drawImage(els.logoImg, bx + 18, by + 11, targetW, drawH);
       } catch (_) {
         ctx.fillStyle = "#F4F5F7";
         ctx.font = "700 36px Georgia, serif";
-        ctx.fillText(`${CONFIG.brandName} • ${CONFIG.established}`, W / 2, 232);
+        ctx.fillText(`${CONFIG.brandName} • ${CONFIG.established}`, W / 2, 354);
       }
-      cursorY = by + drawH + 92;
+      cursorY = by + drawH + 86;
     } else {
       ctx.fillStyle = "#F4F5F7";
       ctx.font = "700 42px Georgia, serif";
-      ctx.fillText(CONFIG.brandName, W / 2, 224);
+      ctx.fillText(CONFIG.brandName, W / 2, 344);
       ctx.fillStyle = "#C89D54";
       ctx.font = "600 22px -apple-system, sans-serif";
-      ctx.fillText(CONFIG.established, W / 2, 258);
-      cursorY = 330;
+      ctx.fillText(CONFIG.established, W / 2, 378);
+      cursorY = 446;
     }
 
     // Main title & subtitle
     ctx.fillStyle = "#C89D54";
-    ctx.font = "700 50px Georgia, serif";
+    ctx.font = "700 48px Georgia, serif";
     ctx.fillText(scenario.docTitle, W / 2, cursorY);
 
     ctx.fillStyle = "#D2D6DF";
-    ctx.font = "600 24px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-    ctx.fillText(scenario.docSubtitle, W / 2, cursorY + 46);
+    ctx.font = "600 23px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    ctx.fillText(scenario.docSubtitle, W / 2, cursorY + 42);
 
     // Structured fields
     const rows = [
@@ -797,68 +735,68 @@ const CONFIG = {
       ["ДАТА / НОМЕР:", `${state.issueDate}  ·  ${state.serial}`]
     ];
 
-    let rowY = cursorY + 132;
+    let rowY = cursorY + 112;
     const leftX = 128;
     const rightX = W - 128;
     rows.forEach(([label, val]) => {
       ctx.textAlign = "left";
       ctx.fillStyle = "#9AA0A6";
-      ctx.font = "600 23px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.font = "600 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText(label, leftX, rowY);
 
       ctx.textAlign = "right";
       ctx.fillStyle = label.includes("СУМА") ? "#C89D54" : "#F4F5F7";
-      ctx.font = "700 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.font = "700 27px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText(val, rightX, rowY);
 
       ctx.strokeStyle = "rgba(139, 109, 54, 0.4)";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(leftX, rowY + 18);
-      ctx.lineTo(rightX, rowY + 18);
+      ctx.moveTo(leftX, rowY + 16);
+      ctx.lineTo(rightX, rowY + 16);
       ctx.stroke();
-      rowY += 76;
+      rowY += 68;
     });
 
     // Holiday Wish Ribbon Plaque
-    const plaqueY = rowY + 28;
+    const plaqueY = rowY + 18;
     ctx.fillStyle = "rgba(13, 27, 19, 0.72)";
-    ctx.fillRect(128, plaqueY, W - 256, 126);
+    ctx.fillRect(128, plaqueY, W - 256, 114);
     ctx.strokeStyle = "rgba(200, 157, 84, 0.65)";
     ctx.lineWidth = 2;
-    ctx.strokeRect(128, plaqueY, W - 256, 126);
+    ctx.strokeRect(128, plaqueY, W - 256, 114);
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#C89D54";
-    ctx.font = "700 20px -apple-system, sans-serif";
-    ctx.fillText("З НОВИМ РОКОМ 2027 • HAPPY NEW YEAR 2027", W / 2, plaqueY + 42);
+    ctx.font = "700 19px -apple-system, sans-serif";
+    ctx.fillText("З НОВИМ РОКОМ 2027 • HAPPY NEW YEAR 2027", W / 2, plaqueY + 38);
 
     ctx.fillStyle = "#EAD09B";
-    ctx.font = "italic 28px Georgia, serif";
+    ctx.font = "italic 26px Georgia, serif";
     const wishLines = wrapCanvasText(ctx, cleanWish ? `«${cleanWish}»` : "«З найкращими побажаннями»", W - 320);
     wishLines.slice(0, 2).forEach((line, i) => {
-      ctx.fillText(line, W / 2, plaqueY + 84 + i * 32);
+      ctx.fillText(line, W / 2, plaqueY + 78 + i * 30);
     });
 
     // Footer Mini Business Card
-    const footerY = H - 220;
+    const footerY = H - 208;
     ctx.fillStyle = "#C89D54";
     ctx.font = "700 24px -apple-system, sans-serif";
     ctx.fillText("THE DAPPERS BARBERSHOP • ДНІПРО", W / 2, footerY);
 
     ctx.fillStyle = "#F4F5F7";
     ctx.font = "500 22px -apple-system, sans-serif";
-    ctx.fillText(CONFIG.addressFull, W / 2, footerY + 38);
+    ctx.fillText(CONFIG.addressFull, W / 2, footerY + 36);
 
     const contactLineParts = [CONFIG.schedule, `Telegram: @${brandTg}`];
     if (adminPhone) contactLineParts.push(`Тел.: ${adminPhone}`);
     ctx.fillStyle = "#9AA0A6";
     ctx.font = "500 21px -apple-system, sans-serif";
-    ctx.fillText(contactLineParts.join("  ·  "), W / 2, footerY + 74);
+    ctx.fillText(contactLineParts.join("  ·  "), W / 2, footerY + 70);
 
     ctx.fillStyle = "#E8CA90";
     ctx.font = "600 22px -apple-system, sans-serif";
-    ctx.fillText(`Онлайн-запис: ${CONFIG.bookingUrl.replace(/^https?:\/\//, "")}`, W / 2, footerY + 112);
+    ctx.fillText(`Онлайн-запис: ${CONFIG.bookingUrl.replace(/^https?:\/\//, "")}`, W / 2, footerY + 106);
 
     try {
       const link = document.createElement("a");

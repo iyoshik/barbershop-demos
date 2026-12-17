@@ -70,14 +70,6 @@ textarea {
   display: none !important;
 }
 
-.svg-sprite {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
 /* Page Shell (generous bottom clearance >= 96px + safe-area for iPhone SE Safari floating bar) */
 .page {
   width: 100%;
@@ -124,54 +116,12 @@ textarea {
   z-index: 2;
 }
 
-/* Compact 4-corner engraved pine accents (hard-constrained 24px–36px, never overlap text) */
-.corner-pine {
-  position: absolute;
-  width: 36px;
-  height: 36px;
-  max-width: 36px;
-  max-height: 36px;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0.34;
-  z-index: 1;
-}
-
-.corner-pine--sm {
-  width: 28px;
-  height: 28px;
-  max-width: 28px;
-  max-height: 28px;
-  opacity: 0.24;
-}
-
-.corner-pine--tl {
-  top: 5px;
-  left: 5px;
-}
-
-.corner-pine--tr {
-  top: 5px;
-  right: 5px;
-  transform: scaleX(-1);
-}
-
-.corner-pine--bl {
-  bottom: 5px;
-  left: 5px;
-  transform: scaleY(-1);
-}
-
-.corner-pine--br {
-  bottom: 5px;
-  right: 5px;
-  transform: scale(-1, -1);
-}
-
-/* In-Flow Dedicated Barber Bauble Garland Bands (ZERO overlap with text or headings!) */
+/* ============================================================
+   3D Green Pine & Barber Bauble Garlands (ref_06, zero spiderwebs)
+   ============================================================ */
 .garland-band {
   position: relative;
-  z-index: 3;
+  z-index: 1;
   width: 100%;
   max-width: 100%;
   overflow: hidden;
@@ -182,57 +132,59 @@ textarea {
 
 .garland-band--header {
   margin-top: 8px;
-  height: 44px;
-  max-height: 44px;
+  height: 106px;
+  max-height: 112px;
+  border-radius: 14px;
 }
 
 .garland-band--card {
-  padding: 8px 10px 0;
-  height: 46px;
-  max-height: 46px;
+  padding: 10px 10px 0;
+  height: 98px;
+  max-height: 102px;
 }
 
 .garland-band--panel {
-  padding: 8px 10px 0;
-  height: 42px;
-  max-height: 42px;
+  padding: 10px 10px 0;
+  height: 66px;
+  max-height: 70px;
 }
 
-.garland {
+.garland-img {
   display: block;
   width: 100%;
   max-width: 100%;
-  overflow: hidden;
+  height: 100%;
+  object-fit: cover;
   pointer-events: none;
   user-select: none;
+  border-radius: 10px;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.92) 16%,
+    rgba(0, 0, 0, 0.96) 72%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.92) 16%,
+    rgba(0, 0, 0, 0.96) 72%,
+    transparent 100%
+  );
 }
 
-.garland--header {
-  height: 44px;
-  max-height: 44px;
+.garland-img--header {
+  object-position: center 46%;
 }
 
-.garland--card {
-  height: 38px;
-  max-height: 38px;
+.garland-img--card {
+  object-position: center 48%;
 }
 
-.garland--panel {
-  height: 34px;
-  max-height: 34px;
-}
-
-.lantern-glow {
-  animation: lanternBreathe 5.4s ease-in-out infinite;
-}
-
-@keyframes lanternBreathe {
-  0%, 100% {
-    opacity: 0.62;
-  }
-  50% {
-    opacity: 1;
-  }
+.garland-img--panel {
+  object-position: center 36%;
+  opacity: 0.92;
 }
 
 /* Topbar */
@@ -533,15 +485,29 @@ textarea {
   color: #C7CBD4;
 }
 
-.cert-ornament {
+.cert-bauble-medallion {
   flex-shrink: 0;
-  width: 44px;
-  height: 48px;
-  max-width: 44px;
-  max-height: 48px;
+  width: 52px;
+  height: 52px;
+  max-width: 52px;
+  max-height: 52px;
+  border-radius: 50%;
   overflow: hidden;
+  border: 1px solid rgba(200, 157, 84, 0.58);
+  background: #121419;
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.6),
+    0 0 12px rgba(200, 157, 84, 0.16);
   pointer-events: none;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+}
+
+.cert-bauble-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  pointer-events: none;
 }
 
 /* Wish Ribbon (ref_05 plaque) */
@@ -862,28 +828,32 @@ textarea {
   flex-shrink: 0;
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(145deg, rgba(13, 27, 19, 0.68), rgba(14, 15, 18, 0.92));
-  border: 1px solid rgba(200, 157, 84, 0.36);
-  transition: border-color 160ms ease, background-color 160ms ease;
+  overflow: hidden;
+  background: #121419;
+  border: 1px solid rgba(200, 157, 84, 0.44);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .package-card[aria-checked="true"] .pkg-ornament-wrap {
   border-color: var(--accent);
-  background: linear-gradient(145deg, rgba(13, 27, 19, 0.88), rgba(200, 157, 84, 0.16));
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.48),
+    0 0 10px rgba(200, 157, 84, 0.25);
 }
 
-.pkg-ornament-svg {
-  width: 24px;
-  height: 28px;
-  max-width: 24px;
-  max-height: 28px;
-  overflow: hidden;
-  pointer-events: none;
+.pkg-bauble-img {
   display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  pointer-events: none;
 }
 
 .package-info {
@@ -1256,11 +1226,15 @@ textarea {
   background: linear-gradient(90deg, transparent, rgba(200, 157, 84, 0.42), transparent);
 }
 
-.footer-ornament-dot {
-  width: 22px;
-  height: 26px;
-  max-width: 22px;
-  max-height: 26px;
+.footer-bauble-img {
+  width: 28px;
+  height: 28px;
+  max-width: 28px;
+  max-height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 157, 84, 0.48);
+  object-fit: cover;
+  object-position: center 54%;
   overflow: hidden;
   pointer-events: none;
   flex-shrink: 0;
@@ -1519,28 +1493,6 @@ textarea {
   border-radius: 6px;
   border: 1px solid rgba(139, 109, 54, 0.24);
   pointer-events: none;
-}
-
-.env-pine {
-  position: absolute;
-  bottom: 5px;
-  width: 32px;
-  height: 32px;
-  max-width: 32px;
-  max-height: 32px;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0.36;
-}
-
-.env-pine--bl {
-  left: 5px;
-  transform: scaleY(-1);
-}
-
-.env-pine--br {
-  right: 5px;
-  transform: scale(-1, -1);
 }
 
 .env-emboss {
@@ -1934,25 +1886,26 @@ textarea {
     font-size: 9.5px;
   }
 
-  .cert-ornament {
-    width: 38px;
-    height: 42px;
-    max-width: 38px;
-    max-height: 42px;
+  .garland-band--header {
+    height: 92px;
+    max-height: 96px;
   }
 
-  .corner-pine {
-    width: 32px;
-    height: 32px;
-    max-width: 32px;
-    max-height: 32px;
+  .garland-band--card {
+    height: 84px;
+    max-height: 88px;
   }
 
-  .corner-pine--sm {
-    width: 24px;
-    height: 24px;
-    max-width: 24px;
-    max-height: 24px;
+  .garland-band--panel {
+    height: 54px;
+    max-height: 58px;
+  }
+
+  .cert-bauble-medallion {
+    width: 44px;
+    height: 44px;
+    max-width: 44px;
+    max-height: 44px;
   }
 
   .panel-inner {
@@ -1967,11 +1920,6 @@ textarea {
   .pkg-ornament-wrap {
     width: 36px;
     height: 36px;
-  }
-
-  .pkg-ornament-svg {
-    width: 24px;
-    height: 28px;
   }
 
   .package-title {
@@ -2043,10 +1991,6 @@ textarea {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-  }
-
-  .lantern-glow {
-    opacity: 0.88;
   }
 
   .envelope-stage.is-packing .env-mini-cert {
