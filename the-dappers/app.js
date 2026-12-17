@@ -221,10 +221,10 @@ const CONFIG = {
   function createPackageBaubleImg() {
     const img = document.createElement("img");
     img.className = "pkg-bauble-img";
-    img.src = "assets/bauble_2027.jpg";
+    img.src = "assets/decor/bauble.png";
     img.alt = "";
-    img.width = 38;
-    img.height = 38;
+    img.width = 160;
+    img.height = 190;
     img.decoding = "async";
     img.setAttribute("aria-hidden", "true");
     return img;

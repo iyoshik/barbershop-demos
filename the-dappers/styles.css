@@ -118,12 +118,12 @@ textarea {
 }
 
 /* ============================================================
-   Standalone Volumetric Hanging Ornaments Over Plaque Rims
+   Standalone Volumetric Transparent PNG Ornaments (from ref_06)
    ============================================================ */
 .plaque-shell {
   position: relative;
   width: 100%;
-  margin-top: 6px;
+  margin-top: 16px;
 }
 
 .overlay-shell {
@@ -142,183 +142,132 @@ textarea {
 
 .plaque-hangers {
   position: absolute;
-  top: -10px;
-  left: 6px;
-  right: 6px;
-  height: 46px;
+  top: -16px;
+  left: 2px;
+  right: 2px;
+  height: 68px;
   z-index: 12;
   pointer-events: none;
   user-select: none;
 }
 
+.plaque-hangers--cert {
+  top: -18px;
+  height: 76px;
+}
+
 .header-hangers {
   position: relative;
   width: 100%;
-  height: 52px;
-  margin-top: 8px;
+  height: 78px;
+  margin-top: 6px;
   z-index: 6;
   pointer-events: none;
   user-select: none;
 }
 
-.hanger-cord {
+.decor-obj {
   position: absolute;
-  top: 7px;
-  left: 4px;
-  right: 4px;
-  height: 2px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    rgba(139, 109, 54, 0.25) 0%,
-    rgba(200, 157, 84, 0.85) 22%,
-    rgba(139, 109, 54, 0.72) 50%,
-    rgba(200, 157, 84, 0.85) 78%,
-    rgba(139, 109, 54, 0.25) 100%
-  );
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
-}
-
-.hanger-node {
-  position: absolute;
-  top: 6px;
-  pointer-events: none;
-}
-
-/* Header rail positions (spread cleanly across 375px with zero overflow) */
-.hanger-node--pine-l { left: 0; top: 0; }
-.hanger-node--pine-r { right: 0; top: 0; }
-.hanger-node--h1 { left: 15%; top: 7px; }
-.hanger-node--h2 { left: 30%; top: 7px; }
-.hanger-node--h3 { left: 47%; top: 7px; }
-.hanger-node--h4 { right: 29%; top: 7px; }
-.hanger-node--h5 { right: 16%; top: 7px; }
-
-/* Certificate rim positions (clear of center NEW YEAR 2027 pill) */
-.hanger-node--corner-l { left: 0; top: 0; }
-.hanger-node--corner-r { right: 0; top: 0; }
-.hanger-node--c1 { left: 16%; top: 10px; }
-.hanger-node--c2 { right: 16%; top: 10px; }
-
-/* Panel & vcard rim positions (subtle, flanking center gap above panel header) */
-.hanger-node--p1 { left: 20%; top: 9px; }
-.hanger-node--p2 { right: 20%; top: 9px; }
-
-.pine-sprig-svg {
   display: block;
-  overflow: visible;
+  height: auto;
   pointer-events: none;
-  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.76));
+  user-select: none;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.78));
 }
 
-.pine-sprig-svg--flip {
-  transform: scaleX(-1);
-}
-
-.orn-svg {
-  display: block;
-  overflow: visible;
-  pointer-events: none;
-  filter: drop-shadow(0 7px 10px rgba(0, 0, 0, 0.78));
-}
-
-/* Standalone 3D Matte Graphite Bauble (brass cap + spherical lighting, no TD) */
-.orn-bauble {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  flex-shrink: 0;
-  pointer-events: none;
-  filter: drop-shadow(0 8px 11px rgba(0, 0, 0, 0.8));
-}
-
-.orn-bauble-cap {
-  position: relative;
-  width: 9px;
-  height: 5px;
-  border-radius: 2px 2px 1px 1px;
-  background: linear-gradient(90deg, #7C5F2C 0%, #F0D496 42%, #C89D54 75%, #6A4F22 100%);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
-  margin-bottom: -2px;
+/* Pine branches with braided golden cord */
+.decor-pine {
+  top: 0;
   z-index: 2;
 }
 
-.orn-bauble-cap::before {
-  content: "";
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  width: 5px;
-  height: 5px;
-  margin-left: -2.5px;
-  border-radius: 50%;
-  border: 1.2px solid #D9B166;
+.decor-pine--hl {
+  left: 0;
+  width: 152px;
 }
 
-.orn-bauble-sphere {
-  position: relative;
+.decor-pine--hr {
+  right: 0;
+  width: 152px;
+}
+
+.decor-pine--cl {
+  left: 2px;
+  width: 128px;
+}
+
+.decor-pine--cr {
+  right: 2px;
+  width: 128px;
+}
+
+.decor-pine--pl {
+  left: 2px;
+  width: 112px;
+}
+
+.decor-pine--pr {
+  right: 2px;
+  width: 112px;
+}
+
+/* Header hanging baubles, lanterns & icicle */
+.decor-bauble {
+  width: 44px;
+  z-index: 3;
+}
+
+.decor-lantern {
+  width: 28px;
+  z-index: 3;
+}
+
+.decor-icicle {
+  width: 15px;
+  z-index: 3;
+}
+
+.decor-h1 { left: 9%; top: 24px; }
+.decor-h2 { left: 25%; top: 22px; }
+.decor-h3 { left: 48%; top: 14px; }
+.decor-h4 { right: 25%; top: 22px; }
+.decor-h5 { right: 9%; top: 24px; }
+
+/* Certificate rim flanking pendants */
+.decor-c1 { left: 9%; top: 26px; width: 28px; }
+.decor-c2 { right: 10%; top: 22px; width: 14px; }
+
+/* Panel & overlay rim pendants (cleanly positioned above panel header) */
+.decor-bauble--sm { width: 32px; }
+.decor-lantern--sm { width: 23px; }
+.decor-icicle--sm { width: 12px; }
+
+.decor-p1 { left: 28%; top: 18px; }
+.decor-p2 { right: 28%; top: 18px; }
+
+/* Certificate structured grid matte bauble */
+.cert-bauble-png {
+  flex-shrink: 0;
   display: block;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 1px solid rgba(200, 157, 84, 0.56);
-  background: #12141A;
-}
-
-.orn-bauble-sphere::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 30% 24%,
-    rgba(244, 218, 158, 0.24) 0%,
-    rgba(200, 157, 84, 0.04) 36%,
-    rgba(0, 0, 0, 0.56) 100%
-  );
-  box-shadow:
-    inset 0 2px 3px rgba(244, 218, 158, 0.22),
-    inset 0 -5px 10px rgba(0, 0, 0, 0.72);
+  width: 54px;
+  height: auto;
   pointer-events: none;
+  filter: drop-shadow(0 9px 14px rgba(0, 0, 0, 0.8));
 }
 
-.orn-bauble-sphere img {
+/* Footer matte bauble */
+.footer-bauble-png {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 54%;
+  width: 34px;
+  height: auto;
+  flex-shrink: 0;
   pointer-events: none;
-}
-
-.orn-bauble--sm .orn-bauble-sphere {
-  width: 24px;
-  height: 24px;
-}
-
-.orn-bauble--sm .orn-bauble-cap {
-  width: 7px;
-  height: 4px;
-}
-
-.orn-bauble--md .orn-bauble-sphere {
-  width: 32px;
-  height: 32px;
-}
-
-.orn-bauble--lg .orn-bauble-sphere {
-  width: 46px;
-  height: 46px;
-}
-
-.orn-bauble--lg .orn-bauble-cap {
-  width: 11px;
-  height: 6px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.78));
 }
 
 /* Scroll-Reactive Pendulum Physics (GPU transform-only, pointer-events: none) */
 .sway-item {
-  transform-origin: 50% 0%;
+  transform-origin: top center;
   will-change: transform;
   pointer-events: none;
   transform: rotate(calc(var(--sway-deg, 0deg) * var(--sway-weight, 0.8)));
@@ -454,7 +403,7 @@ textarea {
 .cert-inner {
   position: relative;
   z-index: 4;
-  padding: 36px 18px 18px;
+  padding: 46px 18px 18px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -805,7 +754,7 @@ textarea {
 .panel-inner {
   position: relative;
   z-index: 4;
-  padding: 34px 16px 18px;
+  padding: 50px 16px 18px;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -964,32 +913,18 @@ textarea {
 .pkg-ornament-wrap {
   flex-shrink: 0;
   width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  height: 46px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  background: #121419;
-  border: 1px solid rgba(200, 157, 84, 0.44);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42);
   pointer-events: none;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
-}
-
-.package-card[aria-checked="true"] .pkg-ornament-wrap {
-  border-color: var(--accent);
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.48),
-    0 0 10px rgba(200, 157, 84, 0.25);
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.76));
 }
 
 .pkg-bauble-img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 54%;
+  width: 38px;
+  height: auto;
   pointer-events: none;
 }
 
@@ -1428,7 +1363,7 @@ textarea {
 .overlay-inner {
   position: relative;
   z-index: 4;
-  padding: 34px 16px 22px;
+  padding: 50px 16px 22px;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -1993,8 +1928,35 @@ textarea {
     font-size: 20.5px;
   }
 
+  .header-hangers {
+    height: 74px;
+  }
+
+  .decor-pine--hl,
+  .decor-pine--hr {
+    width: 138px;
+  }
+
+  .decor-pine--cl,
+  .decor-pine--cr {
+    width: 114px;
+  }
+
+  .decor-pine--pl,
+  .decor-pine--pr {
+    width: 100px;
+  }
+
+  .decor-bauble {
+    width: 40px;
+  }
+
+  .decor-bauble--sm {
+    width: 30px;
+  }
+
   .cert-inner {
-    padding: 34px 14px 15px;
+    padding: 44px 14px 15px;
   }
 
   .cert-logo-img {
@@ -2015,13 +1977,12 @@ textarea {
     font-size: 9.5px;
   }
 
-  .orn-bauble--lg .orn-bauble-sphere {
-    width: 40px;
-    height: 40px;
+  .cert-bauble-png {
+    width: 46px;
   }
 
   .panel-inner {
-    padding: 32px 14px 16px;
+    padding: 46px 14px 16px;
   }
 
   .package-card {
@@ -2031,7 +1992,11 @@ textarea {
 
   .pkg-ornament-wrap {
     width: 36px;
-    height: 36px;
+    height: 42px;
+  }
+
+  .pkg-bauble-img {
+    width: 34px;
   }
 
   .package-title {
@@ -2043,7 +2008,7 @@ textarea {
   }
 
   .overlay-inner {
-    padding: 32px 14px 20px;
+    padding: 46px 14px 20px;
   }
 }
 
