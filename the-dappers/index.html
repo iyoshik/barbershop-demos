@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0E0F12">
   <title>THE DAPPERS — Новорічний сезон 2027 · Подарункові сертифікати</title>
   <meta name="description" content="Новорічний спецпроєкт 2027 барбершопу THE DAPPERS у Дніпрі (ЖК MOZART): подарункові сертифікати для друку та електронної видачі, січнева бронь та міні-візитка.">
-  <link rel="stylesheet" href="styles.css?v=2027-6">
+  <link rel="stylesheet" href="styles.css?v=2027-7">
 </head>
 <body>
   <div class="page">
@@ -23,7 +23,8 @@
       <div class="garland-band garland-band--header" aria-hidden="true">
         <img
           id="hero-garland-img"
-          class="garland-img garland-img--header"
+          class="garland-img garland-img--header sway-item sway-pine"
+          data-sway="0.24"
           src="assets/garland_2027.jpg"
           alt=""
           width="760"
@@ -48,7 +49,8 @@
         <article id="printable-certificate" class="framed-block cert-card" aria-live="polite">
           <div class="garland-band garland-band--card" aria-hidden="true">
             <img
-              class="garland-img garland-img--card"
+              class="garland-img garland-img--card sway-item sway-pine"
+              data-sway="0.22"
               src="assets/garland_2027.jpg"
               alt=""
               width="760"
@@ -58,8 +60,50 @@
           </div>
 
           <div class="cert-inner">
-            <!-- Header: Edition + Real Brand Logo -->
+            <!-- Header: Edition + Real Brand Logo flanked by subtle 3D brass lantern & sculpted icicle -->
             <div class="cert-header-centered">
+              <svg class="cert-pendant cert-pendant--lantern sway-item sway-lantern" data-sway="0.95" width="22" height="36" viewBox="0 0 24 40" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pBrassL" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#EED296"/>
+                    <stop offset="50%" stop-color="#C89D54"/>
+                    <stop offset="100%" stop-color="#7D5F2C"/>
+                  </linearGradient>
+                  <radialGradient id="pFlameL" cx="50%" cy="55%" r="50%">
+                    <stop offset="0%" stop-color="#FFF0C4"/>
+                    <stop offset="45%" stop-color="#C89D54" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="#C89D54" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <line x1="12" y1="0" x2="12" y2="5" stroke="#8B6D36" stroke-width="1"/>
+                <circle cx="12" cy="7.2" r="2.2" stroke="url(#pBrassL)" stroke-width="1.1"/>
+                <path d="M6.5 13.5 L12 9.4 L17.5 13.5 Z" fill="url(#pBrassL)"/>
+                <rect x="5.2" y="13.5" width="13.6" height="2" rx="0.7" fill="url(#pBrassL)"/>
+                <rect x="6.5" y="15.5" width="11" height="15" rx="1.2" fill="#12141A" stroke="url(#pBrassL)" stroke-width="1.15"/>
+                <circle cx="12" cy="23.5" r="7.5" fill="url(#pFlameL)"/>
+                <path d="M12 19.6 C13.8 22 13.9 24.4 12 25.8 C10.1 24.4 10.2 22 12 19.6 Z" fill="#FBE8B8"/>
+                <line x1="9.8" y1="15.5" x2="9.8" y2="30.5" stroke="#8B6D36" stroke-width="0.65" opacity="0.65"/>
+                <line x1="14.2" y1="15.5" x2="14.2" y2="30.5" stroke="#8B6D36" stroke-width="0.65" opacity="0.65"/>
+                <rect x="5" y="30.5" width="14" height="2.4" rx="0.8" fill="url(#pBrassL)"/>
+                <path d="M9.5 32.9 L12 36.2 L14.5 32.9 Z" fill="#8B6D36"/>
+              </svg>
+
+              <svg class="cert-pendant cert-pendant--icicle sway-item sway-icicle" data-sway="1.14" width="16" height="40" viewBox="0 0 18 44" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pIcicleR" x1="15%" y1="0%" x2="85%" y2="100%">
+                    <stop offset="0%" stop-color="#F2D79B"/>
+                    <stop offset="32%" stop-color="#C89D54"/>
+                    <stop offset="68%" stop-color="#4A3D26"/>
+                    <stop offset="100%" stop-color="#C89D54"/>
+                  </linearGradient>
+                </defs>
+                <line x1="9" y1="0" x2="9" y2="5" stroke="#8B6D36" stroke-width="1"/>
+                <circle cx="9" cy="7" r="2" stroke="#C89D54" stroke-width="1"/>
+                <rect x="6" y="9" width="6" height="2.8" rx="0.8" fill="#C89D54"/>
+                <path d="M5.6 12 C4.2 19 6.2 29 9 42 C11.8 29 13.8 19 12.4 12 Z" fill="url(#pIcicleR)" stroke="#E3C17F" stroke-opacity="0.55" stroke-width="0.7"/>
+                <path d="M7.6 14 C6.9 20 7.6 28 8.8 36" stroke="#FFF1C9" stroke-opacity="0.55" stroke-width="0.9" stroke-linecap="round"/>
+              </svg>
+
               <span class="cert-edition-pill">NEW YEAR 2027 • SPECIAL EDITION</span>
               <div class="cert-brand">
                 <img
@@ -108,7 +152,7 @@
                 </div>
               </dl>
 
-              <div class="cert-bauble-medallion" aria-hidden="true">
+              <div class="cert-bauble-medallion sway-item sway-bauble" data-sway="0.72" aria-hidden="true">
                 <img
                   class="cert-bauble-img"
                   src="assets/bauble_2027.jpg"
@@ -156,7 +200,8 @@
       <section class="framed-block panel panel--selection" aria-label="Вибір формату та пакета">
         <div class="garland-band garland-band--panel" aria-hidden="true">
           <img
-            class="garland-img garland-img--panel"
+            class="garland-img garland-img--panel sway-item sway-pine"
+            data-sway="0.2"
             src="assets/garland_2027.jpg"
             alt=""
             width="760"
@@ -195,7 +240,8 @@
       <section class="framed-block panel panel--details" aria-label="Персоналізація та доставка">
         <div class="garland-band garland-band--panel" aria-hidden="true">
           <img
-            class="garland-img garland-img--panel"
+            class="garland-img garland-img--panel sway-item sway-pine"
+            data-sway="0.24"
             src="assets/garland_2027.jpg"
             alt=""
             width="760"
@@ -299,7 +345,8 @@
       <section class="framed-block vcard" aria-labelledby="vcard-title">
         <div class="garland-band garland-band--panel" aria-hidden="true">
           <img
-            class="garland-img garland-img--panel"
+            class="garland-img garland-img--panel sway-item sway-pine"
+            data-sway="0.2"
             src="assets/garland_2027.jpg"
             alt=""
             width="760"
@@ -373,7 +420,8 @@
       <div class="footer-rule" aria-hidden="true">
         <span></span>
         <img
-          class="footer-bauble-img"
+          class="footer-bauble-img sway-item sway-bauble"
+          data-sway="0.82"
           src="assets/bauble_2027.jpg"
           alt=""
           width="180"
@@ -393,7 +441,8 @@
     <div class="framed-block overlay-sheet">
       <div class="garland-band garland-band--panel" aria-hidden="true">
         <img
-          class="garland-img garland-img--panel"
+          class="garland-img garland-img--panel sway-item sway-pine"
+          data-sway="0.22"
           src="assets/garland_2027.jpg"
           alt=""
           width="760"
@@ -592,6 +641,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2027-6"></script>
+  <script src="app.js?v=2027-7"></script>
 </body>
 </html>

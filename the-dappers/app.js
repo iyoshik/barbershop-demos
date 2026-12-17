@@ -415,7 +415,8 @@ const CONFIG = {
 
   function renderPackages() {
     els.packageList.innerHTML = "";
-    CONFIG.packages.forEach((pkg) => {
+    const pkgSwayWeights = [0.65, 0.78, 0.7];
+    CONFIG.packages.forEach((pkg, idx) => {
       const card = document.createElement("button");
       card.type = "button";
       card.className = "package-card";
@@ -424,7 +425,8 @@ const CONFIG = {
       card.dataset.packageId = pkg.id;
 
       const ornamentWrap = document.createElement("span");
-      ornamentWrap.className = "pkg-ornament-wrap";
+      ornamentWrap.className = "pkg-ornament-wrap sway-item sway-bauble";
+      ornamentWrap.dataset.sway = String(pkgSwayWeights[idx % pkgSwayWeights.length]);
       ornamentWrap.setAttribute("aria-hidden", "true");
       ornamentWrap.appendChild(createPackageBaubleImg());
 
@@ -923,6 +925,126 @@ const CONFIG = {
     });
   }
 
+  function initScrollSwayController() {
+    const root = document.documentElement;
+    if (!root || !root.style || typeof requestAnimationFrame !== "function") return;
+
+    // Apply per-element data-sway multipliers to CSS custom property once
+    if (typeof document.querySelectorAll === "function") {
+      document.querySelectorAll("[data-sway]").forEach((el) => {
+        const val = parseFloat(el.dataset && el.dataset.sway ? el.dataset.sway : "");
+        if (!Number.isNaN(val) && el.style && typeof el.style.setProperty === "function") {
+          el.style.setProperty("--sway-mult", String(val));
+        }
+      });
+    }
+
+    const motionQuery =
+      typeof window !== "undefined" && typeof window.matchMedia === "function"
+        ? window.matchMedia("(prefers-reduced-motion: reduce)")
+        : null;
+
+    let reducedMotion = Boolean(motionQuery && motionQuery.matches);
+    let angle = 0;
+    let velocity = 0;
+    let rafId = null;
+    let lastTime = 0;
+    let lastWinY = (typeof window !== "undefined" ? window.scrollY || window.pageYOffset : 0) || 0;
+    let lastOverlayY = els.overlay ? els.overlay.scrollTop || 0 : 0;
+
+    const MAX_ANGLE = 10; // deg base -> icicle ~11.4deg, lantern ~9.5deg, bauble ~7.2deg, pine ~2.2deg
+    const STIFFNESS = 28; // spring restoring stiffness
+    const DAMPING = 4.6;  // smooth underdamped pendulum decay
+
+    function setSway(deg) {
+      root.style.setProperty("--sway-deg", `${deg.toFixed(2)}deg`);
+    }
+
+    function stopSway() {
+      if (rafId !== null && typeof cancelAnimationFrame === "function") {
+        cancelAnimationFrame(rafId);
+      }
+      rafId = null;
+      angle = 0;
+      velocity = 0;
+      setSway(0);
+    }
+
+    function tick(now) {
+      if (reducedMotion) {
+        stopSway();
+        return;
+      }
+
+      const dt = lastTime ? Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.05) : 0.016;
+      lastTime = now;
+
+      const curWinY = (typeof window !== "undefined" ? window.scrollY || window.pageYOffset : 0) || 0;
+      const curOverlayY = els.overlay && !els.overlay.hidden ? els.overlay.scrollTop || 0 : lastOverlayY;
+      const deltaY = (curWinY - lastWinY) + (curOverlayY - lastOverlayY);
+      lastWinY = curWinY;
+      lastOverlayY = curOverlayY;
+
+      if (deltaY !== 0) {
+        const clampedDelta = Math.max(-42, Math.min(42, deltaY));
+        velocity += clampedDelta * 0.68;
+        velocity = Math.max(-78, Math.min(78, velocity));
+      }
+
+      // Damped harmonic pendulum integration
+      const accel = -STIFFNESS * angle - DAMPING * velocity;
+      velocity += accel * dt;
+      angle += velocity * dt;
+
+      if (angle > MAX_ANGLE) {
+        angle = MAX_ANGLE;
+        if (velocity > 0) velocity *= 0.35;
+      } else if (angle < -MAX_ANGLE) {
+        angle = -MAX_ANGLE;
+        if (velocity < 0) velocity *= 0.35;
+      }
+
+      setSway(angle);
+
+      if (Math.abs(deltaY) < 0.05 && Math.abs(angle) < 0.03 && Math.abs(velocity) < 0.06) {
+        angle = 0;
+        velocity = 0;
+        setSway(0);
+        rafId = null;
+        return;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function wakeLoop() {
+      if (reducedMotion) return;
+      if (rafId === null) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    if (motionQuery) {
+      const onMotionChange = (event) => {
+        reducedMotion = Boolean(event.matches);
+        if (reducedMotion) stopSway();
+      };
+      if (typeof motionQuery.addEventListener === "function") {
+        motionQuery.addEventListener("change", onMotionChange);
+      } else if (typeof motionQuery.addListener === "function") {
+        motionQuery.addListener(onMotionChange);
+      }
+    }
+
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("scroll", wakeLoop, { passive: true });
+    }
+    if (els.overlay && typeof els.overlay.addEventListener === "function") {
+      els.overlay.addEventListener("scroll", wakeLoop, { passive: true });
+    }
+  }
+
   setupLogoFallback();
   renderStaticFromConfig();
   renderScenarios();
@@ -932,4 +1054,5 @@ const CONFIG = {
   els.wishInput.value = state.wish;
   bindEvents();
   updateUI();
+  initScrollSwayController();
 })();

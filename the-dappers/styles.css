@@ -13,6 +13,7 @@
   --radius-card: 18px;
   --radius-md: 14px;
   --radius-sm: 10px;
+  --sway-deg: 0deg;
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -187,6 +188,43 @@ textarea {
   opacity: 0.92;
 }
 
+/* Scroll-Reactive Pendulum Physics (GPU transform-only, pointer-events: none) */
+.sway-item {
+  transform-origin: 50% 0%;
+  will-change: transform;
+  pointer-events: none;
+  transform: rotate(calc(var(--sway-deg, 0deg) * var(--sway-mult, 0.75)));
+}
+
+.sway-pine {
+  --sway-mult: 0.22;
+  transform: scale(1.04) rotate(calc(var(--sway-deg, 0deg) * var(--sway-mult, 0.22)));
+}
+
+.sway-bauble {
+  --sway-mult: 0.72;
+}
+
+.sway-lantern {
+  --sway-mult: 0.95;
+}
+
+.sway-icicle {
+  --sway-mult: 1.14;
+}
+
+.package-card:nth-child(1) .pkg-ornament-wrap {
+  --sway-mult: 0.65;
+}
+
+.package-card:nth-child(2) .pkg-ornament-wrap {
+  --sway-mult: 0.78;
+}
+
+.package-card:nth-child(3) .pkg-ornament-wrap {
+  --sway-mult: 0.7;
+}
+
 /* Topbar */
 .topbar {
   display: flex;
@@ -325,11 +363,36 @@ textarea {
 }
 
 .cert-header-centered {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 7px;
+}
+
+.cert-pendant {
+  position: absolute;
+  top: 26px;
+  overflow: hidden;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.58));
+}
+
+.cert-pendant--lantern {
+  left: 6px;
+  width: 22px;
+  height: 36px;
+  max-width: 22px;
+  max-height: 36px;
+}
+
+.cert-pendant--icicle {
+  right: 8px;
+  width: 16px;
+  height: 40px;
+  max-width: 16px;
+  max-height: 40px;
 }
 
 .cert-edition-pill {
@@ -1908,6 +1971,22 @@ textarea {
     max-height: 44px;
   }
 
+  .cert-pendant--lantern {
+    left: 2px;
+    width: 20px;
+    height: 32px;
+    max-width: 20px;
+    max-height: 32px;
+  }
+
+  .cert-pendant--icicle {
+    right: 4px;
+    width: 14px;
+    height: 36px;
+    max-width: 14px;
+    max-height: 36px;
+  }
+
   .panel-inner {
     padding: 6px 14px 16px;
   }
@@ -1991,6 +2070,15 @@ textarea {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .sway-item {
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .sway-pine {
+    transform: scale(1.02) !important;
   }
 
   .envelope-stage.is-packing .env-mini-cert {
