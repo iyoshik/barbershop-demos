@@ -210,13 +210,14 @@ input {
 
 .cert-logo-img {
   display: block;
-  max-height: 44px;
-  max-width: 152px;
+  height: 68px;
+  max-width: 148px;
   width: auto;
-  height: auto;
+  padding: 5px 8px;
   object-fit: contain;
-  background-color: var(--bg);
-  border-radius: 6px;
+  background-color: #000000;
+  border: 1px solid rgba(200, 157, 84, 0.26);
+  border-radius: 10px;
 }
 
 .cert-logo-img[hidden] {
@@ -816,6 +817,11 @@ input {
 
   .cert-inner {
     padding: 16px 15px 14px;
+  }
+
+  .cert-logo-img {
+    height: 62px;
+    max-width: 136px;
   }
 
   .cert-package-name {
