@@ -124,6 +124,7 @@ textarea {
   position: relative;
   width: 100%;
   margin-top: 20px;
+  overflow: visible;
 }
 
 .plaque-shell--cert {
@@ -136,6 +137,7 @@ textarea {
   width: 100%;
   max-width: 420px;
   margin: auto 0;
+  overflow: visible;
   transform: translateY(18px) scale(0.97);
   transition: transform 340ms var(--ease-luxury);
 }
@@ -149,6 +151,7 @@ textarea {
   width: 100%;
   margin-top: 4px;
   padding-top: 4px;
+  overflow: visible;
   pointer-events: none;
   user-select: none;
 }
@@ -156,6 +159,7 @@ textarea {
 .garland-overlay {
   display: block;
   height: auto;
+  object-fit: contain;
   pointer-events: none;
   user-select: none;
   filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.78));
@@ -171,18 +175,18 @@ textarea {
 .garland-overlay--cert {
   position: absolute;
   top: -24px;
-  left: 0;
-  width: 100%;
-  max-width: 100%;
+  left: 2%;
+  width: 96%;
+  max-width: 96%;
   z-index: 12;
 }
 
 .garland-overlay--panel {
   position: absolute;
   top: -20px;
-  left: 15%;
-  width: 70%;
-  max-width: 70%;
+  left: 14%;
+  width: 72%;
+  max-width: 72%;
   z-index: 12;
 }
 
@@ -344,7 +348,7 @@ textarea {
 .cert-inner {
   position: relative;
   z-index: 4;
-  padding: 192px 18px 18px;
+  padding: 204px 18px 18px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -695,7 +699,7 @@ textarea {
 .panel-inner {
   position: relative;
   z-index: 4;
-  padding: 132px 16px 18px;
+  padding: 152px 16px 18px;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -1304,7 +1308,7 @@ textarea {
 .overlay-inner {
   position: relative;
   z-index: 4;
-  padding: 132px 16px 22px;
+  padding: 152px 16px 22px;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -1871,17 +1875,20 @@ textarea {
 
   .garland-overlay--cert {
     top: -20px;
+    left: 2%;
+    width: 96%;
+    max-width: 96%;
   }
 
   .garland-overlay--panel {
     top: -18px;
-    left: 16%;
-    width: 68%;
-    max-width: 68%;
+    left: 14%;
+    width: 72%;
+    max-width: 72%;
   }
 
   .cert-inner {
-    padding: 164px 14px 15px;
+    padding: 174px 14px 15px;
   }
 
   .cert-logo-img {
@@ -1907,7 +1914,7 @@ textarea {
   }
 
   .panel-inner {
-    padding: 112px 14px 16px;
+    padding: 128px 14px 16px;
   }
 
   .package-card {
@@ -1933,7 +1940,7 @@ textarea {
   }
 
   .overlay-inner {
-    padding: 112px 14px 20px;
+    padding: 128px 14px 20px;
   }
 }
 
