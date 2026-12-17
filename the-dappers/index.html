@@ -6,23 +6,35 @@
   <meta name="theme-color" content="#0E0F12">
   <title>THE DAPPERS — Новорічний сезон 2027 · Подарункові сертифікати</title>
   <meta name="description" content="Новорічний спецпроєкт 2027 барбершопу THE DAPPERS у Дніпрі (ЖК MOZART): подарункові сертифікати, січнева бронь та міні-візитка.">
-  <link rel="stylesheet" href="styles.css?v=2027-13">
+  <link rel="stylesheet" href="styles.css?v=2027-14">
 </head>
 <body>
   <div class="page">
-    <!-- Clean Brand Header (no technical badges) + Static Anchored Rope & Independent Ornaments -->
+    <!-- Clean Brand Header: seasonal subtitle + full golden THE DAPPERS 2027 emblem (replaces top cord) -->
     <header class="topbar">
       <div class="topbar-row">
         <div class="topbar-brand">
-          <span class="topbar-wordmark">THE DAPPERS</span>
           <span class="topbar-sub">НОВОРІЧНИЙ СЕЗОН 2027 • ПОДАРУНКИ ТА ЗАПИС</span>
         </div>
         <span class="season-est-badge" aria-label="Засновано у 2025">EST. 2025</span>
       </div>
 
-      <!-- Full Photorealistic Corner-Anchored Garland (exact ref_06 / IMG_2898 composition with elastic rope + 8 independent hangers) -->
-      <div class="garland-rig garland-rig--header" data-garland="header" aria-hidden="true">
-        <img class="garland-rope-img" src="assets/decor/rope_pine_arch.png" alt="" width="912" height="396" decoding="async">
+      <div class="header-emblem-wrap">
+        <img
+          id="header-emblem-img"
+          class="header-emblem-img"
+          src="assets/decor/emblem_the_dappers_2027.png"
+          width="640"
+          height="483"
+          alt="THE DAPPERS — New Year 2027 Special Edition · Est. 2025 Barbershop"
+          decoding="async"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='assets/logo_the_dappers_transparent.png';}else{this.hidden=true;var fb=document.getElementById('header-emblem-fallback');if(fb)fb.hidden=false;}"
+        >
+        <div id="header-emblem-fallback" class="header-emblem-fallback" hidden>
+          <span class="header-emblem-edition">NEW YEAR 2027 · SPECIAL EDITION</span>
+          <span class="header-emblem-name">THE DAPPERS</span>
+          <span class="header-emblem-sub">EST. 2025 · BARBERSHOP</span>
+        </div>
       </div>
     </header>
 
@@ -50,16 +62,17 @@
             <img class="cert-bottom-pine cert-bottom-pine--br" src="assets/decor/pine_sprig_r.png" alt="" width="200" height="95" aria-hidden="true" decoding="async">
 
             <div class="cert-inner">
-              <!-- Seamless Brand Emblem (zero black box!) -->
+              <!-- Classic Poster Brand Emblem (fix_ref_02_certificate_poster_target / ref_05) -->
               <div class="cert-header-centered">
-                <span class="cert-edition-pill">NEW YEAR 2027 · SPECIAL EDITION</span>
                 <div class="cert-brand">
                   <img
                     id="cert-logo-img"
                     class="cert-logo-img"
-                    src="assets/logo_the_dappers_transparent.png"
-                    alt="THE DAPPERS"
-                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.classList.add('is-screen-blend');this.src='assets/logo_the_dappers.jpg';}else{this.hidden=true;var fb=document.getElementById('cert-logo-fallback');if(fb)fb.hidden=false;}"
+                    src="assets/decor/emblem_the_dappers_2027.png"
+                    width="640"
+                    height="483"
+                    alt="THE DAPPERS — New Year 2027 Special Edition Barbershop"
+                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='assets/logo_the_dappers_transparent.png';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.classList.add('is-screen-blend');this.src='assets/logo_the_dappers.jpg';}else{this.hidden=true;var fb=document.getElementById('cert-logo-fallback');if(fb)fb.hidden=false;}"
                   >
                   <div id="cert-logo-fallback" class="cert-logo-fallback" hidden>
                     <span class="cert-logo-name">THE DAPPERS</span>
@@ -599,6 +612,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2027-13"></script>
+  <script src="app.js?v=2027-14"></script>
 </body>
 </html>

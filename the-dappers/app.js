@@ -4,8 +4,9 @@ const CONFIG = {
   established: "EST. 2025",
   seasonLabel: "НОВОРІЧНИЙ СЕЗОН 2027 • ПОДАРУНКИ ТА ЗАПИС",
   bottomCaption: "Подарунок до Нового року або візит у січні 2027",
-  logoSrc: "assets/logo_the_dappers_transparent.png",
-  logoFallbackSrc: "assets/logo_the_dappers.jpg",
+  logoSrc: "assets/decor/emblem_the_dappers_2027.png",
+  logoFallbackSrc: "assets/logo_the_dappers_transparent.png",
+  logoSecondaryFallbackSrc: "assets/logo_the_dappers.jpg",
   qrBookingSrc: "assets/decor/qr_booking.png",
   qrTgTestSrc: "assets/decor/qr_tg_test.png",
   qrTgBrandSrc: "assets/decor/qr_tg_brand.png",
@@ -230,8 +231,11 @@ const CONFIG = {
     els.logoImg.addEventListener("error", () => {
       if (!els.logoImg.dataset.fb && CONFIG.logoFallbackSrc) {
         els.logoImg.dataset.fb = "1";
-        els.logoImg.classList.add("is-screen-blend");
         els.logoImg.src = CONFIG.logoFallbackSrc;
+      } else if (els.logoImg.dataset.fb === "1" && CONFIG.logoSecondaryFallbackSrc) {
+        els.logoImg.dataset.fb = "2";
+        els.logoImg.classList.add("is-screen-blend");
+        els.logoImg.src = CONFIG.logoSecondaryFallbackSrc;
       } else {
         showFallback();
       }
@@ -773,13 +777,33 @@ const CONFIG = {
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Double perimeter gold-bronze frame (IMG_2886 / ref_05)
+    // Double perimeter gold-bronze frame with classic beveled diamond ornaments (fix_ref_02 / ref_05)
     ctx.strokeStyle = "#C89D54";
     ctx.lineWidth = 3;
     ctx.strokeRect(42, 42, W - 84, H - 84);
-    ctx.strokeStyle = "rgba(139, 109, 54, 0.72)";
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "rgba(139, 109, 54, 0.78)";
+    ctx.lineWidth = 1.6;
     ctx.strokeRect(58, 58, W - 116, H - 116);
+
+    function drawEdgeDiamond(cx, cy, rx, ry) {
+      ctx.save();
+      ctx.fillStyle = "#111318";
+      ctx.strokeStyle = "#C89D54";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - ry);
+      ctx.lineTo(cx + rx, cy);
+      ctx.lineTo(cx, cy + ry);
+      ctx.lineTo(cx - rx, cy);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+    drawEdgeDiamond(W / 2, 50, 20, 11);
+    drawEdgeDiamond(W / 2, H - 50, 20, 11);
+    drawEdgeDiamond(50, H / 2, 11, 20);
+    drawEdgeDiamond(W - 50, H / 2, 11, 20);
 
     // Volumetric 3D green pine sprigs at 4 corners (strictly proportional!)
     const pineL = document.querySelector(".cert-bottom-pine--bl");
@@ -801,24 +825,23 @@ const CONFIG = {
       ctx.restore();
     }
 
-    // Edition header
+    // Full Golden Crest Emblem (NEW YEAR 2027 · SPECIAL EDITION / THE DAPPERS / EST. 2025 BARBERSHOP)
     ctx.textAlign = "center";
-    ctx.fillStyle = "#E8CA90";
-    ctx.font = "600 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-    ctx.fillText("NEW YEAR 2027 · SPECIAL EDITION", W / 2, 134);
-
-    // Seamless transparent logo (NO black rectangle!)
-    let cursorY = 318;
-    const drewLogo = drawContained(ctx, els.logoImg, (W - 340) / 2, 158, 340, 126);
+    let cursorY = 398;
+    const drewLogo = drawContained(ctx, els.logoImg, (W - 360) / 2, 92, 360, 258);
     if (!drewLogo) {
-      ctx.fillStyle = "#F4F5F7";
-      ctx.font = "700 46px Georgia, serif";
+      ctx.fillStyle = "#E8CA90";
+      ctx.font = "600 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText("NEW YEAR 2027 · SPECIAL EDITION", W / 2, 146);
+      ctx.fillStyle = "#C89D54";
+      ctx.font = "700 54px Georgia, serif";
       ctx.fillText(CONFIG.brandName, W / 2, 224);
       ctx.fillStyle = "#C89D54";
       ctx.font = "600 22px -apple-system, sans-serif";
-      ctx.fillText(CONFIG.established, W / 2, 260);
+      ctx.fillText(`${CONFIG.established} · BARBERSHOP`, W / 2, 266);
+      cursorY = 348;
     } else {
-      cursorY = drewLogo.y + drewLogo.h + 68;
+      cursorY = drewLogo.y + drewLogo.h + 64;
     }
 
     // Title & Subtitle (IMG_2886)
