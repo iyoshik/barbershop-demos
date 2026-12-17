@@ -101,7 +101,6 @@ const CONFIG = {
   };
 
   const els = {
-    heroGarlandImg: document.getElementById("hero-garland-img"),
     logoImg: document.getElementById("cert-logo-img"),
     logoFallback: document.getElementById("cert-logo-fallback"),
     docTitle: document.getElementById("cert-doc-title"),
@@ -425,8 +424,8 @@ const CONFIG = {
       card.dataset.packageId = pkg.id;
 
       const ornamentWrap = document.createElement("span");
-      ornamentWrap.className = "pkg-ornament-wrap sway-item sway-bauble";
-      ornamentWrap.dataset.sway = String(pkgSwayWeights[idx % pkgSwayWeights.length]);
+      ornamentWrap.className = "pkg-ornament-wrap sway-item";
+      ornamentWrap.dataset.weight = String(pkgSwayWeights[idx % pkgSwayWeights.length]);
       ornamentWrap.setAttribute("aria-hidden", "true");
       ornamentWrap.appendChild(createPackageBaubleImg());
 
@@ -657,22 +656,7 @@ const CONFIG = {
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle 3D green pine & barber bauble garland at top of certificate
-    if (els.heroGarlandImg && els.heroGarlandImg.complete && els.heroGarlandImg.naturalWidth > 0) {
-      try {
-        ctx.save();
-        ctx.globalAlpha = 0.88;
-        ctx.drawImage(els.heroGarlandImg, 64, 62, W - 128, 172);
-        const fade = ctx.createLinearGradient(0, 165, 0, 240);
-        fade.addColorStop(0, "rgba(18, 20, 25, 0)");
-        fade.addColorStop(1, "rgba(18, 20, 25, 1)");
-        ctx.fillStyle = fade;
-        ctx.fillRect(60, 165, W - 120, 80);
-        ctx.restore();
-      } catch (_) {}
-    }
-
-    // Clean double perimeter gold-bronze frame (ref_05, zero spiderwebs)
+    // Clean double perimeter gold-bronze frame (ref_05, no cropped banner images)
     ctx.strokeStyle = "#C89D54";
     ctx.lineWidth = 3;
     ctx.strokeRect(42, 42, W - 84, H - 84);
@@ -684,17 +668,17 @@ const CONFIG = {
     ctx.textAlign = "center";
     ctx.fillStyle = "#E8CA90";
     ctx.font = "600 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-    ctx.fillText("NEW YEAR 2027 • SPECIAL EDITION", W / 2, 266);
+    ctx.fillText("NEW YEAR 2027 • SPECIAL EDITION", W / 2, 140);
 
     // Real Logo or Clean Wordmark
-    let cursorY = 398;
+    let cursorY = 278;
     if (els.logoImg && els.logoImg.complete && els.logoImg.naturalWidth > 0) {
-      const targetH = 104;
+      const targetH = 108;
       const ratio = els.logoImg.naturalWidth / els.logoImg.naturalHeight;
-      const targetW = Math.min(260, targetH * ratio);
+      const targetW = Math.min(270, targetH * ratio);
       const drawH = targetW / ratio;
       const bx = (W - targetW - 36) / 2;
-      const by = 294;
+      const by = 172;
       ctx.fillStyle = "#000000";
       ctx.fillRect(bx, by, targetW + 36, drawH + 22);
       ctx.strokeStyle = "rgba(200, 157, 84, 0.55)";
@@ -705,17 +689,17 @@ const CONFIG = {
       } catch (_) {
         ctx.fillStyle = "#F4F5F7";
         ctx.font = "700 36px Georgia, serif";
-        ctx.fillText(`${CONFIG.brandName} • ${CONFIG.established}`, W / 2, 354);
+        ctx.fillText(`${CONFIG.brandName} • ${CONFIG.established}`, W / 2, 232);
       }
-      cursorY = by + drawH + 86;
+      cursorY = by + drawH + 92;
     } else {
       ctx.fillStyle = "#F4F5F7";
       ctx.font = "700 42px Georgia, serif";
-      ctx.fillText(CONFIG.brandName, W / 2, 344);
+      ctx.fillText(CONFIG.brandName, W / 2, 224);
       ctx.fillStyle = "#C89D54";
       ctx.font = "600 22px -apple-system, sans-serif";
-      ctx.fillText(CONFIG.established, W / 2, 378);
-      cursorY = 446;
+      ctx.fillText(CONFIG.established, W / 2, 258);
+      cursorY = 330;
     }
 
     // Main title & subtitle
@@ -929,12 +913,12 @@ const CONFIG = {
     const root = document.documentElement;
     if (!root || !root.style || typeof requestAnimationFrame !== "function") return;
 
-    // Apply per-element data-sway multipliers to CSS custom property once
+    // Apply per-element data-weight multipliers to CSS custom property once
     if (typeof document.querySelectorAll === "function") {
-      document.querySelectorAll("[data-sway]").forEach((el) => {
-        const val = parseFloat(el.dataset && el.dataset.sway ? el.dataset.sway : "");
+      document.querySelectorAll("[data-weight]").forEach((el) => {
+        const val = parseFloat(el.dataset && el.dataset.weight ? el.dataset.weight : "");
         if (!Number.isNaN(val) && el.style && typeof el.style.setProperty === "function") {
-          el.style.setProperty("--sway-mult", String(val));
+          el.style.setProperty("--sway-weight", String(val));
         }
       });
     }
