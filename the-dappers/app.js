@@ -4,8 +4,13 @@ const CONFIG = {
   established: "EST. 2025",
   seasonLabel: "НОВОРІЧНИЙ СЕЗОН 2027 • ПОДАРУНКИ ТА ЗАПИС",
   bottomCaption: "Подарунок до Нового року або візит у січні 2027",
-  logoSrc: "assets/logo_the_dappers.jpg",
-  addressFull: "Днепр, ул. Короленка, 2К, ЖК «MOZART», 2-й этаж",
+  logoSrc: "assets/logo_the_dappers_transparent.png",
+  logoFallbackSrc: "assets/logo_the_dappers.jpg",
+  qrBookingSrc: "assets/decor/qr_booking.png",
+  qrTgTestSrc: "assets/decor/qr_tg_test.png",
+  qrTgBrandSrc: "assets/decor/qr_tg_brand.png",
+  addressShort: "вул. Короленка, 2К, ЖК «MOZART», 2-й поверх",
+  addressFull: "Дніпро, вул. Короленка, 2К, ЖК «MOZART», 2-й поверх",
   schedule: "Пн–Нд 10:00–21:00",
   bookingUrl: "https://dappers.altegio.me",
   brandTelegram: "the_dappers",
@@ -14,9 +19,9 @@ const CONFIG = {
   phone: "",
   ctaLabel: "Оформити та упакувати сертифікат",
   notes: [
-    "Стоимость зависит от категории мастера",
-    "Действуют скидки на комплексы",
-    "Паркинг — через звонок администратору"
+    "Вартість послуги залежить від категорії майстра",
+    "Діють знижки на комплекси",
+    "Паркінг — за дзвінком адміністратору"
   ],
   scenarios: [
     {
@@ -41,19 +46,19 @@ const CONFIG = {
       id: "haircut-complex",
       title: "Стрижка комплексна",
       price: "800–1 100 грн",
-      desc: "Ножницы, машинка и финальное укладання."
+      desc: "Ножиці, машинка та фінальне укладання."
     },
     {
       id: "haircut-beard",
       title: "Стрижка + борода / гоління",
       price: "от 1 100 грн",
-      desc: "Комплекс стрижки с оформлением бороды или бритьём с горячими полотенцами."
+      desc: "Комплекс стрижки з оформленням бороди або голінням із гарячими рушниками."
     },
     {
       id: "care-camouflage",
       title: "Уход / камуфляж / образ",
       price: "от 600 грн",
-      desc: "Камуфляж бороды или волос, уход или подбор образа."
+      desc: "Камуфляж бороди або волосся, догляд чи підбір образу."
     }
   ],
   wishPresets: [
@@ -84,7 +89,7 @@ const CONFIG = {
 
   function makeSerialNumber() {
     const now = new Date();
-    const code = String((now.getDate() * 17 + now.getHours() * 7 + now.getMinutes()) % 900 + 100);
+    const code = String(((now.getDate() * 17 + now.getHours() * 7 + now.getMinutes()) % 900) + 100);
     return `№ 2027-${code}`;
   }
 
@@ -92,16 +97,17 @@ const CONFIG = {
     scenarioId: CONFIG.scenarios[0].id,
     packageId: CONFIG.packages[0].id,
     recipientName: "",
+    senderName: "",
     phone: "",
     wish: CONFIG.wishPresets[0],
     deliveryId: CONFIG.deliveryMethods[0].id,
     email: "",
     issueDate: formatToday(),
-    serial: makeSerialNumber()
+    serial: makeSerialNumber(),
+    adminMode: false
   };
 
   const els = {
-    heroGarlandPng: document.getElementById("hero-garland-png"),
     logoImg: document.getElementById("cert-logo-img"),
     logoFallback: document.getElementById("cert-logo-fallback"),
     docTitle: document.getElementById("cert-doc-title"),
@@ -110,23 +116,31 @@ const CONFIG = {
     packageName: document.getElementById("cert-package-name"),
     packagePrice: document.getElementById("cert-package-price"),
     recipientValue: document.getElementById("cert-recipient-value"),
+    senderValue: document.getElementById("cert-sender-value"),
     deliveryValue: document.getElementById("cert-delivery-value"),
     issueDate: document.getElementById("cert-issue-date"),
     serial: document.getElementById("cert-serial"),
     wishPreview: document.getElementById("cert-wish-preview"),
     certVcardAddress: document.getElementById("cert-vcard-address"),
     certVcardMeta: document.getElementById("cert-vcard-meta"),
-    certVcardBooking: document.getElementById("cert-vcard-booking"),
-    certVcardTg: document.getElementById("cert-vcard-tg"),
+    certQrBookingLink: document.getElementById("cert-qr-booking-link"),
+    certQrTgLink: document.getElementById("cert-qr-tg-link"),
+    certQrTgHandle: document.getElementById("cert-qr-tg-handle"),
+    qrBookingImg: document.getElementById("qr-booking-img"),
+    qrTgImg: document.getElementById("qr-tg-img"),
     certBottomCaption: document.getElementById("cert-bottom-caption"),
+
+    adminCertBar: document.getElementById("admin-cert-bar"),
+    adminExitBtn: document.getElementById("admin-exit-btn"),
+    adminTrigger: document.getElementById("admin-trigger"),
     quickPrintBtn: document.getElementById("quick-print-btn"),
     quickPngBtn: document.getElementById("quick-png-btn"),
 
-    testRecipientPill: document.getElementById("test-recipient-pill"),
     scenarioSwitcher: document.getElementById("scenario-switcher"),
     packageList: document.getElementById("package-list"),
     recipientInput: document.getElementById("recipient-input"),
     recipientClear: document.getElementById("recipient-clear"),
+    senderInput: document.getElementById("sender-input"),
     phoneInput: document.getElementById("phone-input"),
     wishPresets: document.getElementById("wish-presets"),
     wishInput: document.getElementById("wish-input"),
@@ -144,6 +158,10 @@ const CONFIG = {
     vcardPhoneRow: document.getElementById("vcard-phone-row"),
     vcardPhoneLink: document.getElementById("vcard-phone-link"),
     vcardNotes: document.getElementById("vcard-notes"),
+    vcardQrBookingLink: document.getElementById("vcard-qr-booking-link"),
+    vcardQrTgLink: document.getElementById("vcard-qr-tg-link"),
+    vcardQrTgImg: document.getElementById("vcard-qr-tg-img"),
+    vcardQrTgHandle: document.getElementById("vcard-qr-tg-handle"),
     vcardBookingLink: document.getElementById("vcard-booking-link"),
     vcardTgLink: document.getElementById("vcard-tg-link"),
     vcardTgBtnLabel: document.getElementById("vcard-tg-btn-label"),
@@ -157,12 +175,14 @@ const CONFIG = {
     envCardRecipient: document.getElementById("env-card-recipient"),
     envSummaryScenario: document.getElementById("env-summary-scenario"),
     envSumTo: document.getElementById("env-sum-to"),
+    envSumFrom: document.getElementById("env-sum-from"),
     envSumPhone: document.getElementById("env-sum-phone"),
     envSumDelivery: document.getElementById("env-sum-delivery"),
     envSumPackage: document.getElementById("env-sum-package"),
     envSumWish: document.getElementById("env-sum-wish"),
     envSumSerial: document.getElementById("env-sum-serial"),
 
+    adminOverlayBox: document.getElementById("admin-overlay-box"),
     overlayPrintBtn: document.getElementById("overlay-print-btn"),
     overlayPngBtn: document.getElementById("overlay-png-btn"),
     overlayVcardAddress: document.getElementById("overlay-vcard-address"),
@@ -170,9 +190,7 @@ const CONFIG = {
     overlayVcardPhone: document.getElementById("overlay-vcard-phone"),
     overlayBookingLink: document.getElementById("overlay-booking-link"),
     overlayBrandTgLink: document.getElementById("overlay-brand-tg-link"),
-    overlayModeBadge: document.getElementById("overlay-mode-badge"),
     overlayMessagePreview: document.getElementById("overlay-message-preview"),
-    overlayTestNote: document.getElementById("overlay-test-note"),
     overlaySendLink: document.getElementById("overlay-send-link"),
     overlaySendText: document.getElementById("overlay-send-text"),
     overlayCopyBtn: document.getElementById("overlay-copy-btn"),
@@ -183,6 +201,18 @@ const CONFIG = {
 
   let copyResetTimer = null;
   let closeOverlayTimer = null;
+
+  function getActiveTelegramHandle() {
+    return CONFIG.testMode ? CONFIG.contactValue : (CONFIG.brandTelegram || CONFIG.contactValue);
+  }
+
+  function getActiveTelegramUrl() {
+    return `https://t.me/${getActiveTelegramHandle()}`;
+  }
+
+  function getActiveQrTgSrc() {
+    return CONFIG.testMode ? CONFIG.qrTgTestSrc : CONFIG.qrTgBrandSrc;
+  }
 
   function setupLogoFallback() {
     if (!els.logoImg || !els.logoFallback) return;
@@ -197,7 +227,16 @@ const CONFIG = {
       els.logoFallback.hidden = true;
     };
 
-    els.logoImg.addEventListener("error", showFallback);
+    els.logoImg.addEventListener("error", () => {
+      if (!els.logoImg.dataset.fb && CONFIG.logoFallbackSrc) {
+        els.logoImg.dataset.fb = "1";
+        els.logoImg.classList.add("is-screen-blend");
+        els.logoImg.src = CONFIG.logoFallbackSrc;
+      } else {
+        showFallback();
+      }
+    });
+
     els.logoImg.addEventListener("load", () => {
       if (els.logoImg.naturalWidth > 0) {
         showImage();
@@ -205,10 +244,6 @@ const CONFIG = {
         showFallback();
       }
     });
-
-    if (els.logoImg.getAttribute("src") !== CONFIG.logoSrc) {
-      els.logoImg.src = CONFIG.logoSrc;
-    }
 
     if (els.logoImg.complete) {
       if (els.logoImg.naturalWidth === 0) {
@@ -243,14 +278,6 @@ const CONFIG = {
     return CONFIG.deliveryMethods.find((d) => d.id === state.deliveryId) || CONFIG.deliveryMethods[0];
   }
 
-  function getBrandTelegramHandle() {
-    return CONFIG.brandTelegram || "the_dappers";
-  }
-
-  function getBrandTelegramUrl() {
-    return `https://t.me/${getBrandTelegramHandle()}`;
-  }
-
   function formatDeliverySummary() {
     const delivery = getActiveDelivery();
     const cleanEmail = state.email.trim();
@@ -260,25 +287,37 @@ const CONFIG = {
     return "Telegram";
   }
 
+  // Structured certificate & request text (IMG_2886 reference format for both Telegram and Email)
   function buildMessage() {
     const scenario = getActiveScenario();
     const pkg = getActivePackage();
     const cleanName = state.recipientName.trim();
+    const cleanSender = state.senderName.trim();
     const cleanPhone = state.phone.trim();
     const cleanWish = state.wish.trim();
     const adminPhone = (CONFIG.phone || "").trim();
-    const brandTg = getBrandTelegramHandle();
+    const tgHandle = getActiveTelegramHandle();
+    const tgUrl = getActiveTelegramUrl();
 
     const lines = [
-      `${CONFIG.brandName} — ${scenario.docTitle} (${state.serial})`,
-      `Дата видачі: ${state.issueDate}`,
-      `Формат: ${scenario.label}`,
-      `Пакет: ${pkg.title}`,
-      `Номінал / сума: ${pkg.price}`,
-      `Кому: ${cleanName || "—"}`,
-      `Телефон: ${cleanPhone || "не вказано"}`,
-      `Доставка: ${formatDeliverySummary()}`
+      `NEW YEAR 2027 · SPECIAL EDITION`,
+      `${CONFIG.brandName} (${CONFIG.established})`,
+      `${scenario.docTitle} — ${scenario.docSubtitle}`,
+      "────────────────────────",
+      `КОМУ: ${cleanName || "—"}`,
+      `ПАКЕТ: ${pkg.title}`,
+      `СУМА / НОМІНАЛ: ${pkg.price}`,
+      `ВІД КОГО: ${cleanSender || "—"}`,
+      `ДАТА ВИДАЧІ: ${state.issueDate}   ${state.serial}`,
+      `ФОРМАТ: ${scenario.label}`,
+      `ДОСТАВКА: ${formatDeliverySummary()}`,
+      `ТЕЛЕФОН: ${cleanPhone || "не вказано"}`
     ];
+
+    lines.push(
+      "────────────────────────",
+      `З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027`
+    );
 
     if (cleanWish) {
       lines.push(`Побажання: «${cleanWish}»`);
@@ -286,10 +325,10 @@ const CONFIG = {
 
     lines.push(
       "",
-      `— Міні-візитка ${CONFIG.brandName} —`,
-      `Адрес: ${CONFIG.addressFull}`,
+      `THE DAPPERS BARBERSHOP · ДНІПРО`,
+      `Адреса: ${CONFIG.addressShort}`,
       `Графік: ${CONFIG.schedule}`,
-      `Telegram: @${brandTg} (${getBrandTelegramUrl()})`
+      `Telegram: @${tgHandle} (${tgUrl})`
     );
 
     if (adminPhone) {
@@ -308,49 +347,92 @@ const CONFIG = {
       const body = encodeURIComponent(message);
       return `mailto:${encodeURIComponent(to)}?subject=${subject}&body=${body}`;
     }
-    if (CONFIG.contactType === "tg") {
-      return `https://t.me/${CONFIG.contactValue}?text=${encodeURIComponent(message)}`;
-    }
     return `https://t.me/${CONFIG.contactValue}?text=${encodeURIComponent(message)}`;
   }
 
+  function setAdminMode(enabled, persist = true) {
+    state.adminMode = Boolean(enabled);
+    if (els.adminCertBar) els.adminCertBar.hidden = !state.adminMode;
+    if (els.adminOverlayBox) els.adminOverlayBox.hidden = !state.adminMode;
+    if (persist && typeof sessionStorage !== "undefined") {
+      try {
+        if (state.adminMode) {
+          sessionStorage.setItem("td_admin_2027", "1");
+        } else {
+          sessionStorage.removeItem("td_admin_2027");
+        }
+      } catch (_) {}
+    }
+  }
+
+  function initAdminMode() {
+    let shouldEnable = false;
+    try {
+      if (typeof window !== "undefined" && window.location && typeof URLSearchParams !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("admin") === "1") shouldEnable = true;
+      }
+      if (!shouldEnable && typeof sessionStorage !== "undefined") {
+        if (sessionStorage.getItem("td_admin_2027") === "1") shouldEnable = true;
+      }
+    } catch (_) {}
+
+    setAdminMode(shouldEnable, false);
+
+    // Subtle 5-tap gesture on footer signature unlocks/toggles Admin Mode discreetly
+    if (els.adminTrigger) {
+      let taps = 0;
+      let tapTimer = null;
+      els.adminTrigger.addEventListener("click", () => {
+        taps += 1;
+        if (tapTimer) clearTimeout(tapTimer);
+        if (taps >= 5) {
+          taps = 0;
+          setAdminMode(!state.adminMode, true);
+          return;
+        }
+        tapTimer = setTimeout(() => {
+          taps = 0;
+        }, 2400);
+      });
+    }
+
+    if (els.adminExitBtn) {
+      els.adminExitBtn.addEventListener("click", () => setAdminMode(false, true));
+    }
+  }
+
   function renderStaticFromConfig() {
-    const brandTg = getBrandTelegramHandle();
-    const brandTgUrl = getBrandTelegramUrl();
+    const tgHandle = getActiveTelegramHandle();
+    const tgUrl = getActiveTelegramUrl();
+    const qrTgSrc = getActiveQrTgSrc();
     const adminPhone = (CONFIG.phone || "").trim();
 
-    if (els.certVcardAddress) els.certVcardAddress.textContent = CONFIG.addressFull;
+    if (els.certVcardAddress) els.certVcardAddress.textContent = CONFIG.addressShort;
     if (els.certVcardMeta) {
-      const metaParts = [CONFIG.schedule, `Telegram: @${brandTg}`];
+      const metaParts = [CONFIG.schedule];
       if (adminPhone) metaParts.push(adminPhone);
       els.certVcardMeta.textContent = metaParts.join(" · ");
     }
-    if (els.certVcardBooking) els.certVcardBooking.href = CONFIG.bookingUrl;
-    if (els.certVcardTg) {
-      els.certVcardTg.href = brandTgUrl;
-      els.certVcardTg.textContent = `@${brandTg}`;
-    }
-    if (els.certBottomCaption) els.certBottomCaption.textContent = CONFIG.bottomCaption;
 
-    if (els.testRecipientPill) {
-      els.testRecipientPill.textContent = CONFIG.testMode
-        ? `Тест: @${CONFIG.contactValue}`
-        : "Сезон 2027";
-    }
+    if (els.certQrBookingLink) els.certQrBookingLink.href = CONFIG.bookingUrl;
+    if (els.certQrTgLink) els.certQrTgLink.href = tgUrl;
+    if (els.certQrTgHandle) els.certQrTgHandle.textContent = `@${tgHandle} ↗`;
+    if (els.qrBookingImg) els.qrBookingImg.src = CONFIG.qrBookingSrc;
+    if (els.qrTgImg) els.qrTgImg.src = qrTgSrc;
+    if (els.certBottomCaption) els.certBottomCaption.textContent = CONFIG.bottomCaption;
 
     if (els.packCtaText) els.packCtaText.textContent = CONFIG.ctaLabel;
     if (els.ctaHelper) {
-      els.ctaHelper.textContent = CONFIG.testMode
-        ? `Тестовий режим (@${CONFIG.contactValue}): заявка не надсилається автоматично — спочатку упаковка у конверт та макет для видачі/друку`
-        : "Після упаковки ви зможете видати сертифікат або надіслати заявку в один клік";
+      els.ctaHelper.textContent = "Сертифікат упакується у фірмовий конверт із готовим текстом для відправки";
     }
 
     if (els.vcardHoursPill) els.vcardHoursPill.textContent = CONFIG.schedule;
     if (els.vcardAddress) els.vcardAddress.textContent = CONFIG.addressFull;
     if (els.vcardSchedule) els.vcardSchedule.textContent = CONFIG.schedule;
     if (els.vcardTgInline) {
-      els.vcardTgInline.href = brandTgUrl;
-      els.vcardTgInline.textContent = `@${brandTg}`;
+      els.vcardTgInline.href = tgUrl;
+      els.vcardTgInline.textContent = `@${tgHandle}`;
     }
 
     if (els.vcardPhoneRow && els.vcardPhoneLink) {
@@ -372,13 +454,17 @@ const CONFIG = {
       });
     }
 
+    if (els.vcardQrBookingLink) els.vcardQrBookingLink.href = CONFIG.bookingUrl;
+    if (els.vcardQrTgLink) els.vcardQrTgLink.href = tgUrl;
+    if (els.vcardQrTgImg) els.vcardQrTgImg.src = qrTgSrc;
+    if (els.vcardQrTgHandle) els.vcardQrTgHandle.textContent = `@${tgHandle} ↗`;
     if (els.vcardBookingLink) els.vcardBookingLink.href = CONFIG.bookingUrl;
-    if (els.vcardTgLink) els.vcardTgLink.href = brandTgUrl;
-    if (els.vcardTgBtnLabel) els.vcardTgBtnLabel.textContent = `Telegram · @${brandTg}`;
+    if (els.vcardTgLink) els.vcardTgLink.href = tgUrl;
+    if (els.vcardTgBtnLabel) els.vcardTgBtnLabel.textContent = `Telegram · @${tgHandle}`;
 
-    if (els.overlayVcardAddress) els.overlayVcardAddress.textContent = CONFIG.addressFull;
+    if (els.overlayVcardAddress) els.overlayVcardAddress.textContent = CONFIG.addressShort;
     if (els.overlayVcardSchedule) {
-      els.overlayVcardSchedule.textContent = `${CONFIG.schedule} · Telegram: @${brandTg}`;
+      els.overlayVcardSchedule.textContent = `${CONFIG.schedule} · Telegram: @${tgHandle}`;
     }
     if (els.overlayVcardPhone) {
       if (adminPhone) {
@@ -390,8 +476,8 @@ const CONFIG = {
     }
     if (els.overlayBookingLink) els.overlayBookingLink.href = CONFIG.bookingUrl;
     if (els.overlayBrandTgLink) {
-      els.overlayBrandTgLink.href = brandTgUrl;
-      els.overlayBrandTgLink.textContent = `@${brandTg} ↗`;
+      els.overlayBrandTgLink.href = tgUrl;
+      els.overlayBrandTgLink.textContent = `@${tgHandle} ↗`;
     }
   }
 
@@ -415,7 +501,11 @@ const CONFIG = {
 
   function renderPackages() {
     els.packageList.innerHTML = "";
-    const pkgSwayWeights = [0.65, 0.78, 0.7];
+    const pkgMeta = [
+      { weight: "0.66", freq: "19", phase: "0.4" },
+      { weight: "0.78", freq: "23", phase: "1.9" },
+      { weight: "0.71", freq: "21", phase: "2.8" }
+    ];
     CONFIG.packages.forEach((pkg, idx) => {
       const card = document.createElement("button");
       card.type = "button";
@@ -424,9 +514,13 @@ const CONFIG = {
       card.setAttribute("aria-checked", String(pkg.id === state.packageId));
       card.dataset.packageId = pkg.id;
 
+      const meta = pkgMeta[idx % pkgMeta.length];
       const ornamentWrap = document.createElement("span");
       ornamentWrap.className = "pkg-ornament-wrap sway-item";
-      ornamentWrap.dataset.weight = String(pkgSwayWeights[idx % pkgSwayWeights.length]);
+      ornamentWrap.dataset.type = "bauble";
+      ornamentWrap.dataset.weight = meta.weight;
+      ornamentWrap.dataset.freq = meta.freq;
+      ornamentWrap.dataset.phase = meta.phase;
       ornamentWrap.setAttribute("aria-hidden", "true");
       ornamentWrap.appendChild(createPackageBaubleImg());
 
@@ -513,6 +607,7 @@ const CONFIG = {
     const pkg = getActivePackage();
     const delivery = getActiveDelivery();
     const cleanName = state.recipientName.trim();
+    const cleanSender = state.senderName.trim();
     const cleanPhone = state.phone.trim();
     const cleanWish = state.wish.trim();
     const message = buildMessage();
@@ -523,6 +618,7 @@ const CONFIG = {
 
     els.envSummaryScenario.textContent = scenario.shortLabel;
     els.envSumTo.textContent = cleanName || "—";
+    if (els.envSumFrom) els.envSumFrom.textContent = cleanSender || "—";
     els.envSumPhone.textContent = cleanPhone || "не вказано";
     els.envSumDelivery.textContent = formatDeliverySummary();
     els.envSumPackage.textContent = `${pkg.title} (${pkg.price})`;
@@ -531,30 +627,17 @@ const CONFIG = {
 
     els.overlayMessagePreview.textContent = message;
     els.overlaySendLink.href = buildSendUrl(message);
-
-    if (CONFIG.testMode) {
-      els.overlayModeBadge.hidden = false;
-      els.overlayModeBadge.textContent = `ТЕСТ · @${CONFIG.contactValue}`;
-      els.overlayTestNote.hidden = false;
-      els.overlayTestNote.textContent = `Безпечний тестовий режим: заявка не надсилається автоматично. Натисніть кнопку нижче лише для явного тестового переходу на @${CONFIG.contactValue}.`;
-      els.overlaySendText.textContent =
-        delivery.id === "email"
-          ? "Відкрити тестову чернетку в Email"
-          : `Відкрити тест у Telegram (@${CONFIG.contactValue})`;
-    } else {
-      els.overlayModeBadge.hidden = true;
-      els.overlayTestNote.hidden = true;
-      els.overlaySendText.textContent =
-        delivery.id === "email"
-          ? "Відкрити лист в Email"
-          : `Надіслати в Telegram (@${CONFIG.contactValue})`;
-    }
+    els.overlaySendText.textContent =
+      delivery.id === "email"
+        ? "Відкрити лист в Email"
+        : `Надіслати в Telegram (@${CONFIG.contactValue})`;
   }
 
   function updateUI() {
     const scenario = getActiveScenario();
     const pkg = getActivePackage();
     const cleanName = state.recipientName.trim();
+    const cleanSender = state.senderName.trim();
     const cleanWish = state.wish.trim();
 
     els.scenarioSwitcher.querySelectorAll(".segmented-btn").forEach((btn) => {
@@ -590,6 +673,16 @@ const CONFIG = {
     } else {
       els.recipientValue.textContent = "—";
       els.recipientValue.classList.add("is-empty");
+    }
+
+    if (els.senderValue) {
+      if (cleanSender) {
+        els.senderValue.textContent = cleanSender;
+        els.senderValue.classList.remove("is-empty");
+      } else {
+        els.senderValue.textContent = "—";
+        els.senderValue.classList.add("is-empty");
+      }
     }
 
     if (cleanWish) {
@@ -633,10 +726,32 @@ const CONFIG = {
     return lines;
   }
 
+  function drawContained(ctx, img, boxX, boxY, maxW, maxH) {
+    if (!img || !img.complete || img.naturalWidth <= 0 || img.naturalHeight <= 0) return null;
+    const aspect = img.naturalWidth / img.naturalHeight;
+    let drawW = maxW;
+    let drawH = drawW / aspect;
+    if (drawH > maxH) {
+      drawH = maxH;
+      drawW = drawH * aspect;
+    }
+    const dx = Math.round(boxX + (maxW - drawW) / 2);
+    const dy = Math.round(boxY + (maxH - drawH) / 2);
+    const rw = Math.round(drawW);
+    const rh = Math.round(drawH);
+    try {
+      ctx.drawImage(img, dx, dy, rw, rh);
+      return { x: dx, y: dy, w: rw, h: rh };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  // Export high-res IMG_2886 printable certificate PNG (strict aspect ratios, seamless logo, scannable QRs)
   function exportCertificatePng() {
     const canvas = document.createElement("canvas");
     const W = 1080;
-    const H = 1528; // Exact ISO A5 portrait print ratio (1:1.414)
+    const H = 1528;
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext("2d");
@@ -645,11 +760,12 @@ const CONFIG = {
     const scenario = getActiveScenario();
     const pkg = getActivePackage();
     const cleanName = state.recipientName.trim() || "—";
+    const cleanSender = state.senderName.trim() || "—";
     const cleanWish = state.wish.trim();
     const adminPhone = (CONFIG.phone || "").trim();
-    const brandTg = getBrandTelegramHandle();
+    const tgHandle = getActiveTelegramHandle();
 
-    // Background obsidian + deep pine radial glow
+    // Matte dark obsidian background
     const bgGrad = ctx.createLinearGradient(0, 0, W, H);
     bgGrad.addColorStop(0, "#15171D");
     bgGrad.addColorStop(0.55, "#0E0F12");
@@ -657,7 +773,7 @@ const CONFIG = {
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Clean double perimeter gold-bronze frame (ref_05)
+    // Double perimeter gold-bronze frame (IMG_2886 / ref_05)
     ctx.strokeStyle = "#C89D54";
     ctx.lineWidth = 3;
     ctx.strokeRect(42, 42, W - 84, H - 84);
@@ -665,145 +781,152 @@ const CONFIG = {
     ctx.lineWidth = 1.5;
     ctx.strokeRect(58, 58, W - 116, H - 116);
 
-    // Crown exported PNG certificate with strictly proportional contain scaling (perfectly round baubles)
-    let editionY = 148;
-    if (els.heroGarlandPng && els.heroGarlandPng.complete && els.heroGarlandPng.naturalWidth > 0 && els.heroGarlandPng.naturalHeight > 0) {
-      try {
-        const aspectRatio = els.heroGarlandPng.naturalWidth / els.heroGarlandPng.naturalHeight;
-        const maxW = W - 160;
-        const maxH = 404;
-        let drawW = maxW;
-        let drawH = drawW / aspectRatio;
-        if (drawH > maxH) {
-          drawH = maxH;
-          drawW = drawH * aspectRatio;
-        }
-        const drawX = Math.round((W - drawW) / 2);
-        const drawY = 24;
-        ctx.drawImage(els.heroGarlandPng, drawX, drawY, Math.round(drawW), Math.round(drawH));
-        editionY = drawY + Math.round(drawH) + 42;
-      } catch (_) {}
+    // Volumetric 3D green pine sprigs at 4 corners (strictly proportional!)
+    const pineL = document.querySelector(".rig-pine--cl");
+    const pineR = document.querySelector(".rig-pine--cr");
+    if (pineL && pineL.complete && pineL.naturalWidth > 0) {
+      drawContained(ctx, pineL, 48, 48, 250, 120);
+      ctx.save();
+      ctx.translate(0, H);
+      ctx.scale(1, -1);
+      drawContained(ctx, pineL, 48, 48, 230, 110);
+      ctx.restore();
+    }
+    if (pineR && pineR.complete && pineR.naturalWidth > 0) {
+      drawContained(ctx, pineR, W - 298, 48, 250, 120);
+      ctx.save();
+      ctx.translate(0, H);
+      ctx.scale(1, -1);
+      drawContained(ctx, pineR, W - 278, 48, 230, 110);
+      ctx.restore();
     }
 
-    // Edition badge
+    // Edition header
     ctx.textAlign = "center";
     ctx.fillStyle = "#E8CA90";
     ctx.font = "600 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-    ctx.fillText("NEW YEAR 2027 • SPECIAL EDITION", W / 2, editionY);
+    ctx.fillText("NEW YEAR 2027 · SPECIAL EDITION", W / 2, 134);
 
-    // Real Logo or Clean Wordmark
-    let cursorY = editionY + 132;
-    if (els.logoImg && els.logoImg.complete && els.logoImg.naturalWidth > 0) {
-      const targetH = 98;
-      const ratio = els.logoImg.naturalWidth / els.logoImg.naturalHeight;
-      const targetW = Math.min(248, targetH * ratio);
-      const drawH = targetW / ratio;
-      const bx = (W - targetW - 36) / 2;
-      const by = editionY + 24;
-      ctx.fillStyle = "#000000";
-      ctx.fillRect(bx, by, targetW + 36, drawH + 20);
-      ctx.strokeStyle = "rgba(200, 157, 84, 0.55)";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(bx, by, targetW + 36, drawH + 20);
-      try {
-        ctx.drawImage(els.logoImg, bx + 18, by + 10, targetW, drawH);
-      } catch (_) {
-        ctx.fillStyle = "#F4F5F7";
-        ctx.font = "700 36px Georgia, serif";
-        ctx.fillText(`${CONFIG.brandName} • ${CONFIG.established}`, W / 2, by + 60);
-      }
-      cursorY = by + drawH + 74;
-    } else {
+    // Seamless transparent logo (NO black rectangle!)
+    let cursorY = 318;
+    const drewLogo = drawContained(ctx, els.logoImg, (W - 340) / 2, 158, 340, 126);
+    if (!drewLogo) {
       ctx.fillStyle = "#F4F5F7";
-      ctx.font = "700 42px Georgia, serif";
-      ctx.fillText(CONFIG.brandName, W / 2, editionY + 76);
+      ctx.font = "700 46px Georgia, serif";
+      ctx.fillText(CONFIG.brandName, W / 2, 224);
       ctx.fillStyle = "#C89D54";
       ctx.font = "600 22px -apple-system, sans-serif";
-      ctx.fillText(CONFIG.established, W / 2, editionY + 110);
-      cursorY = editionY + 168;
+      ctx.fillText(CONFIG.established, W / 2, 260);
+    } else {
+      cursorY = drewLogo.y + drewLogo.h + 68;
     }
 
-    // Main title & subtitle
+    // Title & Subtitle (IMG_2886)
     ctx.fillStyle = "#C89D54";
-    ctx.font = "700 46px Georgia, serif";
+    ctx.font = "700 50px Georgia, serif";
     ctx.fillText(scenario.docTitle, W / 2, cursorY);
 
     ctx.fillStyle = "#D2D6DF";
-    ctx.font = "600 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-    ctx.fillText(scenario.docSubtitle, W / 2, cursorY + 40);
+    ctx.font = "600 24px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    ctx.fillText(scenario.docSubtitle, W / 2, cursorY + 44);
 
-    // Structured fields
+    // Structured fields (IMG_2886)
     const rows = [
-      ["ДЛЯ КОГО:", cleanName],
+      ["КОМУ:", cleanName],
       ["ПАКЕТ:", pkg.title],
       ["СУМА / НОМІНАЛ:", pkg.price],
-      ["ФОРМАТ:", scenario.label],
-      ["ДОСТАВКА:", formatDeliverySummary()],
-      ["ДАТА / НОМЕР:", `${state.issueDate}  ·  ${state.serial}`]
+      ["ВІД КОГО:", cleanSender],
+      ["ДАТА ВИДАЧІ:", `${state.issueDate}   ·   ${state.serial}`]
     ];
 
-    let rowY = cursorY + 102;
-    const leftX = 128;
-    const rightX = W - 128;
+    let rowY = cursorY + 126;
+    const leftX = 126;
+    const rightX = W - 126;
     rows.forEach(([label, val]) => {
       ctx.textAlign = "left";
       ctx.fillStyle = "#9AA0A6";
-      ctx.font = "600 21px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.font = "600 23px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText(label, leftX, rowY);
 
       ctx.textAlign = "right";
       ctx.fillStyle = label.includes("СУМА") ? "#C89D54" : "#F4F5F7";
-      ctx.font = "700 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.font = "700 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText(val, rightX, rowY);
 
-      ctx.strokeStyle = "rgba(139, 109, 54, 0.4)";
+      ctx.strokeStyle = "rgba(139, 109, 54, 0.44)";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(leftX, rowY + 15);
-      ctx.lineTo(rightX, rowY + 15);
+      ctx.moveTo(leftX, rowY + 18);
+      ctx.lineTo(rightX, rowY + 18);
       ctx.stroke();
-      rowY += 60;
+      rowY += 76;
     });
 
-    // Holiday Wish Ribbon Plaque
-    const plaqueY = rowY + 16;
-    ctx.fillStyle = "rgba(13, 27, 19, 0.72)";
-    ctx.fillRect(128, plaqueY, W - 256, 108);
-    ctx.strokeStyle = "rgba(200, 157, 84, 0.65)";
+    // Holiday Plaque (IMG_2886)
+    const plaqueY = rowY + 18;
+    ctx.fillStyle = "rgba(13, 27, 19, 0.74)";
+    ctx.fillRect(126, plaqueY, W - 252, 118);
+    ctx.strokeStyle = "rgba(200, 157, 84, 0.68)";
     ctx.lineWidth = 2;
-    ctx.strokeRect(128, plaqueY, W - 256, 108);
+    ctx.strokeRect(126, plaqueY, W - 252, 118);
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#C89D54";
-    ctx.font = "700 18px -apple-system, sans-serif";
-    ctx.fillText("З НОВИМ РОКОМ 2027 • HAPPY NEW YEAR 2027", W / 2, plaqueY + 36);
+    ctx.font = "700 20px -apple-system, sans-serif";
+    ctx.fillText("З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027", W / 2, plaqueY + 40);
 
     ctx.fillStyle = "#EAD09B";
-    ctx.font = "italic 25px Georgia, serif";
+    ctx.font = "italic 27px Georgia, serif";
     const wishLines = wrapCanvasText(ctx, cleanWish ? `«${cleanWish}»` : "«З найкращими побажаннями»", W - 320);
     wishLines.slice(0, 2).forEach((line, i) => {
-      ctx.fillText(line, W / 2, plaqueY + 74 + i * 28);
+      ctx.fillText(line, W / 2, plaqueY + 80 + i * 30);
     });
 
-    // Footer Mini Business Card
-    const footerY = H - 202;
+    // Bottom Contact Block + Scannable Branded QR Codes (proportional square QRs!)
+    const qrY = plaqueY + 148;
+    const qrSize = 148;
+    if (els.qrBookingImg && els.qrBookingImg.complete && els.qrBookingImg.naturalWidth > 0) {
+      drawContained(ctx, els.qrBookingImg, 134, qrY, qrSize, qrSize);
+      ctx.strokeStyle = "rgba(200, 157, 84, 0.55)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(134, qrY, qrSize, qrSize);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#E8CA90";
+      ctx.font = "600 17px -apple-system, sans-serif";
+      ctx.fillText("Онлайн-запис", 134 + qrSize / 2, qrY + qrSize + 24);
+    }
+
+    if (els.qrTgImg && els.qrTgImg.complete && els.qrTgImg.naturalWidth > 0) {
+      const rightQrX = W - 134 - qrSize;
+      drawContained(ctx, els.qrTgImg, rightQrX, qrY, qrSize, qrSize);
+      ctx.strokeStyle = "rgba(200, 157, 84, 0.55)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(rightQrX, qrY, qrSize, qrSize);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#E8CA90";
+      ctx.font = "600 17px -apple-system, sans-serif";
+      ctx.fillText(`@${tgHandle}`, rightQrX + qrSize / 2, qrY + qrSize + 24);
+    }
+
+    // Center Contact Info between QRs
+    ctx.textAlign = "center";
     ctx.fillStyle = "#C89D54";
-    ctx.font = "700 23px -apple-system, sans-serif";
-    ctx.fillText("THE DAPPERS BARBERSHOP • ДНІПРО", W / 2, footerY);
+    ctx.font = "700 22px -apple-system, sans-serif";
+    ctx.fillText("THE DAPPERS BARBERSHOP · ДНІПРО", W / 2, qrY + 34);
 
     ctx.fillStyle = "#F4F5F7";
-    ctx.font = "500 21px -apple-system, sans-serif";
-    ctx.fillText(CONFIG.addressFull, W / 2, footerY + 34);
-
-    const contactLineParts = [CONFIG.schedule, `Telegram: @${brandTg}`];
-    if (adminPhone) contactLineParts.push(`Тел.: ${adminPhone}`);
-    ctx.fillStyle = "#9AA0A6";
     ctx.font = "500 20px -apple-system, sans-serif";
-    ctx.fillText(contactLineParts.join("  ·  "), W / 2, footerY + 66);
+    ctx.fillText(CONFIG.addressShort, W / 2, qrY + 70);
+
+    const scheduleParts = [CONFIG.schedule];
+    if (adminPhone) scheduleParts.push(adminPhone);
+    ctx.fillStyle = "#9AA0A6";
+    ctx.font = "500 19px -apple-system, sans-serif";
+    ctx.fillText(scheduleParts.join(" · "), W / 2, qrY + 104);
 
     ctx.fillStyle = "#E8CA90";
-    ctx.font = "600 21px -apple-system, sans-serif";
-    ctx.fillText(`Онлайн-запис: ${CONFIG.bookingUrl.replace(/^https?:\/\//, "")}`, W / 2, footerY + 100);
+    ctx.font = "600 20px -apple-system, sans-serif";
+    ctx.fillText(`${CONFIG.bookingUrl.replace(/^https?:\/\//, "")}  ·  @${tgHandle}`, W / 2, qrY + 140);
 
     try {
       const link = document.createElement("a");
@@ -852,10 +975,10 @@ const CONFIG = {
   function copyMessageText() {
     const text = buildMessage();
     const markCopied = () => {
-      els.overlayCopyText.textContent = "Текст заявки скопійовано ✓";
+      els.overlayCopyText.textContent = "Текст скопійовано ✓";
       if (copyResetTimer) clearTimeout(copyResetTimer);
       copyResetTimer = setTimeout(() => {
-        els.overlayCopyText.textContent = "Скопіювати текст заявки";
+        els.overlayCopyText.textContent = "Скопіювати текст";
       }, 2200);
     };
 
@@ -896,6 +1019,13 @@ const CONFIG = {
       updateUI();
     });
 
+    if (els.senderInput) {
+      els.senderInput.addEventListener("input", (event) => {
+        state.senderName = event.target.value;
+        updateUI();
+      });
+    }
+
     els.phoneInput.addEventListener("input", (event) => {
       state.phone = event.target.value;
       updateUI();
@@ -930,19 +1060,9 @@ const CONFIG = {
     });
   }
 
-  function initScrollSwayController() {
-    const root = document.documentElement;
-    if (!root || !root.style || typeof requestAnimationFrame !== "function") return;
-
-    // Apply per-element data-weight multipliers to CSS custom property once
-    if (typeof document.querySelectorAll === "function") {
-      document.querySelectorAll("[data-weight]").forEach((el) => {
-        const val = parseFloat(el.dataset && el.dataset.weight ? el.dataset.weight : "");
-        if (!Number.isNaN(val) && el.style && typeof el.style.setProperty === "function") {
-          el.style.setProperty("--sway-weight", String(val));
-        }
-      });
-    }
+  // Independent Per-Ornament Spring-Pendulum Controller (rope & grommets stay static!)
+  function initIndependentScrollPhysics() {
+    if (typeof requestAnimationFrame !== "function" || typeof document.querySelectorAll !== "function") return;
 
     const motionQuery =
       typeof window !== "undefined" && typeof window.matchMedia === "function"
@@ -950,34 +1070,55 @@ const CONFIG = {
         : null;
 
     let reducedMotion = Boolean(motionQuery && motionQuery.matches);
-    let angle = 0;
-    let velocity = 0;
     let rafId = null;
     let lastTime = 0;
+    let scrollTicks = 0;
     let lastWinY = (typeof window !== "undefined" ? window.scrollY || window.pageYOffset : 0) || 0;
     let lastOverlayY = els.overlay ? els.overlay.scrollTop || 0 : 0;
 
-    const MAX_ANGLE = 10; // deg base -> icicle ~11.4deg, lantern ~9.5deg, bauble ~7.2deg, pine ~2.2deg
-    const STIFFNESS = 28; // spring restoring stiffness
-    const DAMPING = 4.6;  // smooth underdamped pendulum decay
+    const items = [];
+    document.querySelectorAll(".sway-item").forEach((el, index) => {
+      const weight = parseFloat(el.dataset && el.dataset.weight ? el.dataset.weight : "0.75") || 0.75;
+      const freq = parseFloat(el.dataset && el.dataset.freq ? el.dataset.freq : String(22 + (index % 5) * 4)) || 24;
+      const phase = parseFloat(el.dataset && el.dataset.phase ? el.dataset.phase : String((index * 0.7) % 3.14)) || 0;
+      const type = (el.dataset && el.dataset.type) || "bauble";
 
-    function setSway(deg) {
-      root.style.setProperty("--sway-deg", `${deg.toFixed(2)}deg`);
-    }
+      // Distinct damping & max amplitude per ornament class for organic asynchronous motion
+      const damping = type === "pine" ? 6.8 : type === "icicle" ? 3.4 : type === "lantern" ? 4.1 : 4.6;
+      const maxDeg = type === "pine" ? 2.8 : type === "icicle" ? 11.8 : type === "lantern" ? 9.8 : 8.2;
+      // Alternating subtle bias so neighboring pieces naturally diverge in phase & direction
+      const dirBias = index % 3 === 1 ? -0.88 : 1.0;
 
-    function stopSway() {
+      items.push({
+        el,
+        weight,
+        stiffness: freq,
+        damping,
+        phase,
+        maxDeg,
+        dirBias,
+        angle: 0,
+        velocity: 0
+      });
+    });
+
+    if (items.length === 0) return;
+
+    function resetAll() {
       if (rafId !== null && typeof cancelAnimationFrame === "function") {
         cancelAnimationFrame(rafId);
       }
       rafId = null;
-      angle = 0;
-      velocity = 0;
-      setSway(0);
+      items.forEach((item) => {
+        item.angle = 0;
+        item.velocity = 0;
+        if (item.el.style) item.el.style.transform = "rotate(0deg)";
+      });
     }
 
     function tick(now) {
       if (reducedMotion) {
-        stopSway();
+        resetAll();
         return;
       }
 
@@ -991,30 +1132,45 @@ const CONFIG = {
       lastOverlayY = curOverlayY;
 
       if (deltaY !== 0) {
-        const clampedDelta = Math.max(-42, Math.min(42, deltaY));
-        velocity += clampedDelta * 0.68;
-        velocity = Math.max(-78, Math.min(78, velocity));
+        scrollTicks += 0.35;
       }
 
-      // Damped harmonic pendulum integration
-      const accel = -STIFFNESS * angle - DAMPING * velocity;
-      velocity += accel * dt;
-      angle += velocity * dt;
+      const clampedDelta = Math.max(-42, Math.min(42, deltaY));
+      let anyActive = false;
 
-      if (angle > MAX_ANGLE) {
-        angle = MAX_ANGLE;
-        if (velocity > 0) velocity *= 0.35;
-      } else if (angle < -MAX_ANGLE) {
-        angle = -MAX_ANGLE;
-        if (velocity < 0) velocity *= 0.35;
+      for (let i = 0; i < items.length; i += 1) {
+        const it = items[i];
+
+        if (clampedDelta !== 0) {
+          // Asynchronous impulse modulated by each ornament's phase & mass so they never sway in lockstep
+          const phaseFactor = 0.72 + 0.38 * Math.sin(scrollTicks + it.phase);
+          it.velocity += clampedDelta * 0.62 * it.weight * it.dirBias * phaseFactor;
+          it.velocity = Math.max(-84, Math.min(84, it.velocity));
+        }
+
+        const accel = -it.stiffness * it.angle - it.damping * it.velocity;
+        it.velocity += accel * dt;
+        it.angle += it.velocity * dt;
+
+        if (it.angle > it.maxDeg) {
+          it.angle = it.maxDeg;
+          if (it.velocity > 0) it.velocity *= 0.3;
+        } else if (it.angle < -it.maxDeg) {
+          it.angle = -it.maxDeg;
+          if (it.velocity < 0) it.velocity *= 0.3;
+        }
+
+        if (Math.abs(deltaY) < 0.05 && Math.abs(it.angle) < 0.03 && Math.abs(it.velocity) < 0.06) {
+          it.angle = 0;
+          it.velocity = 0;
+          if (it.el.style) it.el.style.transform = "rotate(0deg)";
+        } else {
+          anyActive = true;
+          if (it.el.style) it.el.style.transform = `rotate(${it.angle.toFixed(2)}deg)`;
+        }
       }
 
-      setSway(angle);
-
-      if (Math.abs(deltaY) < 0.05 && Math.abs(angle) < 0.03 && Math.abs(velocity) < 0.06) {
-        angle = 0;
-        velocity = 0;
-        setSway(0);
+      if (!anyActive) {
         rafId = null;
         return;
       }
@@ -1033,7 +1189,7 @@ const CONFIG = {
     if (motionQuery) {
       const onMotionChange = (event) => {
         reducedMotion = Boolean(event.matches);
-        if (reducedMotion) stopSway();
+        if (reducedMotion) resetAll();
       };
       if (typeof motionQuery.addEventListener === "function") {
         motionQuery.addEventListener("change", onMotionChange);
@@ -1058,6 +1214,7 @@ const CONFIG = {
   renderDeliveryMethods();
   els.wishInput.value = state.wish;
   bindEvents();
+  initAdminMode();
   updateUI();
-  initScrollSwayController();
+  initIndependentScrollPhysics();
 })();

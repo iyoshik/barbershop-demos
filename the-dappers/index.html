@@ -5,33 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0E0F12">
   <title>THE DAPPERS — Новорічний сезон 2027 · Подарункові сертифікати</title>
-  <meta name="description" content="Новорічний спецпроєкт 2027 барбершопу THE DAPPERS у Дніпрі (ЖК MOZART): подарункові сертифікати для друку та електронної видачі, січнева бронь та міні-візитка.">
-  <link rel="stylesheet" href="styles.css?v=2027-11">
+  <meta name="description" content="Новорічний спецпроєкт 2027 барбершопу THE DAPPERS у Дніпрі (ЖК MOZART): подарункові сертифікати, січнева бронь та міні-візитка.">
+  <link rel="stylesheet" href="styles.css?v=2027-12">
 </head>
 <body>
   <div class="page">
-    <!-- Unified Holiday 2027 Header with Volumetric Transparent PNG Ornaments & Pine -->
+    <!-- Clean Brand Header (no technical badges) + Static Anchored Rope & Independent Ornaments -->
     <header class="topbar">
       <div class="topbar-row">
         <div class="topbar-brand">
           <span class="topbar-wordmark">THE DAPPERS</span>
           <span class="topbar-sub">НОВОРІЧНИЙ СЕЗОН 2027 • ПОДАРУНКИ ТА ЗАПИС</span>
         </div>
-        <span class="demo-badge" aria-label="Демонстраційний макет">DEMO-МАКЕТ</span>
+        <span class="season-est-badge" aria-label="Засновано у 2025">EST. 2025</span>
       </div>
 
-      <!-- Full Volumetric Transparent Barber Garland PNG (ref_07) -->
-      <div class="header-garland-wrap" aria-hidden="true">
-        <img
-          id="hero-garland-png"
-          class="garland-overlay garland-overlay--header sway-item"
-          data-weight="0.32"
-          src="assets/decor/garland_transparent.png"
-          alt=""
-          width="912"
-          height="508"
-          decoding="async"
-        >
+      <!-- Static Anchored Braided Rope with Brass Corner Grommets + Independent Swinging Volumetric Ornaments -->
+      <div class="rope-rig rope-rig--header" aria-hidden="true">
+        <svg class="rope-arch-svg" width="360" height="46" viewBox="0 0 360 46" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="ropeGoldH" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#7B5E2C"/>
+              <stop offset="22%" stop-color="#DFBC76"/>
+              <stop offset="50%" stop-color="#A68240"/>
+              <stop offset="78%" stop-color="#E4C37F"/>
+              <stop offset="100%" stop-color="#7B5E2C"/>
+            </linearGradient>
+          </defs>
+          <!-- Shadow under braided rope -->
+          <path d="M12 13 Q180 42 348 13" stroke="rgba(0,0,0,0.68)" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <!-- Main golden-bronze braided rope -->
+          <path d="M12 11 Q180 40 348 11" stroke="url(#ropeGoldH)" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+          <!-- Braided twist highlight & bevel -->
+          <path d="M12 10.2 Q180 39.2 348 10.2" stroke="#F6E0AA" stroke-opacity="0.62" stroke-width="1.3" stroke-dasharray="5 5" stroke-linecap="round" fill="none"/>
+          <path d="M12 12 Q180 41 348 12" stroke="#533D19" stroke-opacity="0.72" stroke-width="1.2" stroke-dasharray="4 6" stroke-linecap="round" fill="none"/>
+        </svg>
+
+        <!-- Static brass corner grommets / clips -->
+        <span class="rope-grommet rope-grommet--left"></span>
+        <span class="rope-grommet rope-grommet--right"></span>
+
+        <!-- Independently swinging 3D green pine sprigs & volumetric ornaments -->
+        <img class="rig-item rig-pine rig-pine--hl sway-item" data-type="pine" data-weight="0.22" data-freq="52" data-phase="0.1" src="assets/decor/pine_sprig_l.png" alt="" width="199" height="84" decoding="async">
+        <img class="rig-item rig-pine rig-pine--hr sway-item" data-type="pine" data-weight="0.24" data-freq="48" data-phase="1.4" src="assets/decor/pine_sprig_r.png" alt="" width="200" height="95" decoding="async">
+
+        <img class="rig-item rig-lantern rig-h1 sway-item" data-type="lantern" data-weight="0.96" data-freq="29" data-phase="0.4" src="assets/decor/lantern.png" alt="" width="96" height="153" decoding="async">
+        <img class="rig-item rig-bauble rig-h2 sway-item" data-type="bauble" data-weight="0.7" data-freq="19" data-phase="1.9" src="assets/decor/bauble.png" alt="" width="160" height="190" decoding="async">
+        <img class="rig-item rig-icicle rig-h3 sway-item" data-type="icicle" data-weight="1.24" data-freq="43" data-phase="0.8" src="assets/decor/icicle.png" alt="" width="53" height="218" decoding="async">
+        <img class="rig-item rig-bauble rig-h4 sway-item" data-type="bauble" data-weight="0.76" data-freq="22" data-phase="2.7" src="assets/decor/bauble.png" alt="" width="160" height="190" decoding="async">
+        <img class="rig-item rig-lantern rig-h5 sway-item" data-type="lantern" data-weight="1.02" data-freq="32" data-phase="1.2" src="assets/decor/lantern.png" alt="" width="96" height="153" decoding="async">
       </div>
     </header>
 
@@ -42,35 +64,54 @@
           <span class="season-kicker">Зимова серія 2027 · Дніпро · ЖК «MOZART»</span>
         </div>
         <h1 id="page-title" class="page-title">Подарунковий сертифікат або бронь на січень</h1>
-        <p class="page-lead">Оберіть пакет, додайте побажання та спосіб доставки — одразу сформується готовий макет сертифіката для електронної видачі або друку адміністратором.</p>
+        <p class="page-lead">Оберіть пакет, додайте побажання та спосіб доставки — картка сертифіката оновиться миттєво й акуратно запакується у фірмовий конверт.</p>
       </section>
 
-      <!-- Live Printable-Style Gift Certificate with Transparent Volumetric Garland PNG -->
+      <!-- Live Certificate Preview (IMG_2886.png / ref_05 Reference Edition) -->
       <section class="preview-section" aria-label="Живий макет подарункового сертифіката">
         <div class="plaque-shell plaque-shell--cert">
-          <img
-            class="garland-overlay garland-overlay--cert sway-item"
-            data-weight="0.28"
-            src="assets/decor/garland_transparent.png"
-            alt=""
-            width="960"
-            height="500"
-            aria-hidden="true"
-            decoding="async"
-          >
+          <!-- Static Anchored Rope Over Certificate Corners + Independent Ornaments -->
+          <div class="rope-rig rope-rig--cert" aria-hidden="true">
+            <svg class="rope-arch-svg" width="360" height="44" viewBox="0 0 360 44" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="ropeGoldC" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7B5E2C"/>
+                  <stop offset="25%" stop-color="#E2C07A"/>
+                  <stop offset="50%" stop-color="#A68240"/>
+                  <stop offset="75%" stop-color="#E2C07A"/>
+                  <stop offset="100%" stop-color="#7B5E2C"/>
+                </linearGradient>
+              </defs>
+              <path d="M12 12 Q180 38 348 12" stroke="rgba(0,0,0,0.68)" stroke-width="5.2" stroke-linecap="round" fill="none"/>
+              <path d="M12 10 Q180 36 348 10" stroke="url(#ropeGoldC)" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <path d="M12 9.2 Q180 35.2 348 9.2" stroke="#F6E0AA" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="5 5" stroke-linecap="round" fill="none"/>
+            </svg>
+            <span class="rope-grommet rope-grommet--left"></span>
+            <span class="rope-grommet rope-grommet--right"></span>
+
+            <img class="rig-item rig-pine rig-pine--cl sway-item" data-type="pine" data-weight="0.22" data-freq="50" data-phase="0.6" src="assets/decor/pine_sprig_l.png" alt="" width="199" height="84" decoding="async">
+            <img class="rig-item rig-pine rig-pine--cr sway-item" data-type="pine" data-weight="0.24" data-freq="46" data-phase="2.1" src="assets/decor/pine_sprig_r.png" alt="" width="200" height="95" decoding="async">
+            <img class="rig-item rig-lantern rig-c1 sway-item" data-type="lantern" data-weight="0.98" data-freq="30" data-phase="1.1" src="assets/decor/lantern.png" alt="" width="96" height="153" decoding="async">
+            <img class="rig-item rig-bauble rig-c2 sway-item" data-type="bauble" data-weight="0.72" data-freq="20" data-phase="2.4" src="assets/decor/bauble.png" alt="" width="160" height="190" decoding="async">
+            <img class="rig-item rig-icicle rig-c3 sway-item" data-type="icicle" data-weight="1.26" data-freq="45" data-phase="0.3" src="assets/decor/icicle.png" alt="" width="53" height="218" decoding="async">
+          </div>
 
           <article id="printable-certificate" class="framed-block cert-card" aria-live="polite">
+            <!-- Volumetric green pine sprigs tucked cleanly inside bottom corners (IMG_2886 reference) -->
+            <img class="cert-bottom-pine cert-bottom-pine--bl" src="assets/decor/pine_sprig_l.png" alt="" width="199" height="84" aria-hidden="true" decoding="async">
+            <img class="cert-bottom-pine cert-bottom-pine--br" src="assets/decor/pine_sprig_r.png" alt="" width="200" height="95" aria-hidden="true" decoding="async">
+
             <div class="cert-inner">
-              <!-- Header: Edition + Real Brand Logo -->
+              <!-- Seamless Brand Emblem (zero black box!) -->
               <div class="cert-header-centered">
-                <span class="cert-edition-pill">NEW YEAR 2027 • SPECIAL EDITION</span>
+                <span class="cert-edition-pill">NEW YEAR 2027 · SPECIAL EDITION</span>
                 <div class="cert-brand">
                   <img
                     id="cert-logo-img"
                     class="cert-logo-img"
-                    src="assets/logo_the_dappers.jpg"
+                    src="assets/logo_the_dappers_transparent.png"
                     alt="THE DAPPERS"
-                    onerror="this.hidden=true; var fb=document.getElementById('cert-logo-fallback'); if(fb) fb.hidden=false;"
+                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.classList.add('is-screen-blend');this.src='assets/logo_the_dappers.jpg';}else{this.hidden=true;var fb=document.getElementById('cert-logo-fallback');if(fb)fb.hidden=false;}"
                   >
                   <div id="cert-logo-fallback" class="cert-logo-fallback" hidden>
                     <span class="cert-logo-name">THE DAPPERS</span>
@@ -82,7 +123,7 @@
                 <p id="cert-doc-subtitle" class="cert-doc-subtitle">НА ПОСЛУГИ БАРБЕРШОПУ</p>
               </div>
 
-              <!-- Structured Printable Fields + Volumetric Matte Barber Bauble -->
+              <!-- Structured IMG_2886 Fields -->
               <div class="cert-structured-grid">
                 <dl class="cert-fields">
                   <div class="cert-field-row">
@@ -94,8 +135,12 @@
                     <dd id="cert-package-name">Стрижка комплексна</dd>
                   </div>
                   <div class="cert-field-row">
-                    <dt>Номінал:</dt>
+                    <dt>Сума / номінал:</dt>
                     <dd id="cert-package-price" class="is-gold">800–1 100 грн</dd>
+                  </div>
+                  <div class="cert-field-row">
+                    <dt>Від кого:</dt>
+                    <dd id="cert-sender-value" class="is-empty">—</dd>
                   </div>
                   <div class="cert-field-row">
                     <dt>Формат:</dt>
@@ -106,39 +151,36 @@
                     <dd id="cert-delivery-value">Telegram</dd>
                   </div>
                   <div class="cert-field-row cert-field-row--meta">
-                    <dt>Дата / №:</dt>
+                    <dt>Дата видачі:</dt>
                     <dd><span id="cert-issue-date">17.12.2026</span> · <span id="cert-serial">№ 2027-017</span></dd>
                   </div>
                 </dl>
-
-                <img
-                  class="cert-bauble-png sway-item"
-                  data-weight="0.7"
-                  src="assets/decor/bauble.png"
-                  alt=""
-                  width="160"
-                  height="190"
-                  aria-hidden="true"
-                  decoding="async"
-                >
               </div>
 
-              <!-- Wish Ribbon -->
+              <!-- Holiday Plaque (IMG_2886) -->
               <div class="cert-wish-plaque">
-                <span class="cert-wish-plaque-tag">З НОВИМ РОКОМ 2027 • HAPPY NEW YEAR 2027</span>
+                <span class="cert-wish-plaque-tag">З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027</span>
                 <p id="cert-wish-preview" class="cert-wish-preview">«З Новим роком 2027!»</p>
               </div>
 
-              <!-- Compact Built-In Business Card inside Certificate -->
+              <!-- Built-In Contact Block + Scannable Branded QR Codes -->
               <div class="cert-mini-vcard">
-                <div class="cert-mini-vcard-head">THE DAPPERS BARBERSHOP • ДНІПРО</div>
+                <div class="cert-mini-vcard-head">THE DAPPERS BARBERSHOP · ДНІПРО</div>
                 <div class="cert-mini-vcard-lines">
-                  <span id="cert-vcard-address">Днепр, ул. Короленка, 2К, ЖК «MOZART», 2-й этаж</span>
-                  <span id="cert-vcard-meta">Пн–Нд 10:00–21:00 · Telegram: @the_dappers</span>
+                  <span id="cert-vcard-address">вул. Короленка, 2К, ЖК «MOZART», 2-й поверх</span>
+                  <span id="cert-vcard-meta">Пн–Нд 10:00–21:00</span>
                 </div>
-                <div class="cert-mini-vcard-links">
-                  <a id="cert-vcard-booking" class="cert-mini-link cert-mini-link--gold" href="https://dappers.altegio.me" target="_blank" rel="noopener noreferrer">Онлайн-запис: dappers.altegio.me &#8599;</a>
-                  <a id="cert-vcard-tg" class="cert-mini-link" href="https://t.me/the_dappers" target="_blank" rel="noopener noreferrer">@the_dappers</a>
+                <div class="cert-qr-strip">
+                  <a id="cert-qr-booking-link" class="qr-card" href="https://dappers.altegio.me" target="_blank" rel="noopener noreferrer">
+                    <img id="qr-booking-img" class="qr-img" src="assets/decor/qr_booking.png" alt="QR онлайн-запис" width="186" height="186" decoding="async">
+                    <span class="qr-caption">Онлайн-запис</span>
+                    <span class="qr-sub">dappers.altegio.me &#8599;</span>
+                  </a>
+                  <a id="cert-qr-tg-link" class="qr-card" href="https://t.me/Vl_Yosh" target="_blank" rel="noopener noreferrer">
+                    <img id="qr-tg-img" class="qr-img" src="assets/decor/qr_tg_test.png" alt="QR Telegram" width="186" height="186" decoding="async">
+                    <span class="qr-caption">Telegram</span>
+                    <span id="cert-qr-tg-handle" class="qr-sub">@Vl_Yosh &#8599;</span>
+                  </a>
                 </div>
               </div>
 
@@ -149,26 +191,40 @@
           </article>
         </div>
 
-        <!-- High-Contrast Dark & Gold Quick Admin Actions -->
-        <div class="cert-quick-actions" aria-label="Дії з макетом сертифіката">
-          <button id="quick-print-btn" class="btn-chip" type="button">Друкувати / PDF</button>
-          <button id="quick-png-btn" class="btn-chip btn-chip--gold" type="button">Зберегти PNG для клієнта</button>
+        <!-- Hidden Admin-Only Print / PNG Export Bar (revealed only in Admin Mode) -->
+        <div id="admin-cert-bar" class="admin-panel" hidden aria-label="Панель адміністратора">
+          <div class="admin-panel-head">
+            <span class="admin-panel-label">Режим адміністратора · Видача та друк</span>
+            <button id="admin-exit-btn" class="admin-exit-btn" type="button">Сховати</button>
+          </div>
+          <div class="cert-quick-actions">
+            <button id="quick-print-btn" class="btn-chip" type="button">Друкувати / PDF</button>
+            <button id="quick-png-btn" class="btn-chip btn-chip--gold" type="button">Зберегти PNG</button>
+          </div>
         </div>
       </section>
 
-      <!-- Panel 01: Format & Package Selection with Transparent Volumetric Garland PNG -->
+      <!-- Panel 01: Format & Package Selection with Static Anchored Rope & Independent Ornaments -->
       <div class="plaque-shell">
-        <img
-          class="garland-overlay garland-overlay--panel sway-item"
-          data-weight="0.25"
-          src="assets/decor/garland_transparent.png"
-          alt=""
-          width="912"
-          height="508"
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-        >
+        <div class="rope-rig rope-rig--panel" aria-hidden="true">
+          <svg class="rope-arch-svg" width="360" height="36" viewBox="0 0 360 36" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="ropeGoldP1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#7B5E2C"/><stop offset="28%" stop-color="#DFBC76"/><stop offset="50%" stop-color="#A68240"/><stop offset="72%" stop-color="#DFBC76"/><stop offset="100%" stop-color="#7B5E2C"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 11 Q180 31 348 11" stroke="rgba(0,0,0,0.65)" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+            <path d="M12 9.5 Q180 29.5 348 9.5" stroke="url(#ropeGoldP1)" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <path d="M12 8.8 Q180 28.8 348 8.8" stroke="#F6E0AA" stroke-opacity="0.58" stroke-width="1.1" stroke-dasharray="5 5" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span class="rope-grommet rope-grommet--left"></span>
+          <span class="rope-grommet rope-grommet--right"></span>
+
+          <img class="rig-item rig-pine rig-pine--pl sway-item" data-type="pine" data-weight="0.22" data-freq="54" data-phase="1.7" src="assets/decor/pine_sprig_l.png" alt="" width="199" height="84" loading="lazy" decoding="async">
+          <img class="rig-item rig-pine rig-pine--pr sway-item" data-type="pine" data-weight="0.22" data-freq="49" data-phase="0.5" src="assets/decor/pine_sprig_r.png" alt="" width="200" height="95" loading="lazy" decoding="async">
+          <img class="rig-item rig-bauble rig-bauble--sm rig-p1 sway-item" data-type="bauble" data-weight="0.74" data-freq="21" data-phase="0.9" src="assets/decor/bauble.png" alt="" width="160" height="190" loading="lazy" decoding="async">
+          <img class="rig-item rig-icicle rig-icicle--sm rig-p2 sway-item" data-type="icicle" data-weight="1.2" data-freq="42" data-phase="2.2" src="assets/decor/icicle.png" alt="" width="53" height="218" loading="lazy" decoding="async">
+        </div>
 
         <section class="framed-block panel panel--selection" aria-label="Вибір формату та пакета">
           <div class="panel-inner">
@@ -197,25 +253,33 @@
         </section>
       </div>
 
-      <!-- Panel 02: Personalization, Wishes & Delivery with Transparent Volumetric Garland PNG -->
+      <!-- Panel 02: Personalization, Wishes & Delivery with Static Anchored Rope & Independent Ornaments -->
       <div class="plaque-shell">
-        <img
-          class="garland-overlay garland-overlay--panel sway-item"
-          data-weight="0.28"
-          src="assets/decor/garland_transparent.png"
-          alt=""
-          width="912"
-          height="508"
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-        >
+        <div class="rope-rig rope-rig--panel" aria-hidden="true">
+          <svg class="rope-arch-svg" width="360" height="36" viewBox="0 0 360 36" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="ropeGoldP2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#7B5E2C"/><stop offset="28%" stop-color="#DFBC76"/><stop offset="50%" stop-color="#A68240"/><stop offset="72%" stop-color="#DFBC76"/><stop offset="100%" stop-color="#7B5E2C"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 11 Q180 31 348 11" stroke="rgba(0,0,0,0.65)" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+            <path d="M12 9.5 Q180 29.5 348 9.5" stroke="url(#ropeGoldP2)" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <path d="M12 8.8 Q180 28.8 348 8.8" stroke="#F6E0AA" stroke-opacity="0.58" stroke-width="1.1" stroke-dasharray="5 5" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span class="rope-grommet rope-grommet--left"></span>
+          <span class="rope-grommet rope-grommet--right"></span>
+
+          <img class="rig-item rig-pine rig-pine--pl sway-item" data-type="pine" data-weight="0.24" data-freq="51" data-phase="2.5" src="assets/decor/pine_sprig_l.png" alt="" width="199" height="84" loading="lazy" decoding="async">
+          <img class="rig-item rig-pine rig-pine--pr sway-item" data-type="pine" data-weight="0.22" data-freq="47" data-phase="1.1" src="assets/decor/pine_sprig_r.png" alt="" width="200" height="95" loading="lazy" decoding="async">
+          <img class="rig-item rig-lantern rig-lantern--sm rig-p1 sway-item" data-type="lantern" data-weight="0.96" data-freq="28" data-phase="1.8" src="assets/decor/lantern.png" alt="" width="96" height="153" loading="lazy" decoding="async">
+          <img class="rig-item rig-bauble rig-bauble--sm rig-p2 sway-item" data-type="bauble" data-weight="0.76" data-freq="23" data-phase="0.4" src="assets/decor/bauble.png" alt="" width="160" height="190" loading="lazy" decoding="async">
+        </div>
 
         <section class="framed-block panel panel--details" aria-label="Персоналізація та доставка">
           <div class="panel-inner">
             <div class="panel-header">
               <span class="panel-step">02 · Дані, побажання та доставка</span>
-              <span class="panel-season-tag" id="test-recipient-pill">Тест: @Vl_Yosh</span>
+              <span class="panel-season-tag">Сезон 2027</span>
             </div>
 
             <div class="control-grid">
@@ -238,6 +302,18 @@
                     hidden
                   >&times;</button>
                 </div>
+              </div>
+
+              <div class="control-block">
+                <label class="control-label" for="sender-input">Від кого (необязательно)</label>
+                <input
+                  id="sender-input"
+                  class="text-input"
+                  type="text"
+                  maxlength="40"
+                  autocomplete="off"
+                  placeholder="Наприклад, від друзів або колег"
+                >
               </div>
 
               <div class="control-block">
@@ -297,25 +373,33 @@
                 <span id="pack-cta-text">Оформити та упакувати сертифікат</span>
                 <span class="btn-arrow" aria-hidden="true">&#8594;</span>
               </button>
-              <p id="cta-helper" class="cta-helper">Тестовий режим (@Vl_Yosh): заявка не надсилається автоматично — спочатку упаковка у конверт та макет для видачі/друку</p>
+              <p id="cta-helper" class="cta-helper">Сертифікат упакується у фірмовий конверт із готовим текстом для відправки</p>
             </div>
           </div>
         </section>
       </div>
 
-      <!-- Mini Business Card with Transparent Volumetric Garland PNG -->
+      <!-- Mini Business Card with Static Anchored Rope, Clickable Links & Branded QR Codes -->
       <div class="plaque-shell">
-        <img
-          class="garland-overlay garland-overlay--panel sway-item"
-          data-weight="0.24"
-          src="assets/decor/garland_transparent.png"
-          alt=""
-          width="912"
-          height="508"
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-        >
+        <div class="rope-rig rope-rig--panel" aria-hidden="true">
+          <svg class="rope-arch-svg" width="360" height="36" viewBox="0 0 360 36" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="ropeGoldV" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#7B5E2C"/><stop offset="28%" stop-color="#DFBC76"/><stop offset="50%" stop-color="#A68240"/><stop offset="72%" stop-color="#DFBC76"/><stop offset="100%" stop-color="#7B5E2C"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 11 Q180 31 348 11" stroke="rgba(0,0,0,0.65)" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+            <path d="M12 9.5 Q180 29.5 348 9.5" stroke="url(#ropeGoldV)" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <path d="M12 8.8 Q180 28.8 348 8.8" stroke="#F6E0AA" stroke-opacity="0.58" stroke-width="1.1" stroke-dasharray="5 5" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span class="rope-grommet rope-grommet--left"></span>
+          <span class="rope-grommet rope-grommet--right"></span>
+
+          <img class="rig-item rig-pine rig-pine--pl sway-item" data-type="pine" data-weight="0.22" data-freq="53" data-phase="0.8" src="assets/decor/pine_sprig_l.png" alt="" width="199" height="84" loading="lazy" decoding="async">
+          <img class="rig-item rig-pine rig-pine--pr sway-item" data-type="pine" data-weight="0.22" data-freq="48" data-phase="2.0" src="assets/decor/pine_sprig_r.png" alt="" width="200" height="95" loading="lazy" decoding="async">
+          <img class="rig-item rig-bauble rig-bauble--sm rig-p1 sway-item" data-type="bauble" data-weight="0.72" data-freq="20" data-phase="1.5" src="assets/decor/bauble.png" alt="" width="160" height="190" loading="lazy" decoding="async">
+          <img class="rig-item rig-lantern rig-lantern--sm rig-p2 sway-item" data-type="lantern" data-weight="0.98" data-freq="31" data-phase="2.9" src="assets/decor/lantern.png" alt="" width="96" height="153" loading="lazy" decoding="async">
+        </div>
 
         <section class="framed-block vcard" aria-labelledby="vcard-title">
           <div class="panel-inner">
@@ -329,8 +413,8 @@
 
             <dl class="vcard-details">
               <div class="vcard-row">
-                <dt>Адрес</dt>
-                <dd id="vcard-address">Днепр, ул. Короленка, 2К, ЖК «MOZART», 2-й этаж</dd>
+                <dt>Адреса</dt>
+                <dd id="vcard-address">Дніпро, вул. Короленка, 2К, ЖК «MOZART», 2-й поверх</dd>
               </div>
               <div class="vcard-row">
                 <dt>Графік</dt>
@@ -338,7 +422,7 @@
               </div>
               <div class="vcard-row">
                 <dt>Telegram</dt>
-                <dd><a id="vcard-tg-inline" class="vcard-inline-link" href="https://t.me/the_dappers" target="_blank" rel="noopener noreferrer">@the_dappers</a></dd>
+                <dd><a id="vcard-tg-inline" class="vcard-inline-link" href="https://t.me/Vl_Yosh" target="_blank" rel="noopener noreferrer">@Vl_Yosh</a></dd>
               </div>
               <div class="vcard-row" id="vcard-phone-row" hidden>
                 <dt>Телефон</dt>
@@ -347,10 +431,24 @@
             </dl>
 
             <ul id="vcard-notes" class="vcard-notes">
-              <li>Стоимость зависит от категории мастера</li>
-              <li>Действуют скидки на комплексы</li>
-              <li>Паркинг — через звонок администратору</li>
+              <li>Вартість послуги залежить від категорії майстра</li>
+              <li>Діють знижки на комплекси</li>
+              <li>Паркінг — за дзвінком адміністратору</li>
             </ul>
+
+            <!-- Branded QR Codes inside Mini Business Card -->
+            <div class="vcard-qr-grid">
+              <a id="vcard-qr-booking-link" class="qr-card" href="https://dappers.altegio.me" target="_blank" rel="noopener noreferrer">
+                <img class="qr-img" src="assets/decor/qr_booking.png" alt="QR онлайн-запис" width="186" height="186" loading="lazy" decoding="async">
+                <span class="qr-caption">Онлайн-запис</span>
+                <span class="qr-sub">dappers.altegio.me &#8599;</span>
+              </a>
+              <a id="vcard-qr-tg-link" class="qr-card" href="https://t.me/Vl_Yosh" target="_blank" rel="noopener noreferrer">
+                <img id="vcard-qr-tg-img" class="qr-img" src="assets/decor/qr_tg_test.png" alt="QR Telegram" width="186" height="186" loading="lazy" decoding="async">
+                <span class="qr-caption">Telegram</span>
+                <span id="vcard-qr-tg-handle" class="qr-sub">@Vl_Yosh &#8599;</span>
+              </a>
+            </div>
 
             <div class="vcard-actions">
               <a
@@ -366,11 +464,11 @@
               <a
                 id="vcard-tg-link"
                 class="btn-secondary"
-                href="https://t.me/the_dappers"
+                href="https://t.me/Vl_Yosh"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span id="vcard-tg-btn-label">Telegram · @the_dappers</span>
+                <span id="vcard-tg-btn-label">Telegram · @Vl_Yosh</span>
                 <span class="btn-arrow" aria-hidden="true">&#8599;</span>
               </a>
             </div>
@@ -384,7 +482,10 @@
         <span></span>
         <img
           class="footer-bauble-png sway-item"
+          data-type="bauble"
           data-weight="0.8"
+          data-freq="21"
+          data-phase="1.3"
           src="assets/decor/bauble.png"
           alt=""
           width="160"
@@ -394,31 +495,40 @@
         >
         <span></span>
       </div>
-      <p class="footer-note">THE DAPPERS · Дніпро · Новорічний спецпроєкт 2027 (демо-макет)</p>
+      <!-- Clean footer signature (5 quick taps discreetly toggles Admin Mode) -->
+      <p id="admin-trigger" class="footer-note">THE DAPPERS · Дніпро · Новорічний сезон 2027</p>
     </footer>
   </div>
 
-  <!-- Fullscreen Envelope Packaging + Printable Admin Layout Overlay -->
+  <!-- Fullscreen Envelope Packaging Overlay -->
   <div id="envelope-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" hidden>
     <div class="overlay-backdrop" id="overlay-backdrop"></div>
     <div class="plaque-shell overlay-shell">
-      <img
-        class="garland-overlay garland-overlay--panel sway-item"
-        data-weight="0.26"
-        src="assets/decor/garland_transparent.png"
-        alt=""
-        width="912"
-        height="508"
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-      >
+      <div class="rope-rig rope-rig--panel" aria-hidden="true">
+        <svg class="rope-arch-svg" width="360" height="36" viewBox="0 0 360 36" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="ropeGoldO" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#7B5E2C"/><stop offset="28%" stop-color="#DFBC76"/><stop offset="50%" stop-color="#A68240"/><stop offset="72%" stop-color="#DFBC76"/><stop offset="100%" stop-color="#7B5E2C"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 11 Q180 31 348 11" stroke="rgba(0,0,0,0.65)" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+          <path d="M12 9.5 Q180 29.5 348 9.5" stroke="url(#ropeGoldO)" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+          <path d="M12 8.8 Q180 28.8 348 8.8" stroke="#F6E0AA" stroke-opacity="0.58" stroke-width="1.1" stroke-dasharray="5 5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span class="rope-grommet rope-grommet--left"></span>
+        <span class="rope-grommet rope-grommet--right"></span>
+
+        <img class="rig-item rig-pine rig-pine--pl sway-item" data-type="pine" data-weight="0.22" data-freq="50" data-phase="0.4" src="assets/decor/pine_sprig_l.png" alt="" width="199" height="84" loading="lazy" decoding="async">
+        <img class="rig-item rig-pine rig-pine--pr sway-item" data-type="pine" data-weight="0.22" data-freq="47" data-phase="1.9" src="assets/decor/pine_sprig_r.png" alt="" width="200" height="95" loading="lazy" decoding="async">
+        <img class="rig-item rig-lantern rig-lantern--sm rig-p1 sway-item" data-type="lantern" data-weight="0.96" data-freq="29" data-phase="0.7" src="assets/decor/lantern.png" alt="" width="96" height="153" loading="lazy" decoding="async">
+        <img class="rig-item rig-bauble rig-bauble--sm rig-p2 sway-item" data-type="bauble" data-weight="0.74" data-freq="21" data-phase="2.3" src="assets/decor/bauble.png" alt="" width="160" height="190" loading="lazy" decoding="async">
+      </div>
 
       <div class="framed-block overlay-sheet">
         <div class="overlay-inner">
           <div class="overlay-topbar">
             <div class="overlay-title-wrap">
-              <span class="overlay-kicker">NEW YEAR 2027 • GIFT PACKAGING</span>
+              <span class="overlay-kicker">NEW YEAR 2027 · GIFT PACKAGING</span>
               <h2 id="overlay-title" class="overlay-title">Сертифікат упаковано у конверт</h2>
             </div>
             <button id="overlay-close" class="overlay-close" type="button" aria-label="Закрити вікно">&times;</button>
@@ -492,7 +602,7 @@
             </div>
           </div>
 
-          <!-- Back of Envelope: Structured Admin Summary -->
+          <!-- Back of Envelope: Structured Summary -->
           <section class="env-summary" aria-label="Дані на обороті конверта">
             <div class="env-summary-head">
               <span class="env-summary-brand">THE DAPPERS • 2027</span>
@@ -502,6 +612,10 @@
               <div class="env-summary-row">
                 <dt>Кому</dt>
                 <dd id="env-sum-to">—</dd>
+              </div>
+              <div class="env-summary-row">
+                <dt>Від кого</dt>
+                <dd id="env-sum-from">—</dd>
               </div>
               <div class="env-summary-row">
                 <dt>Тел.</dt>
@@ -526,11 +640,11 @@
             </dl>
           </section>
 
-          <!-- Admin Print & Electronic Export Actions -->
-          <section class="admin-export-box" aria-label="Макет сертифіката для адміністратора">
+          <!-- Hidden Admin-Only Print & PNG Export inside Envelope Overlay -->
+          <section id="admin-overlay-box" class="admin-export-box" hidden aria-label="Макет сертифіката для адміністратора">
             <div class="admin-export-head">
-              <span class="control-label">Макет для видачі / друку</span>
-              <span class="admin-export-tag">Електронний + PDF/Друк</span>
+              <span class="control-label">Адмін · Макет для видачі / друку</span>
+              <span class="admin-export-tag">PDF / PNG</span>
             </div>
             <div class="overlay-actions-row">
               <button id="overlay-print-btn" class="btn-chip" type="button">Друкувати / PDF</button>
@@ -541,9 +655,9 @@
           <!-- Mini Business Card inside Envelope Overlay -->
           <section class="overlay-vcard" aria-label="Міні-візитка THE DAPPERS">
             <div class="overlay-vcard-info">
-              <span class="overlay-vcard-brand">THE DAPPERS · Місце візиту</span>
-              <p id="overlay-vcard-address" class="overlay-vcard-line">Днепр, ул. Короленка, 2К, ЖК «MOZART», 2-й этаж</p>
-              <p id="overlay-vcard-schedule" class="overlay-vcard-sub">Пн–Нд 10:00–21:00 · Telegram: @the_dappers</p>
+              <span class="overlay-vcard-brand">THE DAPPERS BARBERSHOP · ДНІПРО</span>
+              <p id="overlay-vcard-address" class="overlay-vcard-line">вул. Короленка, 2К, ЖК «MOZART», 2-й поверх</p>
+              <p id="overlay-vcard-schedule" class="overlay-vcard-sub">Пн–Нд 10:00–21:00</p>
               <p id="overlay-vcard-phone" class="overlay-vcard-sub" hidden></p>
             </div>
             <div class="overlay-actions-row">
@@ -559,11 +673,11 @@
               <a
                 id="overlay-brand-tg-link"
                 class="btn-secondary"
-                href="https://t.me/the_dappers"
+                href="https://t.me/Vl_Yosh"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                @the_dappers &#8599;
+                @Vl_Yosh &#8599;
               </a>
             </div>
           </section>
@@ -571,30 +685,26 @@
           <!-- Ready Request / Email Preview -->
           <section class="overlay-preview" aria-label="Прев'ю тексту заявки">
             <div class="overlay-preview-head">
-              <span class="control-label">Готовий текст заявки</span>
-              <span id="overlay-mode-badge" class="test-mode-pill">ТЕСТ · @Vl_Yosh</span>
+              <span class="control-label">Готовий текст сертифіката та заявки</span>
             </div>
             <pre id="overlay-message-preview" class="message-preview"></pre>
-            <p id="overlay-test-note" class="overlay-test-note">
-              Безпечний тестовий режим: заявка не надсилається автоматично. Натисніть кнопку нижче лише для явного тестового переходу на @Vl_Yosh.
-            </p>
           </section>
 
-          <!-- Overlay Actions -->
+          <!-- Overlay Actions (no auto-send: requires explicit click) -->
           <div class="overlay-actions">
-            <button id="overlay-copy-btn" class="btn-primary" type="button">
-              <span id="overlay-copy-text">Скопіювати текст заявки</span>
-            </button>
             <a
               id="overlay-send-link"
-              class="btn-secondary btn-secondary--accent"
+              class="btn-primary"
               href="https://t.me/Vl_Yosh"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span id="overlay-send-text">Відкрити тест у Telegram (@Vl_Yosh)</span>
+              <span id="overlay-send-text">Надіслати в Telegram</span>
               <span class="btn-arrow" aria-hidden="true">&#8599;</span>
             </a>
+            <button id="overlay-copy-btn" class="btn-secondary btn-secondary--accent" type="button">
+              <span id="overlay-copy-text">Скопіювати текст</span>
+            </button>
             <div class="overlay-actions-row">
               <button id="overlay-replay-btn" class="btn-secondary" type="button">Повторити анімацію</button>
               <button id="overlay-edit-btn" class="btn-secondary" type="button">Змінити дані</button>
@@ -605,6 +715,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2027-11"></script>
+  <script src="app.js?v=2027-12"></script>
 </body>
 </html>

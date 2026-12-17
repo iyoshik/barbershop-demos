@@ -118,17 +118,18 @@ textarea {
 }
 
 /* ============================================================
-   Transparent Volumetric Barber Garland PNG Over Plaques (ref_07)
+   Static Anchored Braided Rope + Corner Brass Grommets +
+   Independently Swinging Volumetric PNG Ornaments
    ============================================================ */
 .plaque-shell {
   position: relative;
   width: 100%;
-  margin-top: 20px;
+  margin-top: 16px;
   overflow: visible;
 }
 
 .plaque-shell--cert {
-  margin-top: 22px;
+  margin-top: 18px;
 }
 
 .overlay-shell {
@@ -146,58 +147,149 @@ textarea {
   transform: translateY(0) scale(1);
 }
 
-.header-garland-wrap {
-  position: relative;
-  width: 100%;
-  margin-top: 4px;
-  padding-top: 4px;
-  overflow: visible;
+.rope-rig {
   pointer-events: none;
   user-select: none;
+  overflow: visible;
 }
 
-.garland-overlay {
+.rope-rig--header {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  margin-top: 8px;
+  z-index: 6;
+}
+
+.rope-rig--cert {
+  position: absolute;
+  top: -8px;
+  left: 4px;
+  right: 4px;
+  height: 86px;
+  z-index: 12;
+}
+
+.rope-rig--panel {
+  position: absolute;
+  top: -7px;
+  left: 4px;
+  right: 4px;
+  height: 74px;
+  z-index: 12;
+}
+
+/* Static braided rope arch anchored to both corner grommets */
+.rope-arch-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 44px;
+  display: block;
+  overflow: visible;
+  z-index: 2;
+}
+
+.rope-rig--panel .rope-arch-svg {
+  height: 36px;
+}
+
+/* Static machined brass & graphite corner grommet / THE DAPPERS clip */
+.rope-grommet {
+  position: absolute;
+  top: 3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 42%, #090A0D 0%, #090A0D 42%, #8B6D36 46%, #E8CA8C 72%, #6E5324 100%);
+  border: 1.5px solid #C89D54;
+  box-shadow:
+    0 0 0 2px #17191E,
+    0 0 0 3px rgba(139, 109, 54, 0.55),
+    0 4px 8px rgba(0, 0, 0, 0.78);
+  z-index: 5;
+}
+
+.rope-grommet--left {
+  left: 4px;
+}
+
+.rope-grommet--right {
+  right: 4px;
+}
+
+/* Independently hanging volumetric PNG items */
+.rig-item {
+  position: absolute;
   display: block;
   height: auto;
   object-fit: contain;
   pointer-events: none;
   user-select: none;
-  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.78));
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.8));
 }
 
-.garland-overlay--header {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  z-index: 6;
+.rig-pine {
+  z-index: 1;
 }
 
-.garland-overlay--cert {
+.rig-bauble,
+.rig-lantern,
+.rig-icicle {
+  z-index: 4;
+}
+
+/* Header ornament coordinates along catenary curve */
+.rig-pine--hl { left: 4px; top: -10px; width: 112px; }
+.rig-pine--hr { right: 4px; top: -10px; width: 112px; }
+.rig-lantern { width: 28px; }
+.rig-bauble { width: 42px; }
+.rig-icicle { width: 15px; }
+
+.rig-h1 { left: 10%; top: 15px; }
+.rig-h2 { left: 26%; top: 21px; }
+.rig-h3 { left: 48%; top: 24px; }
+.rig-h4 { right: 26%; top: 21px; }
+.rig-h5 { right: 10%; top: 15px; }
+
+/* Certificate rim coordinates along catenary curve */
+.rig-pine--cl { left: 6px; top: -10px; width: 96px; }
+.rig-pine--cr { right: 6px; top: -10px; width: 96px; }
+.rig-c1 { left: 14%; top: 16px; width: 25px; }
+.rig-c2 { left: 44%; top: 22px; width: 38px; }
+.rig-c3 { right: 16%; top: 16px; width: 14px; }
+
+/* Panel / Vcard / Overlay rim coordinates */
+.rig-pine--pl { left: 6px; top: -8px; width: 84px; }
+.rig-pine--pr { right: 6px; top: -8px; width: 84px; }
+.rig-bauble--sm { width: 32px; }
+.rig-lantern--sm { width: 23px; }
+.rig-icicle--sm { width: 12px; }
+
+.rig-p1 { left: 24%; top: 17px; }
+.rig-p2 { right: 24%; top: 17px; }
+
+/* Bottom corner green pine sprigs inside certificate (IMG_2886) */
+.cert-bottom-pine {
   position: absolute;
-  top: -24px;
-  left: 2%;
-  width: 96%;
-  max-width: 96%;
-  z-index: 12;
-}
-
-.garland-overlay--panel {
-  position: absolute;
-  top: -20px;
-  left: 14%;
-  width: 72%;
-  max-width: 72%;
-  z-index: 12;
-}
-
-/* Certificate structured grid matte bauble */
-.cert-bauble-png {
-  flex-shrink: 0;
-  display: block;
-  width: 54px;
+  bottom: 6px;
+  width: 96px;
   height: auto;
+  object-fit: contain;
+  opacity: 0.42;
   pointer-events: none;
-  filter: drop-shadow(0 9px 14px rgba(0, 0, 0, 0.8));
+  z-index: 1;
+}
+
+.cert-bottom-pine--bl {
+  left: 6px;
+  transform: scaleY(-1);
+}
+
+.cert-bottom-pine--br {
+  right: 6px;
+  transform: scaleY(-1);
 }
 
 /* Footer matte bauble */
@@ -205,17 +297,17 @@ textarea {
   display: block;
   width: 34px;
   height: auto;
+  object-fit: contain;
   flex-shrink: 0;
   pointer-events: none;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.78));
 }
 
-/* Scroll-Reactive Pendulum Physics (GPU transform-only, pointer-events: none) */
+/* Independent Per-Ornament Pendulum Physics (GPU transform-only, pointer-events: none) */
 .sway-item {
-  transform-origin: top center;
+  transform-origin: 50% 0%;
   will-change: transform;
   pointer-events: none;
-  transform: rotate(calc(var(--sway-deg, 0deg) * var(--sway-weight, 0.8)));
 }
 
 /* Topbar */
@@ -257,18 +349,18 @@ textarea {
   line-height: 1.3;
 }
 
-.demo-badge {
+.season-est-badge {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   padding: 5px 9px;
   border-radius: 999px;
-  border: 1px solid var(--accent-border);
-  background: linear-gradient(135deg, rgba(13, 27, 19, 0.84), rgba(200, 157, 84, 0.12));
-  color: var(--accent);
+  border: 1px solid rgba(200, 157, 84, 0.36);
+  background: rgba(13, 27, 19, 0.72);
+  color: #E3C284;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   line-height: 1;
 }
 
@@ -348,7 +440,7 @@ textarea {
 .cert-inner {
   position: relative;
   z-index: 4;
-  padding: 204px 18px 18px;
+  padding: 86px 18px 18px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -386,14 +478,18 @@ textarea {
 
 .cert-logo-img {
   display: block;
-  height: 58px;
-  max-width: 146px;
+  height: 66px;
+  max-width: 196px;
   width: auto;
-  padding: 5px 9px;
+  padding: 0;
   object-fit: contain;
-  background-color: #000000;
-  border: 1px solid rgba(200, 157, 84, 0.34);
-  border-radius: 10px;
+  background: transparent;
+  border: none;
+  filter: drop-shadow(0 2px 10px rgba(200, 157, 84, 0.15));
+}
+
+.cert-logo-img.is-screen-blend {
+  mix-blend-mode: screen;
 }
 
 .cert-logo-fallback {
@@ -470,7 +566,7 @@ textarea {
 
 .cert-field-row {
   display: grid;
-  grid-template-columns: minmax(78px, auto) minmax(0, 1fr);
+  grid-template-columns: minmax(98px, auto) minmax(0, 1fr);
   column-gap: 10px;
   align-items: baseline;
   padding-bottom: 6px;
@@ -647,6 +743,109 @@ textarea {
   color: rgba(232, 202, 144, 0.88);
 }
 
+/* Branded Scannable QR Code Tiles (THE DAPPERS Obsidian & Gold) */
+.cert-qr-strip,
+.vcard-qr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(14, 15, 18, 0.86);
+  border: 1px solid rgba(200, 157, 84, 0.36);
+  text-align: center;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.qr-card:hover {
+  border-color: var(--accent);
+  background: var(--surface-active);
+}
+
+.qr-img {
+  display: block;
+  width: 78px;
+  height: 78px;
+  border-radius: 6px;
+  border: 1px solid rgba(139, 109, 54, 0.45);
+  background: #0E0F12;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.vcard-qr-grid .qr-img {
+  width: 86px;
+  height: 86px;
+}
+
+.qr-caption {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.qr-sub {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #E3C284;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Hidden Admin Toolbar (visible only in Admin Mode) */
+.admin-panel {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(14, 15, 18, 0.9);
+  border: 1px solid rgba(200, 157, 84, 0.46);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.admin-panel-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.admin-exit-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-active);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-exit-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
 /* High-Contrast Print / PNG Actions Bar (THE DAPPERS Obsidian + Brass) */
 .cert-quick-actions {
   display: grid;
@@ -699,7 +898,7 @@ textarea {
 .panel-inner {
   position: relative;
   z-index: 4;
-  padding: 152px 16px 18px;
+  padding: 72px 16px 18px;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -1262,6 +1461,8 @@ textarea {
   font-size: 11.5px;
   color: #7A818D;
   line-height: 1.4;
+  cursor: default;
+  user-select: none;
 }
 
 /* ============================================================
@@ -1308,7 +1509,7 @@ textarea {
 .overlay-inner {
   position: relative;
   z-index: 4;
-  padding: 152px 16px 22px;
+  padding: 72px 16px 22px;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -1873,27 +2074,40 @@ textarea {
     font-size: 20.5px;
   }
 
-  .garland-overlay--cert {
-    top: -20px;
-    left: 2%;
-    width: 96%;
-    max-width: 96%;
+  .rope-rig--header {
+    height: 86px;
   }
 
-  .garland-overlay--panel {
-    top: -18px;
-    left: 14%;
-    width: 72%;
-    max-width: 72%;
+  .rig-pine--hl,
+  .rig-pine--hr {
+    width: 96px;
+  }
+
+  .rig-pine--cl,
+  .rig-pine--cr {
+    width: 84px;
+  }
+
+  .rig-pine--pl,
+  .rig-pine--pr {
+    width: 74px;
+  }
+
+  .rig-bauble {
+    width: 38px;
+  }
+
+  .rig-bauble--sm {
+    width: 28px;
   }
 
   .cert-inner {
-    padding: 174px 14px 15px;
+    padding: 80px 14px 15px;
   }
 
   .cert-logo-img {
-    height: 52px;
-    max-width: 132px;
+    height: 58px;
+    max-width: 176px;
   }
 
   .cert-doc-title {
@@ -1901,20 +2115,26 @@ textarea {
   }
 
   .cert-field-row {
-    grid-template-columns: minmax(76px, auto) minmax(0, 1fr);
-    column-gap: 10px;
+    grid-template-columns: minmax(90px, auto) minmax(0, 1fr);
+    column-gap: 8px;
   }
 
   .cert-field-row dt {
     font-size: 9.5px;
   }
 
-  .cert-bauble-png {
-    width: 46px;
+  .qr-img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .vcard-qr-grid .qr-img {
+    width: 78px;
+    height: 78px;
   }
 
   .panel-inner {
-    padding: 128px 14px 16px;
+    padding: 66px 14px 16px;
   }
 
   .package-card {
@@ -1940,7 +2160,7 @@ textarea {
   }
 
   .overlay-inner {
-    padding: 128px 14px 20px;
+    padding: 66px 14px 20px;
   }
 }
 
@@ -1963,8 +2183,8 @@ textarea {
 
   .topbar,
   .intro,
-  .garland-overlay--panel,
-  .cert-quick-actions,
+  .rope-rig--panel,
+  .admin-panel,
   .panel,
   .vcard,
   .footer,
