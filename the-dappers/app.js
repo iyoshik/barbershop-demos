@@ -782,8 +782,8 @@ const CONFIG = {
     ctx.strokeRect(58, 58, W - 116, H - 116);
 
     // Volumetric 3D green pine sprigs at 4 corners (strictly proportional!)
-    const pineL = document.querySelector(".rig-pine--cl");
-    const pineR = document.querySelector(".rig-pine--cr");
+    const pineL = document.querySelector(".cert-bottom-pine--bl");
+    const pineR = document.querySelector(".cert-bottom-pine--br");
     if (pineL && pineL.complete && pineL.naturalWidth > 0) {
       drawContained(ctx, pineL, 48, 48, 250, 120);
       ctx.save();
@@ -1060,7 +1060,60 @@ const CONFIG = {
     });
   }
 
-  // Independent Per-Ornament Spring-Pendulum Controller (rope & grommets stay static!)
+  // Exact 8-ornament composition from IMG_2898 / ref_06 / garland_transparent.png (912x508 coordinate system)
+  const GARLAND_ORNAMENTS = [
+    { src: "assets/decor/lantern.png", w: 96,  h: 153, left: 11.4, top: 20.0, width: 8.1,  xFrac: 0.15, type: "lantern", weight: 0.96, freq: 29.0, phase: 0.4 },
+    { src: "assets/decor/bauble.png",  w: 160, h: 190, left: 18.2, top: 35.4, width: 14.7, xFrac: 0.25, type: "bauble",  weight: 0.68, freq: 18.0, phase: 1.9 },
+    { src: "assets/decor/icicle.png",  w: 53,  h: 218, left: 31.6, top: 52.0, width: 5.7,  xFrac: 0.34, type: "icicle",  weight: 1.24, freq: 43.0, phase: 0.8 },
+    { src: "assets/decor/bauble.png",  w: 160, h: 190, left: 36.6, top: 62.2, width: 14.9, xFrac: 0.44, type: "bauble",  weight: 0.74, freq: 21.0, phase: 2.6 },
+    { src: "assets/decor/lantern.png", w: 96,  h: 153, left: 53.9, top: 59.8, width: 8.1,  xFrac: 0.58, type: "lantern", weight: 1.02, freq: 32.0, phase: 1.2 },
+    { src: "assets/decor/bauble.png",  w: 160, h: 190, left: 61.8, top: 45.7, width: 14.7, xFrac: 0.69, type: "bauble",  weight: 0.71, freq: 19.5, phase: 0.3 },
+    { src: "assets/decor/lantern.png", w: 96,  h: 153, left: 76.3, top: 29.9, width: 8.1,  xFrac: 0.80, type: "lantern", weight: 0.94, freq: 27.0, phase: 2.1 },
+    { src: "assets/decor/icicle.png",  w: 53,  h: 218, left: 88.4, top: 22.4, width: 5.5,  xFrac: 0.91, type: "icicle",  weight: 1.28, freq: 46.0, phase: 1.5 }
+  ];
+
+  // Hydrate every [data-garland] container with brushed-brass corner anchors + 8 independent hanging ornaments
+  function hydrateGarlandRigs() {
+    if (typeof document.querySelectorAll !== "function") return;
+    const rigs = document.querySelectorAll("[data-garland]");
+    rigs.forEach((rig, rigIdx) => {
+      if (rig.dataset && rig.dataset.hydrated === "1") return;
+      if (rig.dataset) rig.dataset.hydrated = "1";
+
+      const leftAnchor = document.createElement("span");
+      leftAnchor.className = "garland-anchor garland-anchor--left";
+      leftAnchor.setAttribute("aria-hidden", "true");
+      rig.appendChild(leftAnchor);
+
+      const rightAnchor = document.createElement("span");
+      rightAnchor.className = "garland-anchor garland-anchor--right";
+      rightAnchor.setAttribute("aria-hidden", "true");
+      rig.appendChild(rightAnchor);
+
+      GARLAND_ORNAMENTS.forEach((spec, ornIdx) => {
+        const img = document.createElement("img");
+        img.className = "garland-orn sway-item";
+        img.src = spec.src;
+        img.alt = "";
+        img.width = spec.w;
+        img.height = spec.h;
+        img.decoding = "async";
+        img.setAttribute("aria-hidden", "true");
+        img.style.left = `${spec.left}%`;
+        img.style.top = `${spec.top}%`;
+        img.style.width = `${spec.width}%`;
+        img.dataset.type = spec.type;
+        img.dataset.weight = String(spec.weight);
+        img.dataset.freq = String((spec.freq + ((rigIdx * 1.7 + ornIdx * 0.9) % 4.5)).toFixed(2));
+        img.dataset.phase = String((spec.phase + rigIdx * 0.73).toFixed(2));
+        img.dataset.xfrac = String(spec.xFrac);
+        img.dataset.rigIndex = String(rigIdx);
+        rig.appendChild(img);
+      });
+    });
+  }
+
+  // Elastic Corner-Anchored Rope + Independent Per-Ornament Pendulum Physics Controller
   function initIndependentScrollPhysics() {
     if (typeof requestAnimationFrame !== "function" || typeof document.querySelectorAll !== "function") return;
 
@@ -1076,18 +1129,38 @@ const CONFIG = {
     let lastWinY = (typeof window !== "undefined" ? window.scrollY || window.pageYOffset : 0) || 0;
     let lastOverlayY = els.overlay ? els.overlay.scrollTop || 0 : 0;
 
+    // 1. Elastic catenary rope springs (endpoints stay pinned inside corner clasps!)
+    const ropes = [];
+    document.querySelectorAll("[data-garland]").forEach((rig, rigIdx) => {
+      const ropeEl = rig.querySelector ? rig.querySelector(".garland-rope-img") : null;
+      if (!ropeEl) return;
+      ropes.push({
+        rigIdx,
+        el: ropeEl,
+        sag: 0,
+        vel: 0,
+        stiffness: 38 + (rigIdx % 3) * 3.5,
+        damping: 5.1,
+        phase: rigIdx * 0.55
+      });
+    });
+
+    // 2. Individual hanging ornaments (each with unique mass, frequency, phase, damping & rope ride)
     const items = [];
     document.querySelectorAll(".sway-item").forEach((el, index) => {
       const weight = parseFloat(el.dataset && el.dataset.weight ? el.dataset.weight : "0.75") || 0.75;
       const freq = parseFloat(el.dataset && el.dataset.freq ? el.dataset.freq : String(22 + (index % 5) * 4)) || 24;
       const phase = parseFloat(el.dataset && el.dataset.phase ? el.dataset.phase : String((index * 0.7) % 3.14)) || 0;
       const type = (el.dataset && el.dataset.type) || "bauble";
+      const xFrac = el.dataset && el.dataset.xfrac ? parseFloat(el.dataset.xfrac) : null;
+      const rigIndex = el.dataset && el.dataset.rigIndex != null ? parseInt(el.dataset.rigIndex, 10) : -1;
+      const ropeRef = rigIndex >= 0 ? ropes.find((r) => r.rigIdx === rigIndex) || null : null;
 
       // Distinct damping & max amplitude per ornament class for organic asynchronous motion
-      const damping = type === "pine" ? 6.8 : type === "icicle" ? 3.4 : type === "lantern" ? 4.1 : 4.6;
-      const maxDeg = type === "pine" ? 2.8 : type === "icicle" ? 11.8 : type === "lantern" ? 9.8 : 8.2;
-      // Alternating subtle bias so neighboring pieces naturally diverge in phase & direction
-      const dirBias = index % 3 === 1 ? -0.88 : 1.0;
+      const damping = type === "pine" ? 6.8 : type === "icicle" ? 3.2 : type === "lantern" ? 3.9 : 4.5;
+      const maxDeg = type === "pine" ? 2.8 : type === "icicle" ? 12.0 : type === "lantern" ? 9.8 : 8.2;
+      // Alternating subtle directional bias so neighboring ornaments naturally diverge
+      const dirBias = index % 3 === 1 ? -0.88 : index % 5 === 3 ? -0.74 : 1.0;
 
       items.push({
         el,
@@ -1097,22 +1170,31 @@ const CONFIG = {
         phase,
         maxDeg,
         dirBias,
+        xFrac,
+        ropeRef,
         angle: 0,
         velocity: 0
       });
     });
 
-    if (items.length === 0) return;
+    if (items.length === 0 && ropes.length === 0) return;
 
     function resetAll() {
       if (rafId !== null && typeof cancelAnimationFrame === "function") {
         cancelAnimationFrame(rafId);
       }
       rafId = null;
+      ropes.forEach((r) => {
+        r.sag = 0;
+        r.vel = 0;
+        if (r.el.style) r.el.style.transform = "scaleY(1)";
+      });
       items.forEach((item) => {
         item.angle = 0;
         item.velocity = 0;
-        if (item.el.style) item.el.style.transform = "rotate(0deg)";
+        if (item.el.style) {
+          item.el.style.transform = item.ropeRef ? "translateY(0px) rotate(0deg)" : "rotate(0deg)";
+        }
       });
     }
 
@@ -1132,20 +1214,52 @@ const CONFIG = {
       lastOverlayY = curOverlayY;
 
       if (deltaY !== 0) {
-        scrollTicks += 0.35;
+        scrollTicks += 0.36;
       }
 
       const clampedDelta = Math.max(-42, Math.min(42, deltaY));
       let anyActive = false;
 
+      // Step 1: Elastic rope sag/tension response (scrolling down pulls arch slightly up via inertia, then rebounds down)
+      for (let rIdx = 0; rIdx < ropes.length; rIdx += 1) {
+        const r = ropes[rIdx];
+        if (clampedDelta !== 0) {
+          const ropePhase = 0.85 + 0.15 * Math.cos(scrollTicks + r.phase);
+          r.vel += -clampedDelta * 0.0046 * ropePhase;
+          r.vel = Math.max(-0.55, Math.min(0.55, r.vel));
+        }
+
+        const rAccel = -r.stiffness * r.sag - r.damping * r.vel;
+        r.vel += rAccel * dt;
+        r.sag += r.vel * dt;
+
+        if (r.sag > 0.055) {
+          r.sag = 0.055;
+          if (r.vel > 0) r.vel *= 0.25;
+        } else if (r.sag < -0.045) {
+          r.sag = -0.045;
+          if (r.vel < 0) r.vel *= 0.25;
+        }
+
+        if (Math.abs(deltaY) < 0.05 && Math.abs(r.sag) < 0.0008 && Math.abs(r.vel) < 0.002) {
+          r.sag = 0;
+          r.vel = 0;
+          if (r.el.style) r.el.style.transform = "scaleY(1)";
+        } else {
+          anyActive = true;
+          if (r.el.style) r.el.style.transform = `scaleY(${(1 + r.sag).toFixed(4)})`;
+        }
+      }
+
+      // Step 2: Independent per-ornament pendulum swing + vertical coupling to local rope arch sag
       for (let i = 0; i < items.length; i += 1) {
         const it = items[i];
 
         if (clampedDelta !== 0) {
-          // Asynchronous impulse modulated by each ornament's phase & mass so they never sway in lockstep
+          // Asynchronous impulse modulated by each ornament's phase & mass so neighbors never move in lockstep
           const phaseFactor = 0.72 + 0.38 * Math.sin(scrollTicks + it.phase);
-          it.velocity += clampedDelta * 0.62 * it.weight * it.dirBias * phaseFactor;
-          it.velocity = Math.max(-84, Math.min(84, it.velocity));
+          it.velocity += clampedDelta * 0.64 * it.weight * it.dirBias * phaseFactor;
+          it.velocity = Math.max(-86, Math.min(86, it.velocity));
         }
 
         const accel = -it.stiffness * it.angle - it.damping * it.velocity;
@@ -1160,13 +1274,29 @@ const CONFIG = {
           if (it.velocity < 0) it.velocity *= 0.3;
         }
 
-        if (Math.abs(deltaY) < 0.05 && Math.abs(it.angle) < 0.03 && Math.abs(it.velocity) < 0.06) {
+        const localSagPx =
+          it.ropeRef && it.xFrac !== null
+            ? it.ropeRef.sag * 72 * Math.sin(Math.PI * it.xFrac)
+            : 0;
+
+        if (
+          Math.abs(deltaY) < 0.05 &&
+          Math.abs(it.angle) < 0.03 &&
+          Math.abs(it.velocity) < 0.06 &&
+          Math.abs(localSagPx) < 0.04
+        ) {
           it.angle = 0;
           it.velocity = 0;
-          if (it.el.style) it.el.style.transform = "rotate(0deg)";
+          if (it.el.style) {
+            it.el.style.transform = it.ropeRef ? "translateY(0px) rotate(0deg)" : "rotate(0deg)";
+          }
         } else {
           anyActive = true;
-          if (it.el.style) it.el.style.transform = `rotate(${it.angle.toFixed(2)}deg)`;
+          if (it.el.style) {
+            it.el.style.transform = it.ropeRef
+              ? `translateY(${localSagPx.toFixed(2)}px) rotate(${it.angle.toFixed(2)}deg)`
+              : `rotate(${it.angle.toFixed(2)}deg)`;
+          }
         }
       }
 
@@ -1216,5 +1346,6 @@ const CONFIG = {
   bindEvents();
   initAdminMode();
   updateUI();
+  hydrateGarlandRigs();
   initIndependentScrollPhysics();
 })();

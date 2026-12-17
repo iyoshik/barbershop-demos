@@ -118,18 +118,18 @@ textarea {
 }
 
 /* ============================================================
-   Static Anchored Braided Rope + Corner Brass Grommets +
-   Independently Swinging Volumetric PNG Ornaments
+   Corner-Anchored Photorealistic Braided Rope + Lush Pine +
+   8 Independently Swinging Volumetric PNG Ornaments (IMG_2898)
    ============================================================ */
 .plaque-shell {
   position: relative;
   width: 100%;
-  margin-top: 16px;
+  margin-top: 26px;
   overflow: visible;
 }
 
 .plaque-shell--cert {
-  margin-top: 18px;
+  margin-top: 28px;
 }
 
 .overlay-shell {
@@ -137,7 +137,7 @@ textarea {
   z-index: 1;
   width: 100%;
   max-width: 420px;
-  margin: auto 0;
+  margin: 20px 0 auto;
   overflow: visible;
   transform: translateY(18px) scale(0.97);
   transition: transform 340ms var(--ease-luxury);
@@ -147,128 +147,100 @@ textarea {
   transform: translateY(0) scale(1);
 }
 
-.rope-rig {
+.garland-rig {
+  aspect-ratio: 912 / 508;
   pointer-events: none;
   user-select: none;
   overflow: visible;
 }
 
-.rope-rig--header {
+.garland-rig--header {
   position: relative;
   width: 100%;
-  height: 92px;
-  margin-top: 8px;
+  margin-top: 4px;
   z-index: 6;
 }
 
-.rope-rig--cert {
+.garland-rig--cert,
+.garland-rig--panel {
   position: absolute;
-  top: -8px;
-  left: 4px;
-  right: 4px;
-  height: 86px;
+  top: -32px;
+  left: 0;
+  width: 100%;
   z-index: 12;
 }
 
-.rope-rig--panel {
-  position: absolute;
-  top: -7px;
-  left: 4px;
-  right: 4px;
-  height: 74px;
-  z-index: 12;
-}
-
-/* Static braided rope arch anchored to both corner grommets */
-.rope-arch-svg {
+/* Photorealistic braided golden rope + green pine arch with elastic spring sag */
+.garland-rope-img {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 44px;
+  height: auto;
   display: block;
-  overflow: visible;
+  object-fit: contain;
+  transform-origin: 50% 18.5%;
+  will-change: transform;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.78));
   z-index: 2;
 }
 
-.rope-rig--panel .rope-arch-svg {
-  height: 36px;
-}
-
-/* Static machined brass & graphite corner grommet / THE DAPPERS clip */
-.rope-grommet {
+/* Machined brushed-brass corner anchor clasps pinning rope ends to plaque corners */
+.garland-anchor {
   position: absolute;
-  top: 3px;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 45% 42%, #090A0D 0%, #090A0D 42%, #8B6D36 46%, #E8CA8C 72%, #6E5324 100%);
-  border: 1.5px solid #C89D54;
+  width: 14px;
+  height: 10px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #F0D49A 0%, #C89D54 52%, #755825 100%);
+  border: 1px solid #14161B;
   box-shadow:
-    0 0 0 2px #17191E,
-    0 0 0 3px rgba(139, 109, 54, 0.55),
-    0 4px 8px rgba(0, 0, 0, 0.78);
+    inset 0 1px 0 rgba(255, 246, 222, 0.55),
+    0 0 0 1px rgba(200, 157, 84, 0.45),
+    0 3px 6px rgba(0, 0, 0, 0.85);
   z-index: 5;
+  pointer-events: none;
 }
 
-.rope-grommet--left {
-  left: 4px;
+.garland-anchor::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3B3427 0%, #101216 100%);
+  box-shadow: 0 0 0 0.5px rgba(240, 212, 154, 0.45);
 }
 
-.rope-grommet--right {
-  right: 4px;
+.garland-anchor--left {
+  left: 0.4%;
+  top: 18.4%;
+  transform: rotate(-16deg);
 }
 
-/* Independently hanging volumetric PNG items */
-.rig-item {
+.garland-anchor--right {
+  right: 0.4%;
+  top: 16.6%;
+  transform: rotate(16deg);
+}
+
+/* Each of the 8 ornaments: independent hanging physics object riding the braided rope */
+.garland-orn {
   position: absolute;
   display: block;
   height: auto;
   object-fit: contain;
+  transform-origin: 50% 0%;
+  will-change: transform;
   pointer-events: none;
   user-select: none;
-  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.8));
-}
-
-.rig-pine {
-  z-index: 1;
-}
-
-.rig-bauble,
-.rig-lantern,
-.rig-icicle {
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.82));
   z-index: 4;
 }
-
-/* Header ornament coordinates along catenary curve */
-.rig-pine--hl { left: 4px; top: -10px; width: 112px; }
-.rig-pine--hr { right: 4px; top: -10px; width: 112px; }
-.rig-lantern { width: 28px; }
-.rig-bauble { width: 42px; }
-.rig-icicle { width: 15px; }
-
-.rig-h1 { left: 10%; top: 15px; }
-.rig-h2 { left: 26%; top: 21px; }
-.rig-h3 { left: 48%; top: 24px; }
-.rig-h4 { right: 26%; top: 21px; }
-.rig-h5 { right: 10%; top: 15px; }
-
-/* Certificate rim coordinates along catenary curve */
-.rig-pine--cl { left: 6px; top: -10px; width: 96px; }
-.rig-pine--cr { right: 6px; top: -10px; width: 96px; }
-.rig-c1 { left: 14%; top: 16px; width: 25px; }
-.rig-c2 { left: 44%; top: 22px; width: 38px; }
-.rig-c3 { right: 16%; top: 16px; width: 14px; }
-
-/* Panel / Vcard / Overlay rim coordinates */
-.rig-pine--pl { left: 6px; top: -8px; width: 84px; }
-.rig-pine--pr { right: 6px; top: -8px; width: 84px; }
-.rig-bauble--sm { width: 32px; }
-.rig-lantern--sm { width: 23px; }
-.rig-icicle--sm { width: 12px; }
-
-.rig-p1 { left: 24%; top: 17px; }
-.rig-p2 { right: 24%; top: 17px; }
 
 /* Bottom corner green pine sprigs inside certificate (IMG_2886) */
 .cert-bottom-pine {
@@ -440,7 +412,7 @@ textarea {
 .cert-inner {
   position: relative;
   z-index: 4;
-  padding: 86px 18px 18px;
+  padding: 196px 18px 18px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -898,7 +870,7 @@ textarea {
 .panel-inner {
   position: relative;
   z-index: 4;
-  padding: 72px 16px 18px;
+  padding: 196px 16px 18px;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -1509,7 +1481,7 @@ textarea {
 .overlay-inner {
   position: relative;
   z-index: 4;
-  padding: 72px 16px 22px;
+  padding: 192px 16px 22px;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -2074,35 +2046,18 @@ textarea {
     font-size: 20.5px;
   }
 
-  .rope-rig--header {
-    height: 86px;
+  .garland-rig--cert,
+  .garland-rig--panel {
+    top: -28px;
   }
 
-  .rig-pine--hl,
-  .rig-pine--hr {
-    width: 96px;
-  }
-
-  .rig-pine--cl,
-  .rig-pine--cr {
-    width: 84px;
-  }
-
-  .rig-pine--pl,
-  .rig-pine--pr {
-    width: 74px;
-  }
-
-  .rig-bauble {
-    width: 38px;
-  }
-
-  .rig-bauble--sm {
-    width: 28px;
+  .garland-anchor {
+    width: 12px;
+    height: 9px;
   }
 
   .cert-inner {
-    padding: 80px 14px 15px;
+    padding: 168px 14px 15px;
   }
 
   .cert-logo-img {
@@ -2134,7 +2089,7 @@ textarea {
   }
 
   .panel-inner {
-    padding: 66px 14px 16px;
+    padding: 168px 14px 16px;
   }
 
   .package-card {
@@ -2160,7 +2115,7 @@ textarea {
   }
 
   .overlay-inner {
-    padding: 66px 14px 20px;
+    padding: 166px 14px 20px;
   }
 }
 
@@ -2183,7 +2138,7 @@ textarea {
 
   .topbar,
   .intro,
-  .rope-rig--panel,
+  .garland-rig--panel,
   .admin-panel,
   .panel,
   .vcard,
@@ -2223,7 +2178,8 @@ textarea {
     animation-iteration-count: 1 !important;
   }
 
-  .sway-item {
+  .sway-item,
+  .garland-rope-img {
     transform: none !important;
     will-change: auto !important;
   }
