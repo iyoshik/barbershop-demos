@@ -101,6 +101,7 @@ const CONFIG = {
   };
 
   const els = {
+    heroGarlandPng: document.getElementById("hero-garland-png"),
     logoImg: document.getElementById("cert-logo-img"),
     logoFallback: document.getElementById("cert-logo-fallback"),
     docTitle: document.getElementById("cert-doc-title"),
@@ -656,7 +657,7 @@ const CONFIG = {
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Clean double perimeter gold-bronze frame (ref_05, no cropped banner images)
+    // Clean double perimeter gold-bronze frame (ref_05)
     ctx.strokeStyle = "#C89D54";
     ctx.lineWidth = 3;
     ctx.strokeRect(42, 42, W - 84, H - 84);
@@ -664,42 +665,53 @@ const CONFIG = {
     ctx.lineWidth = 1.5;
     ctx.strokeRect(58, 58, W - 116, H - 116);
 
+    // Crown exported PNG certificate with real transparent garland_transparent.png
+    let editionY = 140;
+    if (els.heroGarlandPng && els.heroGarlandPng.complete && els.heroGarlandPng.naturalWidth > 0) {
+      try {
+        const gW = W - 96;
+        const gH = Math.round(gW * (els.heroGarlandPng.naturalHeight / els.heroGarlandPng.naturalWidth));
+        ctx.drawImage(els.heroGarlandPng, 48, 22, gW, Math.min(gH, 260));
+        editionY = 304;
+      } catch (_) {}
+    }
+
     // Edition badge
     ctx.textAlign = "center";
     ctx.fillStyle = "#E8CA90";
     ctx.font = "600 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-    ctx.fillText("NEW YEAR 2027 • SPECIAL EDITION", W / 2, 140);
+    ctx.fillText("NEW YEAR 2027 • SPECIAL EDITION", W / 2, editionY);
 
     // Real Logo or Clean Wordmark
-    let cursorY = 278;
+    let cursorY = editionY + 132;
     if (els.logoImg && els.logoImg.complete && els.logoImg.naturalWidth > 0) {
-      const targetH = 108;
+      const targetH = 102;
       const ratio = els.logoImg.naturalWidth / els.logoImg.naturalHeight;
-      const targetW = Math.min(270, targetH * ratio);
+      const targetW = Math.min(256, targetH * ratio);
       const drawH = targetW / ratio;
       const bx = (W - targetW - 36) / 2;
-      const by = 172;
+      const by = editionY + 26;
       ctx.fillStyle = "#000000";
-      ctx.fillRect(bx, by, targetW + 36, drawH + 22);
+      ctx.fillRect(bx, by, targetW + 36, drawH + 20);
       ctx.strokeStyle = "rgba(200, 157, 84, 0.55)";
       ctx.lineWidth = 2;
-      ctx.strokeRect(bx, by, targetW + 36, drawH + 22);
+      ctx.strokeRect(bx, by, targetW + 36, drawH + 20);
       try {
-        ctx.drawImage(els.logoImg, bx + 18, by + 11, targetW, drawH);
+        ctx.drawImage(els.logoImg, bx + 18, by + 10, targetW, drawH);
       } catch (_) {
         ctx.fillStyle = "#F4F5F7";
         ctx.font = "700 36px Georgia, serif";
-        ctx.fillText(`${CONFIG.brandName} • ${CONFIG.established}`, W / 2, 232);
+        ctx.fillText(`${CONFIG.brandName} • ${CONFIG.established}`, W / 2, by + 62);
       }
-      cursorY = by + drawH + 92;
+      cursorY = by + drawH + 80;
     } else {
       ctx.fillStyle = "#F4F5F7";
       ctx.font = "700 42px Georgia, serif";
-      ctx.fillText(CONFIG.brandName, W / 2, 224);
+      ctx.fillText(CONFIG.brandName, W / 2, editionY + 76);
       ctx.fillStyle = "#C89D54";
       ctx.font = "600 22px -apple-system, sans-serif";
-      ctx.fillText(CONFIG.established, W / 2, 258);
-      cursorY = 330;
+      ctx.fillText(CONFIG.established, W / 2, editionY + 110);
+      cursorY = editionY + 174;
     }
 
     // Main title & subtitle

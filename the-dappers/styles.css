@@ -118,12 +118,16 @@ textarea {
 }
 
 /* ============================================================
-   Standalone Volumetric Transparent PNG Ornaments (from ref_06)
+   Transparent Volumetric Barber Garland PNG Over Plaques (ref_07)
    ============================================================ */
 .plaque-shell {
   position: relative;
   width: 100%;
-  margin-top: 16px;
+  margin-top: 20px;
+}
+
+.plaque-shell--cert {
+  margin-top: 22px;
 }
 
 .overlay-shell {
@@ -140,110 +144,47 @@ textarea {
   transform: translateY(0) scale(1);
 }
 
-.plaque-hangers {
-  position: absolute;
-  top: -16px;
-  left: 2px;
-  right: 2px;
-  height: 68px;
-  z-index: 12;
-  pointer-events: none;
-  user-select: none;
-}
-
-.plaque-hangers--cert {
-  top: -18px;
-  height: 76px;
-}
-
-.header-hangers {
+.header-garland-wrap {
   position: relative;
   width: 100%;
-  height: 78px;
-  margin-top: 6px;
-  z-index: 6;
+  margin-top: 4px;
+  padding-top: 4px;
   pointer-events: none;
   user-select: none;
 }
 
-.decor-obj {
-  position: absolute;
+.garland-overlay {
   display: block;
   height: auto;
   pointer-events: none;
   user-select: none;
-  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.78));
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.78));
 }
 
-/* Pine branches with braided golden cord */
-.decor-pine {
-  top: 0;
-  z-index: 2;
+.garland-overlay--header {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  z-index: 6;
 }
 
-.decor-pine--hl {
+.garland-overlay--cert {
+  position: absolute;
+  top: -24px;
   left: 0;
-  width: 152px;
+  width: 100%;
+  max-width: 100%;
+  z-index: 12;
 }
 
-.decor-pine--hr {
-  right: 0;
-  width: 152px;
+.garland-overlay--panel {
+  position: absolute;
+  top: -20px;
+  left: 15%;
+  width: 70%;
+  max-width: 70%;
+  z-index: 12;
 }
-
-.decor-pine--cl {
-  left: 2px;
-  width: 128px;
-}
-
-.decor-pine--cr {
-  right: 2px;
-  width: 128px;
-}
-
-.decor-pine--pl {
-  left: 2px;
-  width: 112px;
-}
-
-.decor-pine--pr {
-  right: 2px;
-  width: 112px;
-}
-
-/* Header hanging baubles, lanterns & icicle */
-.decor-bauble {
-  width: 44px;
-  z-index: 3;
-}
-
-.decor-lantern {
-  width: 28px;
-  z-index: 3;
-}
-
-.decor-icicle {
-  width: 15px;
-  z-index: 3;
-}
-
-.decor-h1 { left: 9%; top: 24px; }
-.decor-h2 { left: 25%; top: 22px; }
-.decor-h3 { left: 48%; top: 14px; }
-.decor-h4 { right: 25%; top: 22px; }
-.decor-h5 { right: 9%; top: 24px; }
-
-/* Certificate rim flanking pendants */
-.decor-c1 { left: 9%; top: 26px; width: 28px; }
-.decor-c2 { right: 10%; top: 22px; width: 14px; }
-
-/* Panel & overlay rim pendants (cleanly positioned above panel header) */
-.decor-bauble--sm { width: 32px; }
-.decor-lantern--sm { width: 23px; }
-.decor-icicle--sm { width: 12px; }
-
-.decor-p1 { left: 28%; top: 18px; }
-.decor-p2 { right: 28%; top: 18px; }
 
 /* Certificate structured grid matte bauble */
 .cert-bauble-png {
@@ -403,7 +344,7 @@ textarea {
 .cert-inner {
   position: relative;
   z-index: 4;
-  padding: 46px 18px 18px;
+  padding: 192px 18px 18px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -754,7 +695,7 @@ textarea {
 .panel-inner {
   position: relative;
   z-index: 4;
-  padding: 50px 16px 18px;
+  padding: 132px 16px 18px;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -1363,7 +1304,7 @@ textarea {
 .overlay-inner {
   position: relative;
   z-index: 4;
-  padding: 50px 16px 22px;
+  padding: 132px 16px 22px;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -1928,35 +1869,19 @@ textarea {
     font-size: 20.5px;
   }
 
-  .header-hangers {
-    height: 74px;
+  .garland-overlay--cert {
+    top: -20px;
   }
 
-  .decor-pine--hl,
-  .decor-pine--hr {
-    width: 138px;
-  }
-
-  .decor-pine--cl,
-  .decor-pine--cr {
-    width: 114px;
-  }
-
-  .decor-pine--pl,
-  .decor-pine--pr {
-    width: 100px;
-  }
-
-  .decor-bauble {
-    width: 40px;
-  }
-
-  .decor-bauble--sm {
-    width: 30px;
+  .garland-overlay--panel {
+    top: -18px;
+    left: 16%;
+    width: 68%;
+    max-width: 68%;
   }
 
   .cert-inner {
-    padding: 44px 14px 15px;
+    padding: 164px 14px 15px;
   }
 
   .cert-logo-img {
@@ -1982,7 +1907,7 @@ textarea {
   }
 
   .panel-inner {
-    padding: 46px 14px 16px;
+    padding: 112px 14px 16px;
   }
 
   .package-card {
@@ -2008,7 +1933,7 @@ textarea {
   }
 
   .overlay-inner {
-    padding: 46px 14px 20px;
+    padding: 112px 14px 20px;
   }
 }
 
@@ -2031,7 +1956,7 @@ textarea {
 
   .topbar,
   .intro,
-  .plaque-hangers,
+  .garland-overlay--panel,
   .cert-quick-actions,
   .panel,
   .vcard,

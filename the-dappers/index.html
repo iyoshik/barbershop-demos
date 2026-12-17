@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0E0F12">
   <title>THE DAPPERS — Новорічний сезон 2027 · Подарункові сертифікати</title>
   <meta name="description" content="Новорічний спецпроєкт 2027 барбершопу THE DAPPERS у Дніпрі (ЖК MOZART): подарункові сертифікати для друку та електронної видачі, січнева бронь та міні-візитка.">
-  <link rel="stylesheet" href="styles.css?v=2027-9">
+  <link rel="stylesheet" href="styles.css?v=2027-10">
 </head>
 <body>
   <div class="page">
@@ -20,16 +20,18 @@
         <span class="demo-badge" aria-label="Демонстраційний макет">DEMO-МАКЕТ</span>
       </div>
 
-      <!-- Volumetric Reference Hanging Rail (real transparent PNG objects from ref_06) -->
-      <div class="header-hangers" aria-hidden="true">
-        <img class="decor-obj decor-pine decor-pine--hl sway-item" data-weight="0.22" src="assets/decor/pine_left.png" alt="" width="280" height="99" decoding="async">
-        <img class="decor-obj decor-pine decor-pine--hr sway-item" data-weight="0.22" src="assets/decor/pine_right.png" alt="" width="280" height="108" decoding="async">
-
-        <img class="decor-obj decor-lantern decor-h1 sway-item" data-weight="0.96" src="assets/decor/lantern.png" alt="" width="116" height="182" decoding="async">
-        <img class="decor-obj decor-bauble decor-h2 sway-item" data-weight="0.72" src="assets/decor/bauble.png" alt="" width="160" height="190" decoding="async">
-        <img class="decor-obj decor-icicle decor-h3 sway-item" data-weight="1.26" src="assets/decor/icicle.png" alt="" width="64" height="283" decoding="async">
-        <img class="decor-obj decor-bauble decor-h4 sway-item" data-weight="0.78" src="assets/decor/bauble.png" alt="" width="160" height="190" decoding="async">
-        <img class="decor-obj decor-lantern decor-h5 sway-item" data-weight="1.02" src="assets/decor/lantern.png" alt="" width="116" height="182" decoding="async">
+      <!-- Full Volumetric Transparent Barber Garland PNG (ref_07) -->
+      <div class="header-garland-wrap" aria-hidden="true">
+        <img
+          id="hero-garland-png"
+          class="garland-overlay garland-overlay--header sway-item"
+          data-weight="0.32"
+          src="assets/decor/garland_transparent.png"
+          alt=""
+          width="960"
+          height="500"
+          decoding="async"
+        >
       </div>
     </header>
 
@@ -43,15 +45,19 @@
         <p class="page-lead">Оберіть пакет, додайте побажання та спосіб доставки — одразу сформується готовий макет сертифіката для електронної видачі або друку адміністратором.</p>
       </section>
 
-      <!-- Live Printable-Style Gift Certificate with Volumetric Transparent PNG Ornaments -->
+      <!-- Live Printable-Style Gift Certificate with Transparent Volumetric Garland PNG -->
       <section class="preview-section" aria-label="Живий макет подарункового сертифіката">
-        <div class="plaque-shell">
-          <div class="plaque-hangers plaque-hangers--cert" aria-hidden="true">
-            <img class="decor-obj decor-pine decor-pine--cl sway-item" data-weight="0.22" src="assets/decor/pine_left.png" alt="" width="280" height="99" decoding="async">
-            <img class="decor-obj decor-pine decor-pine--cr sway-item" data-weight="0.22" src="assets/decor/pine_right.png" alt="" width="280" height="108" decoding="async">
-            <img class="decor-obj decor-lantern decor-c1 sway-item" data-weight="0.98" src="assets/decor/lantern.png" alt="" width="116" height="182" decoding="async">
-            <img class="decor-obj decor-icicle decor-c2 sway-item" data-weight="1.24" src="assets/decor/icicle.png" alt="" width="64" height="283" decoding="async">
-          </div>
+        <div class="plaque-shell plaque-shell--cert">
+          <img
+            class="garland-overlay garland-overlay--cert sway-item"
+            data-weight="0.28"
+            src="assets/decor/garland_transparent.png"
+            alt=""
+            width="960"
+            height="500"
+            aria-hidden="true"
+            decoding="async"
+          >
 
           <article id="printable-certificate" class="framed-block cert-card" aria-live="polite">
             <div class="cert-inner">
@@ -150,14 +156,19 @@
         </div>
       </section>
 
-      <!-- Panel 01: Format & Package Selection with Volumetric Transparent PNG Ornaments -->
+      <!-- Panel 01: Format & Package Selection with Transparent Volumetric Garland PNG -->
       <div class="plaque-shell">
-        <div class="plaque-hangers plaque-hangers--panel" aria-hidden="true">
-          <img class="decor-obj decor-pine decor-pine--pl sway-item" data-weight="0.22" src="assets/decor/pine_left.png" alt="" width="280" height="99" loading="lazy" decoding="async">
-          <img class="decor-obj decor-pine decor-pine--pr sway-item" data-weight="0.22" src="assets/decor/pine_right.png" alt="" width="280" height="108" loading="lazy" decoding="async">
-          <img class="decor-obj decor-bauble decor-bauble--sm decor-p1 sway-item" data-weight="0.74" src="assets/decor/bauble.png" alt="" width="160" height="190" loading="lazy" decoding="async">
-          <img class="decor-obj decor-icicle decor-icicle--sm decor-p2 sway-item" data-weight="1.22" src="assets/decor/icicle.png" alt="" width="64" height="283" loading="lazy" decoding="async">
-        </div>
+        <img
+          class="garland-overlay garland-overlay--panel sway-item"
+          data-weight="0.25"
+          src="assets/decor/garland_transparent.png"
+          alt=""
+          width="960"
+          height="500"
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        >
 
         <section class="framed-block panel panel--selection" aria-label="Вибір формату та пакета">
           <div class="panel-inner">
@@ -186,14 +197,19 @@
         </section>
       </div>
 
-      <!-- Panel 02: Personalization, Wishes & Delivery with Volumetric PNG Ornaments -->
+      <!-- Panel 02: Personalization, Wishes & Delivery with Transparent Volumetric Garland PNG -->
       <div class="plaque-shell">
-        <div class="plaque-hangers plaque-hangers--panel" aria-hidden="true">
-          <img class="decor-obj decor-pine decor-pine--pl sway-item" data-weight="0.24" src="assets/decor/pine_left.png" alt="" width="280" height="99" loading="lazy" decoding="async">
-          <img class="decor-obj decor-pine decor-pine--pr sway-item" data-weight="0.24" src="assets/decor/pine_right.png" alt="" width="280" height="108" loading="lazy" decoding="async">
-          <img class="decor-obj decor-lantern decor-lantern--sm decor-p1 sway-item" data-weight="0.96" src="assets/decor/lantern.png" alt="" width="116" height="182" loading="lazy" decoding="async">
-          <img class="decor-obj decor-bauble decor-bauble--sm decor-p2 sway-item" data-weight="0.76" src="assets/decor/bauble.png" alt="" width="160" height="190" loading="lazy" decoding="async">
-        </div>
+        <img
+          class="garland-overlay garland-overlay--panel sway-item"
+          data-weight="0.28"
+          src="assets/decor/garland_transparent.png"
+          alt=""
+          width="960"
+          height="500"
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        >
 
         <section class="framed-block panel panel--details" aria-label="Персоналізація та доставка">
           <div class="panel-inner">
@@ -287,14 +303,19 @@
         </section>
       </div>
 
-      <!-- Mini Business Card with Volumetric PNG Ornaments -->
+      <!-- Mini Business Card with Transparent Volumetric Garland PNG -->
       <div class="plaque-shell">
-        <div class="plaque-hangers plaque-hangers--panel" aria-hidden="true">
-          <img class="decor-obj decor-pine decor-pine--pl sway-item" data-weight="0.22" src="assets/decor/pine_left.png" alt="" width="280" height="99" loading="lazy" decoding="async">
-          <img class="decor-obj decor-pine decor-pine--pr sway-item" data-weight="0.22" src="assets/decor/pine_right.png" alt="" width="280" height="108" loading="lazy" decoding="async">
-          <img class="decor-obj decor-bauble decor-bauble--sm decor-p1 sway-item" data-weight="0.72" src="assets/decor/bauble.png" alt="" width="160" height="190" loading="lazy" decoding="async">
-          <img class="decor-obj decor-lantern decor-lantern--sm decor-p2 sway-item" data-weight="0.98" src="assets/decor/lantern.png" alt="" width="116" height="182" loading="lazy" decoding="async">
-        </div>
+        <img
+          class="garland-overlay garland-overlay--panel sway-item"
+          data-weight="0.24"
+          src="assets/decor/garland_transparent.png"
+          alt=""
+          width="960"
+          height="500"
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        >
 
         <section class="framed-block vcard" aria-labelledby="vcard-title">
           <div class="panel-inner">
@@ -381,12 +402,17 @@
   <div id="envelope-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" hidden>
     <div class="overlay-backdrop" id="overlay-backdrop"></div>
     <div class="plaque-shell overlay-shell">
-      <div class="plaque-hangers plaque-hangers--panel" aria-hidden="true">
-        <img class="decor-obj decor-pine decor-pine--pl sway-item" data-weight="0.22" src="assets/decor/pine_left.png" alt="" width="280" height="99" loading="lazy" decoding="async">
-        <img class="decor-obj decor-pine decor-pine--pr sway-item" data-weight="0.22" src="assets/decor/pine_right.png" alt="" width="280" height="108" loading="lazy" decoding="async">
-        <img class="decor-obj decor-lantern decor-lantern--sm decor-p1 sway-item" data-weight="0.95" src="assets/decor/lantern.png" alt="" width="116" height="182" loading="lazy" decoding="async">
-        <img class="decor-obj decor-bauble decor-bauble--sm decor-p2 sway-item" data-weight="0.75" src="assets/decor/bauble.png" alt="" width="160" height="190" loading="lazy" decoding="async">
-      </div>
+      <img
+        class="garland-overlay garland-overlay--panel sway-item"
+        data-weight="0.26"
+        src="assets/decor/garland_transparent.png"
+        alt=""
+        width="960"
+        height="500"
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+      >
 
       <div class="framed-block overlay-sheet">
         <div class="overlay-inner">
@@ -579,6 +605,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2027-9"></script>
+  <script src="app.js?v=2027-10"></script>
 </body>
 </html>
