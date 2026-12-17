@@ -9,7 +9,8 @@ const CONFIG = {
   schedule: "Пн–Нд 10:00–21:00",
   bookingUrl: "https://dappers.altegio.me",
   contactType: "tg",
-  contactValue: "the_dappers",
+  contactValue: "Vl_Yosh",
+  brandTelegram: "the_dappers",
   phone: "",
   ctaLabel: "Оформити та упакувати сертифікат",
   notes: [
@@ -34,21 +35,18 @@ const CONFIG = {
   packages: [
     {
       id: "haircut-complex",
-      monogram: "TD",
       title: "Стрижка комплексна",
       price: "800–1 100 грн",
       desc: "Ножницы, машинка и финальное укладання."
     },
     {
       id: "haircut-beard",
-      monogram: "TD",
       title: "Стрижка + борода / гоління",
       price: "от 1 100 грн",
       desc: "Комплекс стрижки с оформлением бороды или бритьём с горячими полотенцами."
     },
     {
       id: "care-camouflage",
-      monogram: "TD",
       title: "Уход / камуфляж / образ",
       price: "от 600 грн",
       desc: "Камуфляж бороды или волос, уход или подбор образа."
@@ -96,6 +94,7 @@ const CONFIG = {
     certVcardTg: document.getElementById("cert-vcard-tg"),
     certBottomCaption: document.getElementById("cert-bottom-caption"),
 
+    testRecipientPill: document.getElementById("test-recipient-pill"),
     scenarioSwitcher: document.getElementById("scenario-switcher"),
     packageList: document.getElementById("package-list"),
     recipientInput: document.getElementById("recipient-input"),
@@ -119,6 +118,7 @@ const CONFIG = {
     vcardNotes: document.getElementById("vcard-notes"),
     vcardBookingLink: document.getElementById("vcard-booking-link"),
     vcardTgLink: document.getElementById("vcard-tg-link"),
+    vcardTgBtnLabel: document.getElementById("vcard-tg-btn-label"),
 
     overlay: document.getElementById("envelope-overlay"),
     overlayBackdrop: document.getElementById("overlay-backdrop"),
@@ -185,6 +185,87 @@ const CONFIG = {
         showImage();
       }
     }
+  }
+
+  function createCleanOrnamentSvg(uid) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", "pkg-ornament-svg");
+    svg.setAttribute("viewBox", "0 0 28 34");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("aria-hidden", "true");
+
+    const defs = document.createElementNS(ns, "defs");
+    const grad = document.createElementNS(ns, "radialGradient");
+    const gradId = `pkgOrn-${uid}`;
+    grad.setAttribute("id", gradId);
+    grad.setAttribute("cx", "34%");
+    grad.setAttribute("cy", "28%");
+    grad.setAttribute("r", "70%");
+
+    const stop1 = document.createElementNS(ns, "stop");
+    stop1.setAttribute("offset", "0%");
+    stop1.setAttribute("stop-color", "#2C313B");
+
+    const stop2 = document.createElementNS(ns, "stop");
+    stop2.setAttribute("offset", "62%");
+    stop2.setAttribute("stop-color", "#14161C");
+
+    const stop3 = document.createElementNS(ns, "stop");
+    stop3.setAttribute("offset", "100%");
+    stop3.setAttribute("stop-color", "#0A0B0E");
+
+    grad.appendChild(stop1);
+    grad.appendChild(stop2);
+    grad.appendChild(stop3);
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+
+    const ring = document.createElementNS(ns, "circle");
+    ring.setAttribute("cx", "14");
+    ring.setAttribute("cy", "3.2");
+    ring.setAttribute("r", "2");
+    ring.setAttribute("stroke", "#C89D54");
+    ring.setAttribute("stroke-width", "1.1");
+    svg.appendChild(ring);
+
+    const cap = document.createElementNS(ns, "rect");
+    cap.setAttribute("x", "10.8");
+    cap.setAttribute("y", "5");
+    cap.setAttribute("width", "6.4");
+    cap.setAttribute("height", "3.4");
+    cap.setAttribute("rx", "1");
+    cap.setAttribute("fill", "#C89D54");
+    svg.appendChild(cap);
+
+    const sphere = document.createElementNS(ns, "circle");
+    sphere.setAttribute("cx", "14");
+    sphere.setAttribute("cy", "20");
+    sphere.setAttribute("r", "11.5");
+    sphere.setAttribute("fill", `url(#${gradId})`);
+    sphere.setAttribute("stroke", "#C89D54");
+    sphere.setAttribute("stroke-opacity", "0.72");
+    sphere.setAttribute("stroke-width", "1");
+    svg.appendChild(sphere);
+
+    const highlight = document.createElementNS(ns, "path");
+    highlight.setAttribute("d", "M7.2 16 C8.4 12.2 11.2 10.6 15 10.8");
+    highlight.setAttribute("stroke", "#E8CA90");
+    highlight.setAttribute("stroke-opacity", "0.52");
+    highlight.setAttribute("stroke-width", "1.1");
+    highlight.setAttribute("stroke-linecap", "round");
+    svg.appendChild(highlight);
+
+    const contour = document.createElementNS(ns, "circle");
+    contour.setAttribute("cx", "14");
+    contour.setAttribute("cy", "20");
+    contour.setAttribute("r", "6.6");
+    contour.setAttribute("stroke", "#8B6D36");
+    contour.setAttribute("stroke-opacity", "0.4");
+    contour.setAttribute("stroke-width", "0.75");
+    svg.appendChild(contour);
+
+    return svg;
   }
 
   function getActiveScenario() {
@@ -257,7 +338,10 @@ const CONFIG = {
       const body = encodeURIComponent(message);
       return `mailto:${encodeURIComponent(to)}?subject=${subject}&body=${body}`;
     }
-    return `${getTelegramUrl()}?text=${encodeURIComponent(message)}`;
+    if (CONFIG.contactType === "tg") {
+      return `https://t.me/${CONFIG.contactValue}?text=${encodeURIComponent(message)}`;
+    }
+    return `https://t.me/${CONFIG.contactValue}?text=${encodeURIComponent(message)}`;
   }
 
   function renderStaticFromConfig() {
@@ -277,10 +361,16 @@ const CONFIG = {
     }
     if (els.certBottomCaption) els.certBottomCaption.textContent = CONFIG.bottomCaption;
 
+    if (els.testRecipientPill) {
+      els.testRecipientPill.textContent = CONFIG.testMode
+        ? `Тест: @${CONFIG.contactValue}`
+        : "Сезон 2027";
+    }
+
     if (els.packCtaText) els.packCtaText.textContent = CONFIG.ctaLabel;
     if (els.ctaHelper) {
       els.ctaHelper.textContent = CONFIG.testMode
-        ? "Тестовий режим: сертифікат упакується в конверт без автонадсилання заявки"
+        ? `Тестовий режим (@${CONFIG.contactValue}): сертифікат упакується в конверт без автонадсилання заявки`
         : "Після упаковки ви зможете відправити готову заявку в один клік";
     }
 
@@ -313,8 +403,10 @@ const CONFIG = {
 
     if (els.vcardBookingLink) els.vcardBookingLink.href = CONFIG.bookingUrl;
     if (els.vcardTgLink) els.vcardTgLink.href = tgUrl;
+    if (els.vcardTgBtnLabel) {
+      els.vcardTgBtnLabel.textContent = `Telegram · @${CONFIG.contactValue}`;
+    }
 
-    // Overlay static vcard
     if (els.overlayVcardAddress) els.overlayVcardAddress.textContent = CONFIG.addressFull;
     if (els.overlayVcardSchedule) {
       els.overlayVcardSchedule.textContent = `${CONFIG.schedule} · Telegram: @${CONFIG.contactValue}`;
@@ -350,7 +442,7 @@ const CONFIG = {
 
   function renderPackages() {
     els.packageList.innerHTML = "";
-    CONFIG.packages.forEach((pkg) => {
+    CONFIG.packages.forEach((pkg, idx) => {
       const card = document.createElement("button");
       card.type = "button";
       card.className = "package-card";
@@ -358,10 +450,10 @@ const CONFIG = {
       card.setAttribute("aria-checked", String(pkg.id === state.packageId));
       card.dataset.packageId = pkg.id;
 
-      const mark = document.createElement("span");
-      mark.className = "td-mark";
-      mark.setAttribute("aria-hidden", "true");
-      mark.textContent = pkg.monogram;
+      const ornamentWrap = document.createElement("span");
+      ornamentWrap.className = "pkg-ornament-wrap";
+      ornamentWrap.setAttribute("aria-hidden", "true");
+      ornamentWrap.appendChild(createCleanOrnamentSvg(idx + 1));
 
       const info = document.createElement("span");
       info.className = "package-info";
@@ -391,7 +483,7 @@ const CONFIG = {
       side.appendChild(price);
       side.appendChild(radio);
 
-      card.appendChild(mark);
+      card.appendChild(ornamentWrap);
       card.appendChild(info);
       card.appendChild(side);
 
@@ -462,18 +554,24 @@ const CONFIG = {
     els.envSumWish.textContent = cleanWish || "—";
 
     els.overlayMessagePreview.textContent = message;
+    els.overlaySendLink.href = buildSendUrl(message);
 
     if (CONFIG.testMode) {
       els.overlayModeBadge.hidden = false;
+      els.overlayModeBadge.textContent = `ТЕСТ · @${CONFIG.contactValue}`;
       els.overlayTestNote.hidden = false;
-      els.overlaySendLink.hidden = true;
+      els.overlayTestNote.textContent = `Безпечний тестовий режим: заявка не надсилається автоматично. За потреби ви можете скопіювати текст або вручну відкрити тест для @${CONFIG.contactValue}.`;
+      els.overlaySendText.textContent =
+        delivery.id === "email"
+          ? "Відкрити тестову чернетку в Email"
+          : `Відкрити тест у Telegram (@${CONFIG.contactValue})`;
     } else {
       els.overlayModeBadge.hidden = true;
       els.overlayTestNote.hidden = true;
-      els.overlaySendLink.hidden = false;
-      els.overlaySendLink.href = buildSendUrl(message);
       els.overlaySendText.textContent =
-        delivery.id === "email" ? "Відкрити лист в Email" : "Надіслати в Telegram";
+        delivery.id === "email"
+          ? "Відкрити лист в Email"
+          : `Надіслати в Telegram (@${CONFIG.contactValue})`;
     }
   }
 
@@ -499,10 +597,8 @@ const CONFIG = {
       btn.setAttribute("aria-pressed", String(btn.dataset.deliveryId === state.deliveryId));
     });
 
-    // Show or hide email field
     els.emailFieldBlock.hidden = state.deliveryId !== "email";
 
-    // Update live certificate preview
     els.scenarioPill.textContent = scenario.badge;
     els.packageName.textContent = pkg.title;
     els.packagePrice.textContent = pkg.price;
@@ -529,7 +625,6 @@ const CONFIG = {
 
   function triggerEnvelopeAnimation() {
     els.envelopeStage.classList.remove("is-packing");
-    // Force layout reflow so CSS keyframe sequence restarts cleanly
     void els.envelopeStage.offsetWidth;
     els.envelopeStage.classList.add("is-packing");
   }
