@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0E0F12">
+  <title>THE DAPPERS — Подарочные сертификаты и бронь на январь</title>
+  <meta name="description" content="Подарочные сертификаты, январская бронь и мини-визитка барбершопа THE DAPPERS в Днепре (ЖК MOZART).">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="topbar-wordmark">THE DAPPERS</span>
+        <span class="topbar-sub">Днепр · ЖК «MOZART»</span>
+      </div>
+      <span class="demo-badge" aria-label="Демонстрационный макет">DEMO-МАКЕТ</span>
+    </header>
+
+    <main class="main">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">К Новому году или на январь</p>
+        <h1 id="page-title" class="page-title">Сертификат или запись без суеты</h1>
+        <p class="page-lead">Выберите формат и услугу — карточка обновится сразу, а заявка соберётся в готовое сообщение для администратора.</p>
+      </section>
+
+      <!-- Live Certificate Preview -->
+      <section class="preview-section" aria-label="Живое превью сертификата">
+        <article class="cert-card" aria-live="polite">
+          <div class="cert-inner">
+            <div class="cert-top">
+              <div class="cert-brand">
+                <img
+                  id="cert-logo-img"
+                  class="cert-logo-img"
+                  src="assets/logo_the_dappers.jpg"
+                  alt="THE DAPPERS"
+                  onerror="this.hidden=true; var fb=document.getElementById('cert-logo-fallback'); if(fb) fb.hidden=false;"
+                >
+                <div id="cert-logo-fallback" class="cert-logo-fallback" hidden>
+                  <span class="cert-logo-name">THE DAPPERS</span>
+                  <span class="cert-logo-sep" aria-hidden="true">•</span>
+                  <span class="cert-logo-est">EST. 2025</span>
+                </div>
+              </div>
+              <span id="cert-scenario-pill" class="cert-scenario-pill">Подарочный сертификат</span>
+            </div>
+
+            <div class="cert-body">
+              <p id="cert-seasonal" class="cert-seasonal">К Новому году или на январь</p>
+              <h2 id="cert-package-name" class="cert-package-name">Стрижка комплексна</h2>
+              <p id="cert-package-price" class="cert-package-price">800–1 100 грн</p>
+            </div>
+
+            <div class="cert-recipient-row">
+              <span id="cert-recipient-label" class="cert-recipient-label">Для кого</span>
+              <span id="cert-recipient-value" class="cert-recipient-value is-placeholder">Имя получателя</span>
+            </div>
+
+            <div class="cert-footer">
+              <span id="cert-location" class="cert-location">ул. Короленка, 2К · ЖК «MOZART», 2-й этаж</span>
+              <span id="cert-hours" class="cert-hours">Пн–Нд 10:00–21:00</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Interactive Configurator -->
+      <section class="config-section" aria-label="Настройка сертификата и брони">
+        <div class="control-block">
+          <span class="control-label" id="scenario-group-label">Формат</span>
+          <div class="segmented" role="group" aria-labelledby="scenario-group-label" id="scenario-switcher">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <div class="control-block">
+          <div class="control-header">
+            <span class="control-label" id="package-group-label">Выберите пакет</span>
+            <span class="control-hint">3 варианта</span>
+          </div>
+          <div class="package-list" role="radiogroup" aria-labelledby="package-group-label" id="package-list">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <div class="control-block">
+          <label class="control-label" for="recipient-input" id="recipient-input-label">Имя получателя</label>
+          <div class="input-wrap">
+            <input
+              id="recipient-input"
+              class="text-input"
+              type="text"
+              maxlength="36"
+              autocomplete="off"
+              placeholder="Например, Алексей (необязательно)"
+            >
+            <button
+              id="recipient-clear"
+              class="input-clear"
+              type="button"
+              aria-label="Очистить имя"
+              hidden
+            >&times;</button>
+          </div>
+        </div>
+
+        <div class="cta-block">
+          <a
+            id="primary-cta"
+            class="btn-primary"
+            href="https://t.me/the_dappers"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span id="primary-cta-text">Отправить заявку в Telegram</span>
+            <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+          <p id="cta-helper" class="cta-helper">Откроется чат @the_dappers с уже заполненным текстом заявки</p>
+        </div>
+      </section>
+
+      <!-- Mini Business Card -->
+      <section class="vcard" aria-labelledby="vcard-title">
+        <div class="vcard-header">
+          <div>
+            <p class="vcard-kicker">Мини-визитка</p>
+            <h2 id="vcard-title" class="vcard-title">THE DAPPERS</h2>
+          </div>
+          <span id="vcard-hours-pill" class="vcard-hours-pill">Пн–Нд 10:00–21:00</span>
+        </div>
+
+        <dl class="vcard-details">
+          <div class="vcard-row">
+            <dt>Адрес</dt>
+            <dd id="vcard-address">Днепр, ул. Короленка, 2К, ЖК «MOZART», 2-й этаж</dd>
+          </div>
+          <div class="vcard-row">
+            <dt>График</dt>
+            <dd id="vcard-schedule">Пн–Нд 10:00–21:00</dd>
+          </div>
+        </dl>
+
+        <ul id="vcard-notes" class="vcard-notes">
+          <li>Стоимость зависит от категории мастера</li>
+          <li>Действуют скидки на комплексы</li>
+          <li>Паркинг — через звонок администратору</li>
+        </ul>
+
+        <div class="vcard-actions">
+          <a
+            id="vcard-booking-link"
+            class="btn-secondary btn-secondary--accent"
+            href="https://dappers.altegio.me"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Онлайн-запись
+            <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+          <a
+            id="vcard-tg-link"
+            class="btn-secondary"
+            href="https://t.me/the_dappers"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Telegram
+            <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-note">THE DAPPERS · Днепр · Демо-прототип страницы сертификатов</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
