@@ -222,7 +222,9 @@ const CONFIG = {
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
     svg.setAttribute("class", "pkg-ornament-svg");
-    svg.setAttribute("viewBox", "-26 -30 52 58");
+    svg.setAttribute("width", "24");
+    svg.setAttribute("height", "28");
+    svg.setAttribute("viewBox", "0 0 52 58");
     svg.setAttribute("aria-hidden", "true");
 
     const use = document.createElementNS(ns, "use");

@@ -60,6 +60,8 @@ a {
 button,
 input,
 textarea {
+  -webkit-appearance: none;
+  appearance: none;
   font: inherit;
   color: inherit;
 }
@@ -122,92 +124,73 @@ textarea {
   z-index: 2;
 }
 
-/* 4-corner engraved pine sprigs */
+/* Compact 4-corner engraved pine accents (hard-constrained 24px–40px, never overlap text) */
 .corner-pine {
   position: absolute;
-  width: 78px;
-  height: 78px;
+  width: 40px;
+  height: 40px;
+  max-width: 40px;
+  max-height: 40px;
+  overflow: hidden;
   pointer-events: none;
-  opacity: 0.32;
+  opacity: 0.34;
   z-index: 1;
 }
 
 .corner-pine--sm {
-  width: 58px;
-  height: 58px;
-  opacity: 0.22;
+  width: 30px;
+  height: 30px;
+  max-width: 30px;
+  max-height: 30px;
+  opacity: 0.24;
 }
 
 .corner-pine--tl {
-  top: 4px;
-  left: 4px;
+  top: 5px;
+  left: 5px;
 }
 
 .corner-pine--tr {
-  top: 4px;
-  right: 4px;
+  top: 5px;
+  right: 5px;
   transform: scaleX(-1);
 }
 
 .corner-pine--bl {
-  bottom: 4px;
-  left: 4px;
+  bottom: 5px;
+  left: 5px;
   transform: scaleY(-1);
 }
 
 .corner-pine--br {
-  bottom: 4px;
-  right: 4px;
+  bottom: 5px;
+  right: 5px;
   transform: scale(-1, -1);
 }
 
-/* Midpoint diamond clasps (ref_05) */
-.frame-clasp {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.frame-clasp--left {
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.frame-clasp--right {
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.frame-clasp--bottom {
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-/* Restrained Barber Garlands (lanterns, scissors, icicles, clean ornaments) */
+/* Slim Restrained Barber Garlands (strictly 100% width, compact height, overflow hidden) */
 .garland {
   display: block;
   width: 100%;
   max-width: 100%;
+  overflow: hidden;
   pointer-events: none;
   user-select: none;
 }
 
 .garland--header {
-  height: 44px;
+  height: 32px;
+  max-height: 34px;
   margin-top: 6px;
 }
 
 .garland--perimeter {
   position: absolute;
-  top: 4px;
+  top: 5px;
   left: 0;
   right: 0;
-  height: 34px;
+  height: 24px;
+  max-height: 26px;
   z-index: 3;
 }
 
@@ -230,6 +213,7 @@ textarea {
   flex-direction: column;
   padding: 4px 0 4px;
   border-bottom: 1px solid rgba(139, 109, 54, 0.28);
+  overflow: hidden;
 }
 
 .topbar-row {
@@ -522,9 +506,13 @@ textarea {
 
 .cert-ornament {
   flex-shrink: 0;
-  width: 56px;
-  height: 64px;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.58));
+  width: 44px;
+  height: 48px;
+  max-width: 44px;
+  max-height: 48px;
+  overflow: hidden;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
 }
 
 /* Wish Ribbon (ref_05 plaque) */
@@ -633,7 +621,7 @@ textarea {
   color: rgba(232, 202, 144, 0.88);
 }
 
-/* Quick Print / PNG Actions Bar */
+/* High-Contrast Print / PNG Actions Bar (THE DAPPERS Obsidian + Brass) */
 .cert-quick-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -641,27 +629,42 @@ textarea {
 }
 
 .btn-chip {
+  -webkit-appearance: none;
   appearance: none;
-  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
+  border: 1px solid var(--accent);
   background: var(--surface);
+  background-color: #17191E;
   color: var(--text);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
   cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+  transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
 }
 
 .btn-chip--gold {
-  border-color: var(--accent-border);
-  color: #E8CA90;
-  background: linear-gradient(135deg, rgba(13, 27, 19, 0.72), rgba(23, 25, 30, 0.95));
+  border-color: var(--accent);
+  background: var(--surface-active);
+  background-color: #20242C;
+  color: var(--accent);
 }
 
 .btn-chip:hover {
-  border-color: var(--accent);
+  background: var(--surface-active);
+  border-color: #E2BE79;
+}
+
+.btn-chip:active {
+  transform: scale(0.99);
 }
 
 /* ============================================================
@@ -845,8 +848,12 @@ textarea {
 }
 
 .pkg-ornament-svg {
-  width: 28px;
-  height: 32px;
+  width: 24px;
+  height: 28px;
+  max-width: 24px;
+  max-height: 28px;
+  overflow: hidden;
+  pointer-events: none;
   display: block;
 }
 
@@ -1221,8 +1228,12 @@ textarea {
 }
 
 .footer-ornament-dot {
-  width: 24px;
-  height: 28px;
+  width: 22px;
+  height: 26px;
+  max-width: 22px;
+  max-height: 26px;
+  overflow: hidden;
+  pointer-events: none;
   flex-shrink: 0;
 }
 
@@ -1484,8 +1495,11 @@ textarea {
 .env-pine {
   position: absolute;
   bottom: 5px;
-  width: 56px;
-  height: 56px;
+  width: 32px;
+  height: 32px;
+  max-width: 32px;
+  max-height: 32px;
+  overflow: hidden;
   pointer-events: none;
   opacity: 0.36;
 }
@@ -1870,7 +1884,7 @@ textarea {
   }
 
   .cert-inner {
-    padding: 36px 14px 15px;
+    padding: 32px 14px 15px;
   }
 
   .cert-logo-img {
@@ -1888,12 +1902,28 @@ textarea {
   }
 
   .cert-ornament {
-    width: 48px;
-    height: 56px;
+    width: 40px;
+    height: 44px;
+    max-width: 40px;
+    max-height: 44px;
+  }
+
+  .corner-pine {
+    width: 34px;
+    height: 34px;
+    max-width: 34px;
+    max-height: 34px;
+  }
+
+  .corner-pine--sm {
+    width: 26px;
+    height: 26px;
+    max-width: 26px;
+    max-height: 26px;
   }
 
   .panel-inner {
-    padding: 34px 14px 16px;
+    padding: 30px 14px 16px;
   }
 
   .package-card {

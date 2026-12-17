@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0E0F12">
   <title>THE DAPPERS — Новорічний сезон 2027 · Подарункові сертифікати</title>
   <meta name="description" content="Новорічний спецпроєкт 2027 барбершопу THE DAPPERS у Дніпрі (ЖК MOZART): подарункові сертифікати для друку та електронної видачі, січнева бронь та міні-візитка.">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2027-4">
 </head>
 <body>
-  <!-- Lightweight Reusable Inline SVG Sprite (ref_05 frames/pine + ref_06 barber garlands) -->
-  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <!-- Lightweight Reusable Inline SVG Sprite (positive coordinates for Safari compatibility) -->
+  <svg class="svg-sprite" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;" aria-hidden="true" focusable="false">
     <defs>
       <radialGradient id="spMatteBall" cx="32%" cy="26%" r="72%">
         <stop offset="0%" stop-color="#2D323C"/>
@@ -31,97 +31,83 @@
       </linearGradient>
       <radialGradient id="spFlameGlow" cx="50%" cy="55%" r="50%">
         <stop offset="0%" stop-color="#F6E2B3" stop-opacity="0.95"/>
-        <stop offset="45%" stop-color="#C89D54" stop-opacity="0.5"/>
+        <stop offset="48%" stop-color="#C89D54" stop-opacity="0.45"/>
         <stop offset="100%" stop-color="#C89D54" stop-opacity="0"/>
       </radialGradient>
 
-      <!-- Pine engraving corner (top-left orientation, mirrored via CSS for other 3 corners) -->
+      <!-- Compact pine corner accent (0..48 box) -->
       <g id="sym-pine-corner">
-        <g stroke="#193323" stroke-linecap="round" stroke-width="2.2" opacity="0.72">
-          <path d="M4 4 C26 16, 48 26, 78 30"/>
-          <path d="M4 4 C14 28, 22 50, 26 78"/>
-          <path d="M12 10 C30 30, 44 46, 60 62"/>
+        <g stroke="#193323" stroke-linecap="round" stroke-width="1.8" opacity="0.72">
+          <path d="M2 2 C15 9, 28 14, 44 17"/>
+          <path d="M2 2 C9 15, 14 28, 17 44"/>
         </g>
         <g stroke="#C89D54" stroke-linecap="round" fill="none">
-          <path d="M3 3 C26 16, 48 25, 80 30" stroke-width="1.05" opacity="0.82"/>
-          <path d="M3 3 C14 28, 21 50, 25 80" stroke-width="0.98" opacity="0.76"/>
-          <path d="M10 9 C29 29, 44 45, 60 62" stroke-width="0.88" opacity="0.68"/>
-          <path d="M22 13 L33 5 M32 17 L44 9 M42 21 L54 13 M52 24 L64 17 M62 27 L73 21" stroke-width="0.8"/>
-          <path d="M24 15 L29 26 M34 19 L39 30 M44 23 L49 34 M54 26 L58 36 M64 28 L68 38" stroke-width="0.75" stroke="#8B6D36"/>
-          <path d="M11 21 L23 18 M15 32 L27 29 M18 43 L30 39 M21 54 L32 49 M23 65 L33 60" stroke-width="0.8"/>
-          <path d="M12 24 L3 32 M16 36 L6 45 M19 48 L9 57 M22 60 L13 68" stroke-width="0.75" stroke="#8B6D36"/>
-          <path d="M25 25 L39 24 M34 34 L48 33 M43 43 L56 41 M51 51 L63 49" stroke-width="0.72"/>
-          <path d="M28 28 L27 41 M37 37 L36 49 M46 46 L45 57" stroke-width="0.7" stroke="#8B6D36"/>
+          <path d="M2 2 C15 9, 28 14, 45 17" stroke-width="0.95" opacity="0.82"/>
+          <path d="M2 2 C9 15, 14 28, 17 45" stroke-width="0.9" opacity="0.76"/>
+          <path d="M7 7 C17 17, 25 25, 34 34" stroke-width="0.8" opacity="0.65"/>
+          <path d="M13 8 L20 3 M20 11 L28 6 M28 13 L35 9 M35 15 L42 12" stroke-width="0.75"/>
+          <path d="M14 9 L17 16 M22 12 L25 19 M30 14 L33 21" stroke-width="0.7" stroke="#8B6D36"/>
+          <path d="M7 13 L14 11 M10 21 L17 18 M12 29 L19 26 M14 36 L21 33" stroke-width="0.75"/>
+          <path d="M8 15 L2 20 M11 23 L5 29 M13 31 L7 37" stroke-width="0.7" stroke="#8B6D36"/>
         </g>
       </g>
 
-      <!-- Clean matte ornament with crossed barber scissors + pine engraving (NO TD) -->
+      <!-- Clean matte ornament with subtle scissors + pine engraving (0..52 x 0..58, NO TD) -->
       <g id="sym-ornament-scissors">
-        <circle cx="0" cy="-23" r="3" stroke="url(#spBrass)" stroke-width="1.2" fill="none"/>
-        <path d="M-4.5 -19.5 C-4.5 -20.5 -3 -20.8 0 -20.8 C3 -20.8 4.5 -20.5 4.5 -19.5 L5.2 -14.5 C2.5 -15.4 -2.5 -15.4 -5.2 -14.5 Z" fill="url(#spBrass)"/>
-        <circle cx="0" cy="4" r="19" fill="url(#spMatteBall)" stroke="#C89D54" stroke-opacity="0.58" stroke-width="1"/>
-        <path d="M-12 -3 C-10 -10 -4 -14 3 -13.5" stroke="#E7C787" stroke-opacity="0.34" stroke-width="1.1" stroke-linecap="round" fill="none"/>
-        <!-- Geometric diamond frame (ref_06 style) -->
-        <polygon points="0,-10.5 14.5,4 0,18.5 -14.5,4" fill="none" stroke="#C89D54" stroke-opacity="0.55" stroke-width="0.8"/>
-        <polygon points="0,-8 12,4 0,16 -12,4" fill="none" stroke="#8B6D36" stroke-opacity="0.45" stroke-width="0.65"/>
-        <!-- Fine crossed barber scissors inside ornament -->
+        <circle cx="26" cy="7" r="3" stroke="url(#spBrass)" stroke-width="1.2" fill="none"/>
+        <path d="M21.5 10.5 C21.5 9.5 23 9.2 26 9.2 C29 9.2 30.5 9.5 30.5 10.5 L31.2 15.5 C28.5 14.6 23.5 14.6 20.8 15.5 Z" fill="url(#spBrass)"/>
+        <circle cx="26" cy="34" r="19" fill="url(#spMatteBall)" stroke="#C89D54" stroke-opacity="0.62" stroke-width="1"/>
+        <path d="M14 27 C16 20 22 16 29 16.5" stroke="#E7C787" stroke-opacity="0.34" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+        <polygon points="26,19.5 40.5,34 26,48.5 11.5,34" fill="none" stroke="#C89D54" stroke-opacity="0.52" stroke-width="0.8"/>
+        <polygon points="26,22 38,34 26,46 14,34" fill="none" stroke="#8B6D36" stroke-opacity="0.42" stroke-width="0.65"/>
         <g stroke="#E2BF7D" stroke-width="0.95" stroke-linecap="round" fill="none">
-          <line x1="-5.2" y1="-3.5" x2="4.2" y2="9.5"/>
-          <line x1="5.2" y1="-3.5" x2="-4.2" y2="9.5"/>
-          <circle cx="-5" cy="10.8" r="2.1"/>
-          <circle cx="5" cy="10.8" r="2.1"/>
-          <circle cx="0" cy="3.6" r="0.8" fill="#E2BF7D" stroke="none"/>
+          <line x1="20.8" y1="26.5" x2="30.2" y2="39.5"/>
+          <line x1="31.2" y1="26.5" x2="21.8" y2="39.5"/>
+          <circle cx="21" cy="40.8" r="2.1"/>
+          <circle cx="31" cy="40.8" r="2.1"/>
+          <circle cx="26" cy="33.6" r="0.8" fill="#E2BF7D" stroke="none"/>
         </g>
-        <!-- Tiny pine needles flanking scissors -->
-        <g stroke="#8B6D36" stroke-width="0.65" stroke-linecap="round" opacity="0.85">
-          <path d="M-9.5 4 L-6 1.5 M-8.5 6.5 L-5.5 4.5"/>
-          <path d="M9.5 4 L6 1.5 M8.5 6.5 L5.5 4.5"/>
+        <g stroke="#8B6D36" stroke-width="0.65" stroke-linecap="round" opacity="0.82">
+          <path d="M16.5 34 L20 31.5 M17.5 36.5 L20.5 34.5"/>
+          <path d="M35.5 34 L32 31.5 M34.5 36.5 L31.5 34.5"/>
         </g>
       </g>
 
-      <!-- Antique brass hanging lantern with soft warm glow (ref_06 style) -->
+      <!-- Antique brass hanging lantern (origin 0,0 at top ring) -->
       <g id="sym-lantern">
-        <circle cx="0" cy="-14" r="2.2" stroke="url(#spBrass)" stroke-width="1" fill="none"/>
-        <path d="M-5.5 -8 L0 -12 L5.5 -8 Z" fill="url(#spBrass)"/>
-        <rect x="-6.5" y="-8" width="13" height="1.8" rx="0.6" fill="#C89D54"/>
-        <rect x="-5.5" y="-6.2" width="11" height="13.5" rx="1" fill="#13151B" stroke="#C89D54" stroke-width="1"/>
-        <circle cx="0" cy="1.2" r="8.5" fill="url(#spFlameGlow)" class="lantern-glow"/>
-        <path d="M0 -1.8 C1.8 0.5 1.9 2.6 0 3.7 C-1.9 2.6 -1.8 0.5 0 -1.8 Z" fill="#F5DFAB"/>
-        <line x1="-1.8" y1="-6.2" x2="-1.8" y2="7.3" stroke="#8B6D36" stroke-width="0.65" opacity="0.75"/>
-        <line x1="1.8" y1="-6.2" x2="1.8" y2="7.3" stroke="#8B6D36" stroke-width="0.65" opacity="0.75"/>
-        <rect x="-6.8" y="7.3" width="13.6" height="2.1" rx="0.7" fill="url(#spBrass)"/>
+        <circle cx="0" cy="2" r="1.8" stroke="url(#spBrass)" stroke-width="0.95" fill="none"/>
+        <path d="M-4.6 7 L0 3.6 L4.6 7 Z" fill="url(#spBrass)"/>
+        <rect x="-5.4" y="7" width="10.8" height="1.5" rx="0.5" fill="#C89D54"/>
+        <rect x="-4.5" y="8.5" width="9" height="11" rx="0.9" fill="#13151B" stroke="#C89D54" stroke-width="0.95"/>
+        <circle cx="0" cy="14.5" r="7" fill="url(#spFlameGlow)" class="lantern-glow"/>
+        <path d="M0 12.2 C1.5 14 1.6 15.8 0 16.8 C-1.6 15.8 -1.5 14 0 12.2 Z" fill="#F5DFAB"/>
+        <rect x="-5.6" y="19.5" width="11.2" height="1.8" rx="0.6" fill="url(#spBrass)"/>
       </g>
 
-      <!-- Slender sculpted gold-graphite icicle pendant (ref_06 style) -->
+      <!-- Slender sculpted gold-graphite icicle pendant (origin 0,0 at top ring) -->
       <g id="sym-icicle">
-        <circle cx="0" cy="-14" r="1.8" stroke="#C89D54" stroke-width="0.95" fill="none"/>
-        <rect x="-2.4" y="-12.2" width="4.8" height="2.4" rx="0.6" fill="url(#spBrass)"/>
-        <path d="M-2.8 -9.6 C-3.6 -4 -2.2 4 0 16 C2.2 4 3.6 -4 2.8 -9.6 Z" fill="url(#spIcicle)" stroke="#C89D54" stroke-opacity="0.65" stroke-width="0.7"/>
-        <path d="M-0.7 -8 C-1 -3 -0.5 3 0 11" stroke="#F4DFA8" stroke-opacity="0.55" stroke-width="0.65" stroke-linecap="round" fill="none"/>
+        <circle cx="0" cy="1.8" r="1.5" stroke="#C89D54" stroke-width="0.85" fill="none"/>
+        <rect x="-2" y="3.3" width="4" height="2" rx="0.5" fill="url(#spBrass)"/>
+        <path d="M-2.3 5.4 C-2.9 9.8 -1.8 16 0 24 C1.8 16 2.9 9.8 2.3 5.4 Z" fill="url(#spIcicle)" stroke="#C89D54" stroke-opacity="0.65" stroke-width="0.65"/>
+        <path d="M-0.5 6.8 C-0.8 10.5 -0.4 15 0 20.5" stroke="#F4DFA8" stroke-opacity="0.55" stroke-width="0.6" stroke-linecap="round" fill="none"/>
       </g>
 
-      <!-- Line-art gold barber scissors pendant (ref_06 style) -->
+      <!-- Fine gold line-art barber scissors pendant (origin 0,0 at top ring) -->
       <g id="sym-scissors">
-        <circle cx="0" cy="-12" r="1.8" stroke="#8B6D36" stroke-width="0.9" fill="none"/>
-        <g stroke="#C89D54" stroke-width="1.05" stroke-linecap="round" fill="none">
-          <line x1="-4.8" y1="-8" x2="4.2" y2="7.5"/>
-          <line x1="4.8" y1="-8" x2="-4.2" y2="7.5"/>
-          <circle cx="-4.8" cy="9.2" r="2.3"/>
-          <circle cx="4.8" cy="9.2" r="2.3"/>
+        <circle cx="0" cy="1.8" r="1.5" stroke="#8B6D36" stroke-width="0.85" fill="none"/>
+        <g stroke="#C89D54" stroke-width="0.95" stroke-linecap="round" fill="none">
+          <line x1="-4" y1="4.5" x2="3.5" y2="17.2"/>
+          <line x1="4" y1="4.5" x2="-3.5" y2="17.2"/>
+          <circle cx="-4" cy="18.6" r="2"/>
+          <circle cx="4" cy="18.6" r="2"/>
         </g>
-        <circle cx="0" cy="0.5" r="0.9" fill="#E7C787"/>
-      </g>
-
-      <!-- Midpoint diamond clasp (ref_05 border style) -->
-      <g id="sym-clasp">
-        <polygon points="0,-6 6,0 0,6 -6,0" fill="#14161B" stroke="#C89D54" stroke-width="1"/>
-        <polygon points="0,-3 3,0 0,3 -3,0" fill="#C89D54"/>
+        <circle cx="0" cy="11.2" r="0.8" fill="#E7C787"/>
       </g>
     </defs>
   </svg>
 
   <div class="page">
-    <!-- Unified Holiday 2027 Header with Barber Garland -->
+    <!-- Unified Holiday 2027 Header with Slim Barber Garland -->
     <header class="topbar">
       <div class="topbar-row">
         <div class="topbar-brand">
@@ -131,23 +117,20 @@
         <span class="demo-badge" aria-label="Демонстраційний макет">DEMO-МАКЕТ</span>
       </div>
 
-      <!-- Restrained Barber Garland: pine sprigs, lanterns, scissors, icicles & clean ornaments -->
-      <svg class="garland garland--header" viewBox="0 0 360 44" fill="none" aria-hidden="true">
-        <!-- Dark pine sprigs behind braided bronze cord -->
-        <g stroke="#1C3927" stroke-width="1.35" stroke-linecap="round" opacity="0.88">
-          <path d="M12 7 L26 2 M18 9 L35 5 M84 11 L70 4 M92 10 L108 5 M168 11 L154 4 M184 11 L200 4 M262 10 L248 4 M276 10 L292 5 M334 7 L348 2"/>
+      <!-- Restrained Barber Garland (strictly bounded height 32px, width 100%) -->
+      <svg class="garland garland--header" width="360" height="32" viewBox="0 0 360 32" preserveAspectRatio="xMidYMin meet" fill="none" aria-hidden="true">
+        <g stroke="#1C3927" stroke-width="1.2" stroke-linecap="round" opacity="0.85">
+          <path d="M12 5 L26 1 M82 8 L68 3 M92 8 L108 3 M166 8 L152 3 M194 8 L208 3 M268 8 L254 3 M278 8 L292 3 M334 1 L348 5"/>
         </g>
-        <!-- Braided bronze-graphite cord -->
-        <path d="M2 5 Q60 19 120 8 Q180 20 240 8 Q300 19 358 5" stroke="#8B6D36" stroke-width="1.4" stroke-opacity="0.88"/>
-        <path d="M2 6.2 Q60 20.2 120 9.2 Q180 21.2 240 9.2 Q300 20.2 358 6.2" stroke="#2A2E38" stroke-width="0.8" stroke-dasharray="3 3"/>
-        <!-- Hanging elements (ref_06 rhythm) -->
-        <use href="#sym-lantern" transform="translate(38, 25) scale(0.72)"/>
-        <use href="#sym-icicle" transform="translate(88, 25) scale(0.76)"/>
-        <use href="#sym-scissors" transform="translate(136, 22) scale(0.78)"/>
-        <use href="#sym-ornament-scissors" transform="translate(180, 26) scale(0.56)"/>
-        <use href="#sym-scissors" transform="translate(224, 22) scale(0.78)"/>
-        <use href="#sym-icicle" transform="translate(272, 25) scale(0.76)"/>
-        <use href="#sym-lantern" transform="translate(322, 25) scale(0.72)"/>
+        <path d="M4 4 Q64 13 124 6 Q180 13 236 6 Q296 13 356 4" stroke="#8B6D36" stroke-width="1.25" stroke-opacity="0.86"/>
+        <path d="M4 5.2 Q64 14.2 124 7.2 Q180 14.2 236 7.2 Q296 14.2 356 5.2" stroke="#2A2E38" stroke-width="0.7" stroke-dasharray="3 3"/>
+        <use href="#sym-lantern" transform="translate(42, 8) scale(0.88)"/>
+        <use href="#sym-icicle" transform="translate(96, 8) scale(0.82)"/>
+        <use href="#sym-scissors" transform="translate(148, 8) scale(0.84)"/>
+        <use href="#sym-ornament-scissors" transform="translate(168, 5) scale(0.45)"/>
+        <use href="#sym-scissors" transform="translate(212, 8) scale(0.84)"/>
+        <use href="#sym-icicle" transform="translate(264, 8) scale(0.82)"/>
+        <use href="#sym-lantern" transform="translate(318, 8) scale(0.88)"/>
       </svg>
     </header>
 
@@ -161,32 +144,27 @@
         <p class="page-lead">Оберіть пакет, додайте побажання та спосіб доставки — одразу сформується готовий макет сертифіката для електронної видачі або друку адміністратором.</p>
       </section>
 
-      <!-- Live Printable-Style Gift Certificate Preview (ref_05 + ref_06) -->
+      <!-- Live Printable-Style Gift Certificate Preview -->
       <section class="preview-section" aria-label="Живий макет подарункового сертифіката">
         <article id="printable-certificate" class="framed-block cert-card" aria-live="polite">
-          <!-- Top Perimeter Barber Garland -->
-          <svg class="garland garland--perimeter" viewBox="0 0 360 36" fill="none" aria-hidden="true">
-            <g stroke="#193323" stroke-width="1.2" stroke-linecap="round" opacity="0.85">
-              <path d="M26 5 L42 1 M114 9 L102 3 M126 9 L140 4 M234 9 L220 4 M246 9 L260 3 M318 1 L334 5"/>
+          <!-- Slim Top Garland (strictly max-height 26px) -->
+          <svg class="garland garland--perimeter" width="360" height="26" viewBox="0 0 360 26" preserveAspectRatio="xMidYMin meet" fill="none" aria-hidden="true">
+            <g stroke="#193323" stroke-width="1.1" stroke-linecap="round" opacity="0.82">
+              <path d="M36 4 L52 1 M158 7 L144 3 M202 7 L216 3 M308 1 L324 4"/>
             </g>
-            <path d="M18 3 Q96 15 180 5 Q264 15 342 3" stroke="#8B6D36" stroke-width="1.15" stroke-opacity="0.82"/>
-            <use href="#sym-lantern" transform="translate(56, 19) scale(0.58)"/>
-            <use href="#sym-icicle" transform="translate(118, 20) scale(0.62)"/>
-            <use href="#sym-clasp" transform="translate(180, 5) scale(0.92)"/>
-            <use href="#sym-icicle" transform="translate(242, 20) scale(0.62)"/>
-            <use href="#sym-lantern" transform="translate(304, 19) scale(0.58)"/>
+            <path d="M22 3 Q100 11 180 4 Q260 11 338 3" stroke="#8B6D36" stroke-width="1.05" stroke-opacity="0.8"/>
+            <use href="#sym-lantern" transform="translate(68, 6) scale(0.74)"/>
+            <use href="#sym-icicle" transform="translate(128, 6) scale(0.68)"/>
+            <use href="#sym-scissors" transform="translate(180, 5) scale(0.72)"/>
+            <use href="#sym-icicle" transform="translate(232, 6) scale(0.68)"/>
+            <use href="#sym-lantern" transform="translate(292, 6) scale(0.74)"/>
           </svg>
 
-          <!-- 4-Corner Pine Engraving (ref_05 perimeter) -->
-          <svg class="corner-pine corner-pine--tl" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-          <svg class="corner-pine corner-pine--tr" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-          <svg class="corner-pine corner-pine--bl" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-          <svg class="corner-pine corner-pine--br" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-
-          <!-- Side & Bottom Midpoint Clasps (ref_05 border) -->
-          <svg class="frame-clasp frame-clasp--left" viewBox="-8 -8 16 16" aria-hidden="true"><use href="#sym-clasp"/></svg>
-          <svg class="frame-clasp frame-clasp--right" viewBox="-8 -8 16 16" aria-hidden="true"><use href="#sym-clasp"/></svg>
-          <svg class="frame-clasp frame-clasp--bottom" viewBox="-8 -8 16 16" aria-hidden="true"><use href="#sym-clasp"/></svg>
+          <!-- Compact 4-Corner Pine Accents (strictly 40x40px max) -->
+          <svg class="corner-pine corner-pine--tl" width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+          <svg class="corner-pine corner-pine--tr" width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+          <svg class="corner-pine corner-pine--bl" width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+          <svg class="corner-pine corner-pine--br" width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
 
           <div class="cert-inner">
             <!-- Header: Edition + Real Brand Logo -->
@@ -210,7 +188,7 @@
               <p id="cert-doc-subtitle" class="cert-doc-subtitle">НА ПОСЛУГИ БАРБЕРШОПУ</p>
             </div>
 
-            <!-- Structured Printable Fields + Clean Scissors-Engraved Matte Ornament -->
+            <!-- Structured Printable Fields + Compact Clean Matte Ornament (44x48px) -->
             <div class="cert-structured-grid">
               <dl class="cert-fields">
                 <div class="cert-field-row">
@@ -239,19 +217,18 @@
                 </div>
               </dl>
 
-              <!-- Pure Matte Ornament with Scissors & Pine Engraving (NO TD letters) -->
-              <svg class="cert-ornament" viewBox="-26 -30 52 58" aria-hidden="true">
+              <svg class="cert-ornament" width="44" height="48" viewBox="0 0 52 58" aria-hidden="true">
                 <use href="#sym-ornament-scissors"/>
               </svg>
             </div>
 
-            <!-- Wish Ribbon (ref_05 plaque) -->
+            <!-- Wish Ribbon -->
             <div class="cert-wish-plaque">
               <span class="cert-wish-plaque-tag">З НОВИМ РОКОМ 2027 • HAPPY NEW YEAR 2027</span>
               <p id="cert-wish-preview" class="cert-wish-preview">«З Новим роком 2027!»</p>
             </div>
 
-            <!-- Compact Built-In Business Card inside Certificate (Official Brand Card) -->
+            <!-- Compact Built-In Business Card inside Certificate -->
             <div class="cert-mini-vcard">
               <div class="cert-mini-vcard-head">THE DAPPERS BARBERSHOP • ДНІПРО</div>
               <div class="cert-mini-vcard-lines">
@@ -270,7 +247,7 @@
           </div>
         </article>
 
-        <!-- Quick Admin / Electronic Output Bar right under live certificate -->
+        <!-- High-Contrast Dark & Gold Quick Admin Actions -->
         <div class="cert-quick-actions" aria-label="Дії з макетом сертифіката">
           <button id="quick-print-btn" class="btn-chip" type="button">Друкувати / PDF</button>
           <button id="quick-png-btn" class="btn-chip btn-chip--gold" type="button">Зберегти PNG для клієнта</button>
@@ -279,22 +256,18 @@
 
       <!-- Unified Perimeter Panel 01: Format & Package Selection -->
       <section class="framed-block panel panel--selection" aria-label="Вибір формату та пакета">
-        <svg class="garland garland--perimeter" viewBox="0 0 360 32" fill="none" aria-hidden="true">
-          <g stroke="#193323" stroke-width="1.1" stroke-linecap="round" opacity="0.82">
-            <path d="M24 4 L40 1 M162 7 L148 2 M198 7 L212 2 M320 1 L336 4"/>
-          </g>
-          <path d="M16 3 Q96 13 180 5 Q264 13 344 3" stroke="#8B6D36" stroke-width="1.05" stroke-opacity="0.78"/>
-          <use href="#sym-scissors" transform="translate(64, 17) scale(0.58)"/>
-          <use href="#sym-lantern" transform="translate(132, 18) scale(0.52)"/>
-          <use href="#sym-clasp" transform="translate(180, 5) scale(0.85)"/>
-          <use href="#sym-lantern" transform="translate(228, 18) scale(0.52)"/>
-          <use href="#sym-icicle" transform="translate(296, 18) scale(0.58)"/>
+        <svg class="garland garland--perimeter" width="360" height="24" viewBox="0 0 360 24" preserveAspectRatio="xMidYMin meet" fill="none" aria-hidden="true">
+          <path d="M22 3 Q100 10 180 4 Q260 10 338 3" stroke="#8B6D36" stroke-width="1" stroke-opacity="0.76"/>
+          <use href="#sym-scissors" transform="translate(76, 5) scale(0.66)"/>
+          <use href="#sym-lantern" transform="translate(144, 6) scale(0.66)"/>
+          <use href="#sym-icicle" transform="translate(216, 6) scale(0.62)"/>
+          <use href="#sym-lantern" transform="translate(284, 6) scale(0.66)"/>
         </svg>
 
-        <svg class="corner-pine corner-pine--tl corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-        <svg class="corner-pine corner-pine--tr corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-        <svg class="corner-pine corner-pine--bl corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-        <svg class="corner-pine corner-pine--br corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--tl corner-pine--sm" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--tr corner-pine--sm" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--bl corner-pine--sm" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--br corner-pine--sm" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
 
         <div class="panel-inner">
           <div class="panel-header">
@@ -323,22 +296,18 @@
 
       <!-- Unified Perimeter Panel 02: Personalization, Wishes & Delivery -->
       <section class="framed-block panel panel--details" aria-label="Персоналізація та доставка">
-        <svg class="garland garland--perimeter" viewBox="0 0 360 32" fill="none" aria-hidden="true">
-          <g stroke="#193323" stroke-width="1.1" stroke-linecap="round" opacity="0.82">
-            <path d="M24 4 L40 1 M162 7 L148 2 M198 7 L212 2 M320 1 L336 4"/>
-          </g>
-          <path d="M16 3 Q96 13 180 5 Q264 13 344 3" stroke="#8B6D36" stroke-width="1.05" stroke-opacity="0.78"/>
-          <use href="#sym-icicle" transform="translate(64, 18) scale(0.58)"/>
-          <use href="#sym-scissors" transform="translate(132, 17) scale(0.56)"/>
-          <use href="#sym-clasp" transform="translate(180, 5) scale(0.85)"/>
-          <use href="#sym-scissors" transform="translate(228, 17) scale(0.56)"/>
-          <use href="#sym-lantern" transform="translate(296, 18) scale(0.52)"/>
+        <svg class="garland garland--perimeter" width="360" height="24" viewBox="0 0 360 24" preserveAspectRatio="xMidYMin meet" fill="none" aria-hidden="true">
+          <path d="M22 3 Q100 10 180 4 Q260 10 338 3" stroke="#8B6D36" stroke-width="1" stroke-opacity="0.76"/>
+          <use href="#sym-icicle" transform="translate(76, 6) scale(0.62)"/>
+          <use href="#sym-scissors" transform="translate(148, 5) scale(0.66)"/>
+          <use href="#sym-lantern" transform="translate(216, 6) scale(0.66)"/>
+          <use href="#sym-icicle" transform="translate(284, 6) scale(0.62)"/>
         </svg>
 
-        <svg class="corner-pine corner-pine--tl corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-        <svg class="corner-pine corner-pine--tr corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-        <svg class="corner-pine corner-pine--bl corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-        <svg class="corner-pine corner-pine--br corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--tl corner-pine--sm" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--tr corner-pine--sm" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--bl corner-pine--sm" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--br corner-pine--sm" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
 
         <div class="panel-inner">
           <div class="panel-header">
@@ -432,22 +401,18 @@
 
       <!-- Unified Perimeter Mini Business Card -->
       <section class="framed-block vcard" aria-labelledby="vcard-title">
-        <svg class="garland garland--perimeter" viewBox="0 0 360 32" fill="none" aria-hidden="true">
-          <g stroke="#193323" stroke-width="1.1" stroke-linecap="round" opacity="0.82">
-            <path d="M24 4 L40 1 M162 7 L148 2 M198 7 L212 2 M320 1 L336 4"/>
-          </g>
-          <path d="M16 3 Q96 13 180 5 Q264 13 344 3" stroke="#8B6D36" stroke-width="1.05" stroke-opacity="0.78"/>
-          <use href="#sym-lantern" transform="translate(68, 18) scale(0.54)"/>
-          <use href="#sym-icicle" transform="translate(132, 18) scale(0.56)"/>
-          <use href="#sym-clasp" transform="translate(180, 5) scale(0.85)"/>
-          <use href="#sym-scissors" transform="translate(228, 17) scale(0.54)"/>
-          <use href="#sym-lantern" transform="translate(292, 18) scale(0.54)"/>
+        <svg class="garland garland--perimeter" width="360" height="24" viewBox="0 0 360 24" preserveAspectRatio="xMidYMin meet" fill="none" aria-hidden="true">
+          <path d="M22 3 Q100 10 180 4 Q260 10 338 3" stroke="#8B6D36" stroke-width="1" stroke-opacity="0.76"/>
+          <use href="#sym-lantern" transform="translate(76, 6) scale(0.66)"/>
+          <use href="#sym-icicle" transform="translate(148, 6) scale(0.62)"/>
+          <use href="#sym-scissors" transform="translate(216, 5) scale(0.66)"/>
+          <use href="#sym-lantern" transform="translate(284, 6) scale(0.66)"/>
         </svg>
 
-        <svg class="corner-pine corner-pine--tl corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-        <svg class="corner-pine corner-pine--tr corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-        <svg class="corner-pine corner-pine--bl corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-        <svg class="corner-pine corner-pine--br corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--tl corner-pine--sm" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--tr corner-pine--sm" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--bl corner-pine--sm" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--br corner-pine--sm" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
 
         <div class="panel-inner">
           <div class="vcard-header">
@@ -512,7 +477,7 @@
     <footer class="footer">
       <div class="footer-rule" aria-hidden="true">
         <span></span>
-        <svg class="footer-ornament-dot" viewBox="-26 -30 52 58">
+        <svg class="footer-ornament-dot" width="22" height="26" viewBox="0 0 52 58">
           <use href="#sym-ornament-scissors"/>
         </svg>
         <span></span>
@@ -525,19 +490,18 @@
   <div id="envelope-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" hidden>
     <div class="overlay-backdrop" id="overlay-backdrop"></div>
     <div class="framed-block overlay-sheet">
-      <svg class="garland garland--perimeter" viewBox="0 0 360 32" fill="none" aria-hidden="true">
-        <path d="M16 3 Q96 13 180 5 Q264 13 344 3" stroke="#8B6D36" stroke-width="1.05" stroke-opacity="0.8"/>
-        <use href="#sym-lantern" transform="translate(64, 18) scale(0.54)"/>
-        <use href="#sym-scissors" transform="translate(128, 17) scale(0.55)"/>
-        <use href="#sym-clasp" transform="translate(180, 5) scale(0.85)"/>
-        <use href="#sym-icicle" transform="translate(232, 18) scale(0.56)"/>
-        <use href="#sym-lantern" transform="translate(296, 18) scale(0.54)"/>
+      <svg class="garland garland--perimeter" width="360" height="24" viewBox="0 0 360 24" preserveAspectRatio="xMidYMin meet" fill="none" aria-hidden="true">
+        <path d="M22 3 Q100 10 180 4 Q260 10 338 3" stroke="#8B6D36" stroke-width="1" stroke-opacity="0.76"/>
+        <use href="#sym-lantern" transform="translate(76, 6) scale(0.66)"/>
+        <use href="#sym-scissors" transform="translate(148, 5) scale(0.66)"/>
+        <use href="#sym-icicle" transform="translate(216, 6) scale(0.62)"/>
+        <use href="#sym-lantern" transform="translate(284, 6) scale(0.66)"/>
       </svg>
 
-      <svg class="corner-pine corner-pine--tl corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-      <svg class="corner-pine corner-pine--tr corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-      <svg class="corner-pine corner-pine--bl corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-      <svg class="corner-pine corner-pine--br corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+      <svg class="corner-pine corner-pine--tl corner-pine--sm" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+      <svg class="corner-pine corner-pine--tr corner-pine--sm" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+      <svg class="corner-pine corner-pine--bl corner-pine--sm" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+      <svg class="corner-pine corner-pine--br corner-pine--sm" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
 
       <div class="overlay-inner">
         <div class="overlay-topbar">
@@ -569,8 +533,8 @@
             <!-- Front envelope pocket with double gold frame & embossing -->
             <div class="env-pocket">
               <div class="env-pocket-inner">
-                <svg class="env-pine env-pine--bl" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
-                <svg class="env-pine env-pine--br" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+                <svg class="env-pine env-pine--bl" width="32" height="32" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+                <svg class="env-pine env-pine--br" width="32" height="32" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
                 <span class="env-emboss">THE DAPPERS • 2027</span>
               </div>
             </div>
@@ -578,7 +542,7 @@
             <!-- Top folding triangular flap -->
             <div class="env-flap-wrap">
               <div class="env-flap">
-                <svg class="env-flap-svg" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+                <svg class="env-flap-svg" width="320" height="112" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
                   <defs>
                     <linearGradient id="envFlapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                       <stop offset="0%" stop-color="#22252D"/>
@@ -595,7 +559,7 @@
             <!-- Clean Brass Wax Seal 2027 with crossed barber scissors (no TD) -->
             <div class="env-seal-wrap" aria-hidden="true">
               <div class="env-seal">
-                <svg class="env-seal-icon" viewBox="0 0 22 14" fill="none">
+                <svg class="env-seal-icon" width="20" height="13" viewBox="0 0 22 14" fill="none">
                   <g stroke="#17140E" stroke-width="1.3" stroke-linecap="round">
                     <line x1="6" y1="2" x2="15" y2="10"/>
                     <line x1="16" y1="2" x2="7" y2="10"/>
@@ -605,13 +569,13 @@
                 </svg>
                 <span class="env-seal-year">2027</span>
               </div>
-              <svg class="env-star env-star--1" viewBox="0 0 16 16" fill="none">
+              <svg class="env-star env-star--1" width="14" height="14" viewBox="0 0 16 16" fill="none">
                 <path d="M8 0 L9.4 6.6 L16 8 L9.4 9.4 L8 16 L6.6 9.4 L0 8 L6.6 6.6 Z" fill="#E6C582"/>
               </svg>
-              <svg class="env-star env-star--2" viewBox="0 0 16 16" fill="none">
+              <svg class="env-star env-star--2" width="11" height="11" viewBox="0 0 16 16" fill="none">
                 <path d="M8 0 L9.4 6.6 L16 8 L9.4 9.4 L8 16 L6.6 9.4 L0 8 L6.6 6.6 Z" fill="#C89D54"/>
               </svg>
-              <svg class="env-star env-star--3" viewBox="0 0 16 16" fill="none">
+              <svg class="env-star env-star--3" width="9" height="9" viewBox="0 0 16 16" fill="none">
                 <path d="M8 0 L9.4 6.6 L16 8 L9.4 9.4 L8 16 L6.6 9.4 L0 8 L6.6 6.6 Z" fill="#E6C582"/>
               </svg>
             </div>
@@ -659,12 +623,12 @@
             <span class="admin-export-tag">Електронний + PDF/Друк</span>
           </div>
           <div class="overlay-actions-row">
-            <button id="overlay-print-btn" class="btn-secondary btn-secondary--accent" type="button">Друкувати / PDF</button>
-            <button id="overlay-png-btn" class="btn-secondary btn-secondary--accent" type="button">Зберегти PNG</button>
+            <button id="overlay-print-btn" class="btn-chip" type="button">Друкувати / PDF</button>
+            <button id="overlay-png-btn" class="btn-chip btn-chip--gold" type="button">Зберегти PNG</button>
           </div>
         </section>
 
-        <!-- Mini Business Card inside Envelope Overlay (Official Brand Contacts) -->
+        <!-- Mini Business Card inside Envelope Overlay -->
         <section class="overlay-vcard" aria-label="Міні-візитка THE DAPPERS">
           <div class="overlay-vcard-info">
             <span class="overlay-vcard-brand">THE DAPPERS · Місце візиту</span>
@@ -730,6 +694,6 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2027-4"></script>
 </body>
 </html>
