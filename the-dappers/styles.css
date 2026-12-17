@@ -386,12 +386,15 @@ textarea {
 .intro {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
 }
 
 .season-kicker-row {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
 }
 
@@ -413,23 +416,52 @@ textarea {
 
 .page-title {
   margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
   font-family: var(--font-serif);
-  font-size: 27px;
   font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: 0.01em;
   color: var(--accent);
+}
+
+.page-title-line {
+  display: block;
+  text-align: center;
   background: linear-gradient(180deg, #E2C17A 0%, #C89D54 62%, #A67E3B 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+.page-title-line--main {
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+.page-title-line--the {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.15;
+  letter-spacing: 0.28em;
+}
+
+.page-title-line--brand {
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: 0.14em;
+}
+
 .page-lead {
-  margin: 2px 0 0;
+  margin: 4px auto 0;
+  max-width: 360px;
   font-size: 13.5px;
   line-height: 1.5;
   color: var(--text-muted);
+  text-align: center;
 }
 
 /* ============================================================
@@ -1030,6 +1062,14 @@ textarea {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
   gap: 8px;
+}
+
+.btn-chip:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: rgba(139, 109, 54, 0.45);
+  color: var(--text-muted);
 }
 
 .btn-chip:hover {
@@ -2340,8 +2380,16 @@ textarea {
     padding: 14px 14px calc(96px + env(safe-area-inset-bottom, 0px));
   }
 
-  .page-title {
-    font-size: 24px;
+  .page-title-line--main {
+    font-size: 23px;
+  }
+
+  .page-title-line--the {
+    font-size: 13px;
+  }
+
+  .page-title-line--brand {
+    font-size: 28px;
   }
 
   .garland-rig--cert,

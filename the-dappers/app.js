@@ -218,8 +218,8 @@ const CONFIG = {
     paymentGateNote: document.getElementById("payment-gate-note"),
     payConfirmBtn: document.getElementById("pay-confirm-btn"),
     payConfirmText: document.getElementById("pay-confirm-text"),
-    eDeliveryBtn: document.getElementById("e-delivery-btn"),
-    eDeliveryText: document.getElementById("e-delivery-text"),
+    paidOrderConfirmBtn: document.getElementById("paid-order-confirm-btn"),
+    paidOrderConfirmText: document.getElementById("paid-order-confirm-text"),
     eDeliveryStatus: document.getElementById("e-delivery-status"),
 
     envelopeStatusBox: document.getElementById("envelope-status-box"),
@@ -227,6 +227,11 @@ const CONFIG = {
     envelopeConfirmText: document.getElementById("envelope-confirm-text"),
 
     adminOverlayBox: document.getElementById("admin-overlay-box"),
+    adminOrderIdTag: document.getElementById("admin-order-id-tag"),
+    adminApproveBtn: document.getElementById("admin-approve-btn"),
+    adminApproveText: document.getElementById("admin-approve-text"),
+    adminDispatchImageBtn: document.getElementById("admin-dispatch-image-btn"),
+    adminDispatchImageText: document.getElementById("admin-dispatch-image-text"),
     overlayPrintBtn: document.getElementById("overlay-print-btn"),
     overlayPngBtn: document.getElementById("overlay-png-btn"),
     overlayCopyCleanBtn: document.getElementById("overlay-copy-clean-btn"),
@@ -236,8 +241,6 @@ const CONFIG = {
     overlayVcardAddress: document.getElementById("overlay-vcard-address"),
     overlayVcardSchedule: document.getElementById("overlay-vcard-schedule"),
     overlayVcardPhone: document.getElementById("overlay-vcard-phone"),
-    overlayBookingLink: document.getElementById("overlay-booking-link"),
-    overlayBrandTgLink: document.getElementById("overlay-brand-tg-link"),
     overlayMessagePreview: document.getElementById("overlay-message-preview"),
     overlayReplayBtn: document.getElementById("overlay-replay-btn"),
     overlayEditBtn: document.getElementById("overlay-edit-btn")
@@ -329,9 +332,28 @@ const CONFIG = {
     return deliveryId !== "envelope";
   }
 
+  function makeUniqueOrderId() {
+    const ts = Date.now().toString(36).toUpperCase().slice(-5);
+    const rnd = Math.floor(1000 + Math.random() * 9000);
+    return `TD-2027-${ts}${rnd}`;
+  }
+
+  function makeOrderFingerprint() {
+    return [
+      state.packageId,
+      state.recipientName.trim().toLowerCase(),
+      state.senderName.trim().toLowerCase(),
+      state.wish.trim().toLowerCase(),
+      state.deliveryId,
+      getActiveDeliveryContact().toLowerCase()
+    ].join("|");
+  }
+
   // ============================================================
-  // Certificate Registry (localStorage + external DB/API hooks)
+  // Idempotent Certificate Registry (localStorage + webhook/bot API)
   // ============================================================
+  const dispatchedWebhookEvents = new Set();
+
   const CertificateRegistry = {
     getAll() {
       if (typeof localStorage === "undefined") return [];
@@ -352,52 +374,85 @@ const CONFIG = {
       } catch (_) {}
     },
 
-    upsert(record) {
+    findByIdempotencyKey(key) {
+      if (!key) return null;
+      return this.getAll().find((item) => item.idempotencyKey === key) || null;
+    },
+
+    findByOrderId(orderId) {
+      if (!orderId) return null;
+      return this.getAll().find((item) => item.orderId === orderId) || null;
+    },
+
+    canSendElectronicImage(record) {
+      return Boolean(
+        record &&
+        record.certificateType === "electronic" &&
+        record.paymentStatus === "paid" &&
+        record.adminApproved === true
+      );
+    },
+
+    upsert(record, eventName = "order.created") {
       const list = this.getAll();
-      const idx = list.findIndex((item) => item.serial === record.serial);
+      const idx = list.findIndex((item) => item.orderId === record.orderId || item.serial === record.serial);
+      let isNew = false;
       if (idx >= 0) {
         list[idx] = Object.assign({}, list[idx], record);
       } else {
+        isNew = true;
         list.unshift(record);
       }
       this.saveAll(list.slice(0, 500));
-      this.syncToApi(record);
-      return record;
+      if (isNew || eventName !== "order.created") {
+        this.syncToApi(list[idx >= 0 ? idx : 0], eventName);
+      }
+      return list[idx >= 0 ? idx : 0];
     },
 
-    update(serial, patch) {
+    update(orderId, patch, eventName = "order.updated") {
       const list = this.getAll();
-      const idx = list.findIndex((item) => item.serial === serial);
+      const idx = list.findIndex((item) => item.orderId === orderId || item.serial === orderId);
       if (idx < 0) return null;
       list[idx] = Object.assign({}, list[idx], patch);
       this.saveAll(list);
-      this.syncToApi(list[idx]);
+      this.syncToApi(list[idx], eventName);
       return list[idx];
     },
 
-    // Optional external DB / Google Sheet / Webhook sync hook
-    syncToApi(record) {
+    // Idempotent backend / webhook / Telegram bot sync hook (deduplicated per orderId + eventName)
+    syncToApi(record, eventName = "order.sync") {
+      if (!record || !record.orderId) return;
+      const dedupeKey = `${record.orderId}:${eventName}`;
+      if (dispatchedWebhookEvents.has(dedupeKey)) return;
+      dispatchedWebhookEvents.add(dedupeKey);
+
       const url = (CONFIG.registryApiUrl || "").trim();
       if (!url || typeof fetch !== "function") return;
       try {
         fetch(url, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(record)
+          headers: {
+            "Content-Type": "application/json",
+            "X-Idempotency-Key": dedupeKey
+          },
+          body: JSON.stringify({ event: eventName, orderId: record.orderId, record })
         }).catch(() => {});
       } catch (_) {}
     },
 
     clear() {
+      dispatchedWebhookEvents.clear();
       this.saveAll([]);
     },
 
     toCsv() {
       const cols = [
-        "serial", "issueDate", "createdAt", "packageTitle", "price",
+        "orderId", "serial", "issueDate", "createdAt", "packageTitle", "price",
         "recipient", "sender", "wish", "certificateType",
         "deliveryChannel", "deliveryLabel", "deliveryContact",
-        "paymentStatus", "paidAt", "deliveryStatus", "sentAt", "adminRoute"
+        "paymentStatus", "paidAt", "adminApproved", "approvedAt",
+        "deliveryStatus", "sentAt", "adminRoute"
       ];
       const escapeCell = (val) => `"${String(val == null ? "" : val).replace(/"/g, '""')}"`;
       const rows = [cols.join(",")];
@@ -437,10 +492,11 @@ const CONFIG = {
   }
 
   function formatDeliveryStatusLabel(status) {
-    if (status === "sent") return "Відправлено ✓";
-    if (status === "ready_to_send") return "Готовий до відправки";
+    if (status === "sent") return "Картинку відправлено ✓";
+    if (status === "approved_ready_to_send") return "Дозволено до відправки ✓";
+    if (status === "awaiting_admin_approval") return "Очікує підтвердження адміна";
     if (status === "preparing") return "У підготовці (конверт)";
-    return "Заблоковано до оплати";
+    return "Очікує оплати";
   }
 
   function renderAdminRegistry() {
@@ -567,47 +623,32 @@ const CONFIG = {
     const delivery = getActiveDelivery();
     const contactVal = getActiveDeliveryContact();
     const cleanCert = buildCleanCertificateText();
-    const payStatus = state.activeOrder
-      ? formatPaymentLabel(state.activeOrder.paymentStatus)
+    const order = state.activeOrder;
+    const payStatus = order
+      ? formatPaymentLabel(order.paymentStatus)
       : (isElectronicChannel(delivery.id) ? "Очікує оплати" : "При отриманні");
     const certTypeLabel = isElectronicChannel(delivery.id) ? "Електронний" : "У фірмовому конверті";
+    const approvalStatus = order && order.adminApproved ? "Підтверджено ✓" : "Потребує підтвердження";
 
-    const adminBlock = [
+    const adminLines = [
       "",
       "────────────────────────",
+      `ID заявки: ${order ? order.orderId : "—"}`,
       `Тип: ${certTypeLabel}`,
       `Канал отримання: ${delivery.label}`,
       `${delivery.contactLabel}: ${contactVal || "не вказано"}`,
       `Статус оплати: ${payStatus}`
-    ].join("\n");
+    ];
 
-    return `${cleanCert}${adminBlock}`;
+    if (isElectronicChannel(delivery.id)) {
+      adminLines.push(`Підтвердження відправки картинки: ${approvalStatus}`);
+    }
+
+    return `${cleanCert}${adminLines.join("\n")}`;
   }
 
   function buildAdminTelegramUrl(message) {
     return `https://t.me/${CONFIG.contactValue}?text=${encodeURIComponent(message)}`;
-  }
-
-  // Client E-Delivery Channel URL (ONLY unlocked after paymentStatus === "paid"!)
-  function buildClientDeliveryUrl(channelId, contactVal, cleanCertText) {
-    const cleanContact = (contactVal || "").trim();
-    if (channelId === "email") {
-      const subject = encodeURIComponent(`${CONFIG.brandName} — Подарунковий сертифікат 2027 (${state.serial})`);
-      return `mailto:${encodeURIComponent(cleanContact)}?subject=${subject}&body=${encodeURIComponent(cleanCertText)}`;
-    }
-    if (channelId === "telegram") {
-      const cleanUser = cleanContact.replace(/^@/, "").replace(/\s+/g, "");
-      const target = CONFIG.testMode ? CONFIG.contactValue : (cleanUser && /^[a-zA-Z0-9_]{4,}$/.test(cleanUser) ? cleanUser : CONFIG.contactValue);
-      return `https://t.me/${target}?text=${encodeURIComponent(cleanCertText)}`;
-    }
-    if (channelId === "viber") {
-      return `viber://forward?text=${encodeURIComponent(cleanCertText)}`;
-    }
-    if (channelId === "instagram") {
-      const igUser = cleanContact.replace(/^@/, "").replace(/[^a-zA-Z0-9._]/g, "");
-      return igUser ? `https://ig.me/m/${encodeURIComponent(igUser)}` : "https://www.instagram.com/direct/inbox/";
-    }
-    return buildAdminTelegramUrl(buildAdminRequestMessage());
   }
 
   function setAdminMode(enabled, persist = true) {
@@ -731,11 +772,6 @@ const CONFIG = {
         els.overlayVcardPhone.hidden = true;
       }
     }
-    if (els.overlayBookingLink) els.overlayBookingLink.href = CONFIG.bookingUrl;
-    if (els.overlayBrandTgLink) {
-      els.overlayBrandTgLink.href = tgUrl;
-      els.overlayBrandTgLink.textContent = `@${tgHandle} ↗`;
-    }
   }
 
   function renderPackages() {
@@ -852,24 +888,34 @@ const CONFIG = {
     }
   }
 
+  // Idempotent Order Creation (same form payload reuses exact orderId & serial — ZERO duplicates on repeated clicks!)
   function createOrUpdateActiveOrder() {
     const pkg = getActivePackage();
     const delivery = getActiveDelivery();
     const electronic = isElectronicChannel(delivery.id);
-    const existing = state.activeOrder && state.activeOrder.serial === state.serial ? state.activeOrder : null;
+    const idempotencyKey = makeOrderFingerprint();
 
-    // Preserve paid status ONLY if user hasn't changed package or switched away from electronic
-    const keepPaid = Boolean(
-      existing &&
-      electronic &&
-      existing.certificateType === "electronic" &&
-      existing.packageId === pkg.id &&
-      existing.paymentStatus === "paid"
-    );
+    const matched = CertificateRegistry.findByIdempotencyKey(idempotencyKey);
+    if (matched) {
+      state.serial = matched.serial;
+      state.activeOrder = matched;
+      if (els.serial) els.serial.textContent = state.serial;
+      renderAdminRegistry();
+      return state.activeOrder;
+    }
+
+    // If previous order already exists in registry under current serial, mint a brand-new unique serial & orderId
+    const serialTaken = CertificateRegistry.getAll().some((r) => r.serial === state.serial);
+    if (serialTaken) {
+      state.serial = makeSerialNumber();
+      if (els.serial) els.serial.textContent = state.serial;
+    }
 
     const record = {
+      orderId: makeUniqueOrderId(),
+      idempotencyKey,
       serial: state.serial,
-      createdAt: existing ? existing.createdAt : new Date().toISOString(),
+      createdAt: new Date().toISOString(),
       issueDate: state.issueDate,
       packageId: pkg.id,
       packageTitle: pkg.title,
@@ -881,16 +927,16 @@ const CONFIG = {
       deliveryChannel: delivery.id,
       deliveryLabel: delivery.label,
       deliveryContact: getActiveDeliveryContact(),
-      paymentStatus: electronic ? (keepPaid ? "paid" : "pending") : "on_pickup",
-      paidAt: keepPaid && existing ? existing.paidAt : null,
-      deliveryStatus: electronic
-        ? (keepPaid ? (existing.deliveryStatus === "sent" ? "sent" : "ready_to_send") : "awaiting_payment")
-        : "preparing",
-      sentAt: keepPaid && existing ? existing.sentAt : null,
+      paymentStatus: electronic ? "pending" : "on_pickup",
+      paidAt: null,
+      adminApproved: false,
+      approvedAt: null,
+      deliveryStatus: electronic ? "awaiting_payment" : "preparing",
+      sentAt: null,
       adminRoute: `@${CONFIG.contactValue}`
     };
 
-    state.activeOrder = CertificateRegistry.upsert(record);
+    state.activeOrder = CertificateRegistry.upsert(record, "order.created");
     renderAdminRegistry();
     return state.activeOrder;
   }
@@ -901,23 +947,32 @@ const CONFIG = {
     const electronic = isElectronicChannel(delivery.id);
     const order = state.activeOrder;
     const isPaid = Boolean(order && order.paymentStatus === "paid");
+    const isApproved = Boolean(order && order.adminApproved === true);
     const isSent = Boolean(order && order.deliveryStatus === "sent");
+    const canDispatchImage = CertificateRegistry.canSendElectronicImage(order);
     const adminMessage = buildAdminRequestMessage();
+    const adminTgUrl = buildAdminTelegramUrl(adminMessage);
 
     if (els.paymentGateBox) els.paymentGateBox.hidden = !electronic;
     if (els.envelopeStatusBox) els.envelopeStatusBox.hidden = electronic;
 
     if (electronic) {
       if (els.paymentStatusPill) {
-        els.paymentStatusPill.textContent = isPaid ? "Оплату підтверджено ✓" : "Очікує оплати";
-        els.paymentStatusPill.classList.toggle("is-paid", isPaid);
-        els.paymentStatusPill.classList.toggle("is-pending", !isPaid);
+        els.paymentStatusPill.textContent = isSent
+          ? "Надіслано ✓"
+          : (isPaid ? "Оплату підтверджено ✓" : "Очікує оплати");
+        els.paymentStatusPill.classList.toggle("is-paid", isPaid || isSent);
+        els.paymentStatusPill.classList.toggle("is-pending", !isPaid && !isSent);
       }
 
       if (els.paymentGateNote) {
-        els.paymentGateNote.textContent = isPaid
-          ? `Оплату підтверджено. Натисніть кнопку нижче, щоб надіслати чистий сертифікат у ${delivery.label}.`
-          : `Після підтвердження онлайн-оплати сертифікат відкриється для відправки у ${delivery.label}.`;
+        if (isSent) {
+          els.paymentGateNote.textContent = `Сертифікат підтверджено та підготовлено до отримання у ${delivery.label}.`;
+        } else if (isPaid) {
+          els.paymentGateNote.textContent = `Дякуємо за оплату! Завершіть оформлення — після перевірки сертифікат буде надіслано у ${delivery.label}.`;
+        } else {
+          els.paymentGateNote.textContent = `Після онлайн-оплати та підтвердження замовлення сертифікат буде надіслано у ${delivery.label}.`;
+        }
       }
 
       if (els.payConfirmBtn && els.payConfirmText) {
@@ -925,48 +980,48 @@ const CONFIG = {
         els.payConfirmText.textContent = `Оплатити онлайн · ${pkg.price}`;
       }
 
-      if (els.eDeliveryBtn && els.eDeliveryText) {
-        if (isPaid) {
-          const cleanCert = buildCleanCertificateText();
-          els.eDeliveryBtn.classList.remove("is-locked");
-          els.eDeliveryBtn.setAttribute("aria-disabled", "false");
-          els.eDeliveryBtn.removeAttribute("tabindex");
-          els.eDeliveryBtn.href = buildClientDeliveryUrl(delivery.id, getActiveDeliveryContact(), cleanCert);
-          if (delivery.id !== "email" && delivery.id !== "viber") {
-            els.eDeliveryBtn.setAttribute("target", "_blank");
-            els.eDeliveryBtn.setAttribute("rel", "noopener noreferrer");
-          } else {
-            els.eDeliveryBtn.removeAttribute("target");
-            els.eDeliveryBtn.removeAttribute("rel");
-          }
-          els.eDeliveryText.textContent = `Надіслати сертифікат у ${delivery.label} ↗`;
-        } else {
-          els.eDeliveryBtn.classList.add("is-locked");
-          els.eDeliveryBtn.setAttribute("aria-disabled", "true");
-          els.eDeliveryBtn.setAttribute("tabindex", "-1");
-          els.eDeliveryBtn.href = "#";
-          els.eDeliveryText.textContent = `Відправка у ${delivery.label} відкриється після оплати`;
-        }
+      if (els.paidOrderConfirmBtn && els.paidOrderConfirmText) {
+        els.paidOrderConfirmBtn.hidden = !isPaid;
+        els.paidOrderConfirmBtn.href = adminTgUrl;
+        els.paidOrderConfirmText.textContent = "Завершити оформлення";
       }
 
       if (els.eDeliveryStatus) {
         els.eDeliveryStatus.hidden = !isSent;
         if (isSent) {
-          els.eDeliveryStatus.textContent =
-            delivery.id === "instagram"
-              ? "Текст сертифіката скопійовано та готовий до відправки в Instagram Direct ✓"
-              : `Сертифікат передано до відправки (${delivery.label}) ✓`;
+          els.eDeliveryStatus.textContent = `Картинку сертифіката дозволено та передано (${delivery.label}) ✓`;
         }
       }
     } else if (els.envelopeConfirmBtn) {
-      els.envelopeConfirmBtn.href = buildAdminTelegramUrl(adminMessage);
+      els.envelopeConfirmBtn.href = adminTgUrl;
       if (els.envelopeConfirmText) {
         els.envelopeConfirmText.textContent = "Підтвердити оформлення";
       }
     }
 
+    // Admin-only approval & gated image dispatch controls
+    if (els.adminOrderIdTag) {
+      els.adminOrderIdTag.textContent = order ? order.orderId : "PDF / PNG / TG";
+    }
+    if (els.adminApproveBtn && els.adminApproveText) {
+      els.adminApproveBtn.hidden = !electronic || !order;
+      els.adminApproveBtn.disabled = !isPaid || isApproved;
+      els.adminApproveText.textContent = !isPaid
+        ? "Спочатку очікується онлайн-оплата клієнта"
+        : (isApproved ? "Оплату та видачу підтверджено адміном ✓" : "Підтвердити оплату та дозволити відправку картинки");
+    }
+    if (els.adminDispatchImageBtn && els.adminDispatchImageText) {
+      els.adminDispatchImageBtn.hidden = !electronic || !order;
+      els.adminDispatchImageBtn.disabled = !canDispatchImage;
+      els.adminDispatchImageText.textContent = isSent
+        ? `Картинку відправлено (${delivery.label}) ✓`
+        : (canDispatchImage
+          ? `Відправити картинку сертифіката (${delivery.label}) ✓`
+          : "Відправка картинки заблокована (потрібна оплата + підтвердження адміна)");
+    }
+
     if (els.overlayAdminSendLink) {
-      els.overlayAdminSendLink.href = buildAdminTelegramUrl(adminMessage);
+      els.overlayAdminSendLink.href = adminTgUrl;
     }
     if (els.overlayAdminSendText) {
       els.overlayAdminSendText.textContent = `Відкрити заявку в Telegram (@${CONFIG.contactValue}) ↗`;
@@ -981,40 +1036,68 @@ const CONFIG = {
     if (!state.activeOrder) {
       createOrUpdateActiveOrder();
     }
+    // Idempotent guard: never duplicate payment confirmation
+    if (state.activeOrder.paymentStatus === "paid") return;
 
     const gateway = (CONFIG.paymentGatewayUrl || "").trim();
     if (gateway && typeof window !== "undefined" && typeof window.open === "function") {
       const sep = gateway.includes("?") ? "&" : "?";
-      window.open(`${gateway}${sep}serial=${encodeURIComponent(state.serial)}`, "_blank", "noopener,noreferrer");
+      window.open(
+        `${gateway}${sep}orderId=${encodeURIComponent(state.activeOrder.orderId)}&serial=${encodeURIComponent(state.serial)}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
     }
 
-    state.activeOrder = CertificateRegistry.update(state.serial, {
-      paymentStatus: "paid",
-      paidAt: new Date().toISOString(),
-      deliveryStatus: "ready_to_send"
-    }) || state.activeOrder;
+    state.activeOrder = CertificateRegistry.update(
+      state.activeOrder.orderId,
+      {
+        paymentStatus: "paid",
+        paidAt: new Date().toISOString(),
+        adminApproved: false,
+        deliveryStatus: "awaiting_admin_approval"
+      },
+      "order.paid"
+    ) || state.activeOrder;
 
     renderAdminRegistry();
     updatePaymentAndDeliveryUI();
   }
 
-  function handleElectronicDispatch(event) {
-    // Hard payment gate: NEVER dispatch electronic certificate without confirmed payment!
-    if (!state.activeOrder || state.activeOrder.paymentStatus !== "paid") {
-      if (event && typeof event.preventDefault === "function") event.preventDefault();
-      return;
-    }
+  function handleAdminApproveElectronic() {
+    if (!state.activeOrder || state.activeOrder.certificateType !== "electronic") return;
+    // Hard gate: administrator can only approve after online payment succeeded
+    if (state.activeOrder.paymentStatus !== "paid") return;
+    if (state.activeOrder.adminApproved === true) return;
 
-    const delivery = getActiveDelivery();
-    if (delivery.id === "instagram") {
-      const cleanCert = buildCleanCertificateText();
-      copyTextToClipboard(cleanCert, null, "");
-    }
+    state.activeOrder = CertificateRegistry.update(
+      state.activeOrder.orderId,
+      {
+        adminApproved: true,
+        approvedAt: new Date().toISOString(),
+        deliveryStatus: "approved_ready_to_send"
+      },
+      "order.admin_approved"
+    ) || state.activeOrder;
 
-    state.activeOrder = CertificateRegistry.update(state.serial, {
-      deliveryStatus: "sent",
-      sentAt: new Date().toISOString()
-    }) || state.activeOrder;
+    renderAdminRegistry();
+    updatePaymentAndDeliveryUI();
+  }
+
+  function handleAdminDispatchElectronicImage() {
+    // Hard dual-gate: NEVER dispatch electronic certificate image without BOTH online payment AND admin approval!
+    if (!CertificateRegistry.canSendElectronicImage(state.activeOrder)) return;
+
+    exportCertificatePng();
+
+    state.activeOrder = CertificateRegistry.update(
+      state.activeOrder.orderId,
+      {
+        deliveryStatus: "sent",
+        sentAt: new Date().toISOString()
+      },
+      "order.dispatched"
+    ) || state.activeOrder;
 
     renderAdminRegistry();
     updatePaymentAndDeliveryUI();
@@ -1491,7 +1574,8 @@ const CONFIG = {
     if (els.overlayCopyCleanBtn) els.overlayCopyCleanBtn.addEventListener("click", copyCleanCertificateText);
 
     if (els.payConfirmBtn) els.payConfirmBtn.addEventListener("click", handleOnlinePaymentConfirm);
-    if (els.eDeliveryBtn) els.eDeliveryBtn.addEventListener("click", handleElectronicDispatch);
+    if (els.adminApproveBtn) els.adminApproveBtn.addEventListener("click", handleAdminApproveElectronic);
+    if (els.adminDispatchImageBtn) els.adminDispatchImageBtn.addEventListener("click", handleAdminDispatchElectronicImage);
 
     if (els.registryExportCsvBtn) {
       els.registryExportCsvBtn.addEventListener("click", () => {

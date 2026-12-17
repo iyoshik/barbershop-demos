@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=2027-16">
+  <link rel="stylesheet" href="styles.css?v=2027-17">
 </head>
 <body>
   <div class="page">
@@ -47,7 +47,11 @@
           <span class="season-dot" aria-hidden="true"></span>
           <span class="season-kicker">Зимова серія 2027 · Дніпро · ЖК «MOZART»</span>
         </div>
-        <h1 id="page-title" class="page-title">Подарунковий сертифікат THE DAPPERS</h1>
+        <h1 id="page-title" class="page-title">
+          <span class="page-title-line page-title-line--main">Подарунковий сертифікат</span>
+          <span class="page-title-line page-title-line--the">THE</span>
+          <span class="page-title-line page-title-line--brand">DAPPERS</span>
+        </h1>
         <p class="page-lead">Оберіть пакет послуг, додайте побажання та зручний спосіб отримання — картка сертифіката оновиться миттєво й акуратно запакується у фірмовий конверт.</p>
       </section>
 
@@ -495,30 +499,32 @@
             </dl>
           </section>
 
-          <!-- Electronic Certificate Flow: Payment Gate before E-Delivery Dispatch -->
-          <section id="payment-gate-box" class="payment-gate-box" aria-label="Онлайн-оплата та отримання сертифіката">
+          <!-- Electronic Certificate Flow: Payment Gate (no direct client-browser bypass) -->
+          <section id="payment-gate-box" class="payment-gate-box" aria-label="Онлайн-оплата сертифіката">
             <div class="payment-gate-head">
               <span class="payment-gate-title">Онлайн-оплата сертифіката</span>
               <span id="payment-status-pill" class="payment-status-pill is-pending">Очікує оплати</span>
             </div>
-            <p id="payment-gate-note" class="payment-gate-note">Після підтвердження оплати сертифікат буде готовий до відправки обраним каналом.</p>
+            <p id="payment-gate-note" class="payment-gate-note">Після онлайн-оплати та підтвердження замовлення сертифікат буде надіслано обраним каналом.</p>
             <button id="pay-confirm-btn" class="btn-primary" type="button">
               <span id="pay-confirm-text">Оплатити онлайн · 800–1 100 грн</span>
               <span class="btn-arrow" aria-hidden="true">&#8594;</span>
             </button>
             <a
-              id="e-delivery-btn"
-              class="btn-secondary btn-secondary--accent is-locked"
-              href="#"
-              aria-disabled="true"
-              tabindex="-1"
+              id="paid-order-confirm-btn"
+              class="btn-primary"
+              href="https://t.me/Vl_Yosh"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
             >
-              <span id="e-delivery-text">Відправка відкриється після оплати</span>
+              <span id="paid-order-confirm-text">Завершити оформлення</span>
+              <span class="btn-arrow" aria-hidden="true">&#8599;</span>
             </a>
             <p id="e-delivery-status" class="e-delivery-status" hidden></p>
           </section>
 
-          <!-- Branded Envelope Flow: Pure Gift Confirmation Status (zero admin routing jargon) -->
+          <!-- Branded Envelope Flow: Pure Gift Confirmation Status (zero technical statuses) -->
           <section id="envelope-status-box" class="envelope-status-box" hidden aria-label="Статус подарункового оформлення">
             <div class="payment-gate-head">
               <span class="payment-gate-title">Сертифікат у фірмовому конверті</span>
@@ -532,17 +538,23 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span id="envelope-confirm-text">Підтвердити отримання</span>
+              <span id="envelope-confirm-text">Підтвердити оформлення</span>
               <span class="btn-arrow" aria-hidden="true">&#8599;</span>
             </a>
           </section>
 
-          <!-- Hidden Admin-Only Print, PNG, Clean Text & Admin Order Tools (NEVER visible to regular clients) -->
+          <!-- Hidden Admin-Only Approval, Print, PNG & Dispatch Tools (NEVER visible to regular clients) -->
           <section id="admin-overlay-box" class="admin-export-box" hidden aria-label="Інструменти адміністратора">
             <div class="admin-export-head">
-              <span class="control-label">Адмін · Видача, друк та заявка</span>
-              <span class="admin-export-tag">PDF / PNG / TG</span>
+              <span class="control-label">Адмін · Підтвердження та видача</span>
+              <span id="admin-order-id-tag" class="admin-export-tag">PDF / PNG / TG</span>
             </div>
+            <button id="admin-approve-btn" class="btn-chip btn-chip--gold" type="button" hidden>
+              <span id="admin-approve-text">Підтвердити оплату та дозволити відправку картинки</span>
+            </button>
+            <button id="admin-dispatch-image-btn" class="btn-chip" type="button" hidden disabled>
+              <span id="admin-dispatch-image-text">Відправити картинку клієнту (потрібна оплата + підтвердження)</span>
+            </button>
             <div class="overlay-actions-row">
               <button id="overlay-print-btn" class="btn-chip" type="button">Друкувати / PDF</button>
               <button id="overlay-png-btn" class="btn-chip btn-chip--gold" type="button">Зберегти PNG</button>
@@ -562,33 +574,13 @@
             <pre id="overlay-message-preview" class="message-preview"></pre>
           </section>
 
-          <!-- Mini Business Card inside Envelope Overlay -->
-          <section class="overlay-vcard" aria-label="Міні-візитка THE DAPPERS">
+          <!-- Compact Barbershop Info inside Overlay (NO extra/duplicate action buttons) -->
+          <section class="overlay-vcard" aria-label="Контакти THE DAPPERS">
             <div class="overlay-vcard-info">
               <span class="overlay-vcard-brand">THE DAPPERS BARBERSHOP · ДНІПРО</span>
               <p id="overlay-vcard-address" class="overlay-vcard-line">вул. Короленка, 2К, ЖК «MOZART», 2-й поверх</p>
               <p id="overlay-vcard-schedule" class="overlay-vcard-sub">Пн–Нд 10:00–21:00</p>
               <p id="overlay-vcard-phone" class="overlay-vcard-sub" hidden></p>
-            </div>
-            <div class="overlay-actions-row">
-              <a
-                id="overlay-booking-link"
-                class="btn-secondary btn-secondary--accent"
-                href="https://dappers.altegio.me"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Онлайн-запис &#8599;
-              </a>
-              <a
-                id="overlay-brand-tg-link"
-                class="btn-secondary"
-                href="https://t.me/Vl_Yosh"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                @Vl_Yosh &#8599;
-              </a>
             </div>
           </section>
 
@@ -604,6 +596,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2027-16"></script>
+  <script src="app.js?v=2027-17"></script>
 </body>
 </html>
