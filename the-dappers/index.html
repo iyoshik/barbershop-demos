@@ -5,12 +5,123 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0E0F12">
   <title>THE DAPPERS — Новорічний сезон 2027 · Подарункові сертифікати</title>
-  <meta name="description" content="Новорічний спецпроєкт 2027 барбершопу THE DAPPERS у Дніпрі (ЖК MOZART): подарункові сертифікати, січнева бронь та міні-візитка.">
+  <meta name="description" content="Новорічний спецпроєкт 2027 барбершопу THE DAPPERS у Дніпрі (ЖК MOZART): подарункові сертифікати для друку та електронної видачі, січнева бронь та міні-візитка.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Lightweight Reusable Inline SVG Sprite (ref_05 frames/pine + ref_06 barber garlands) -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="spMatteBall" cx="32%" cy="26%" r="72%">
+        <stop offset="0%" stop-color="#2D323C"/>
+        <stop offset="50%" stop-color="#15171D"/>
+        <stop offset="86%" stop-color="#0B0C10"/>
+        <stop offset="100%" stop-color="#07080A"/>
+      </radialGradient>
+      <linearGradient id="spBrass" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#E7C787"/>
+        <stop offset="52%" stop-color="#C89D54"/>
+        <stop offset="100%" stop-color="#8B6D36"/>
+      </linearGradient>
+      <linearGradient id="spIcicle" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#E7C787"/>
+        <stop offset="38%" stop-color="#8B6D36"/>
+        <stop offset="72%" stop-color="#2A2E38"/>
+        <stop offset="100%" stop-color="#C89D54"/>
+      </linearGradient>
+      <radialGradient id="spFlameGlow" cx="50%" cy="55%" r="50%">
+        <stop offset="0%" stop-color="#F6E2B3" stop-opacity="0.95"/>
+        <stop offset="45%" stop-color="#C89D54" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#C89D54" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Pine engraving corner (top-left orientation, mirrored via CSS for other 3 corners) -->
+      <g id="sym-pine-corner">
+        <g stroke="#193323" stroke-linecap="round" stroke-width="2.2" opacity="0.72">
+          <path d="M4 4 C26 16, 48 26, 78 30"/>
+          <path d="M4 4 C14 28, 22 50, 26 78"/>
+          <path d="M12 10 C30 30, 44 46, 60 62"/>
+        </g>
+        <g stroke="#C89D54" stroke-linecap="round" fill="none">
+          <path d="M3 3 C26 16, 48 25, 80 30" stroke-width="1.05" opacity="0.82"/>
+          <path d="M3 3 C14 28, 21 50, 25 80" stroke-width="0.98" opacity="0.76"/>
+          <path d="M10 9 C29 29, 44 45, 60 62" stroke-width="0.88" opacity="0.68"/>
+          <path d="M22 13 L33 5 M32 17 L44 9 M42 21 L54 13 M52 24 L64 17 M62 27 L73 21" stroke-width="0.8"/>
+          <path d="M24 15 L29 26 M34 19 L39 30 M44 23 L49 34 M54 26 L58 36 M64 28 L68 38" stroke-width="0.75" stroke="#8B6D36"/>
+          <path d="M11 21 L23 18 M15 32 L27 29 M18 43 L30 39 M21 54 L32 49 M23 65 L33 60" stroke-width="0.8"/>
+          <path d="M12 24 L3 32 M16 36 L6 45 M19 48 L9 57 M22 60 L13 68" stroke-width="0.75" stroke="#8B6D36"/>
+          <path d="M25 25 L39 24 M34 34 L48 33 M43 43 L56 41 M51 51 L63 49" stroke-width="0.72"/>
+          <path d="M28 28 L27 41 M37 37 L36 49 M46 46 L45 57" stroke-width="0.7" stroke="#8B6D36"/>
+        </g>
+      </g>
+
+      <!-- Clean matte ornament with crossed barber scissors + pine engraving (NO TD) -->
+      <g id="sym-ornament-scissors">
+        <circle cx="0" cy="-23" r="3" stroke="url(#spBrass)" stroke-width="1.2" fill="none"/>
+        <path d="M-4.5 -19.5 C-4.5 -20.5 -3 -20.8 0 -20.8 C3 -20.8 4.5 -20.5 4.5 -19.5 L5.2 -14.5 C2.5 -15.4 -2.5 -15.4 -5.2 -14.5 Z" fill="url(#spBrass)"/>
+        <circle cx="0" cy="4" r="19" fill="url(#spMatteBall)" stroke="#C89D54" stroke-opacity="0.58" stroke-width="1"/>
+        <path d="M-12 -3 C-10 -10 -4 -14 3 -13.5" stroke="#E7C787" stroke-opacity="0.34" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+        <!-- Geometric diamond frame (ref_06 style) -->
+        <polygon points="0,-10.5 14.5,4 0,18.5 -14.5,4" fill="none" stroke="#C89D54" stroke-opacity="0.55" stroke-width="0.8"/>
+        <polygon points="0,-8 12,4 0,16 -12,4" fill="none" stroke="#8B6D36" stroke-opacity="0.45" stroke-width="0.65"/>
+        <!-- Fine crossed barber scissors inside ornament -->
+        <g stroke="#E2BF7D" stroke-width="0.95" stroke-linecap="round" fill="none">
+          <line x1="-5.2" y1="-3.5" x2="4.2" y2="9.5"/>
+          <line x1="5.2" y1="-3.5" x2="-4.2" y2="9.5"/>
+          <circle cx="-5" cy="10.8" r="2.1"/>
+          <circle cx="5" cy="10.8" r="2.1"/>
+          <circle cx="0" cy="3.6" r="0.8" fill="#E2BF7D" stroke="none"/>
+        </g>
+        <!-- Tiny pine needles flanking scissors -->
+        <g stroke="#8B6D36" stroke-width="0.65" stroke-linecap="round" opacity="0.85">
+          <path d="M-9.5 4 L-6 1.5 M-8.5 6.5 L-5.5 4.5"/>
+          <path d="M9.5 4 L6 1.5 M8.5 6.5 L5.5 4.5"/>
+        </g>
+      </g>
+
+      <!-- Antique brass hanging lantern with soft warm glow (ref_06 style) -->
+      <g id="sym-lantern">
+        <circle cx="0" cy="-14" r="2.2" stroke="url(#spBrass)" stroke-width="1" fill="none"/>
+        <path d="M-5.5 -8 L0 -12 L5.5 -8 Z" fill="url(#spBrass)"/>
+        <rect x="-6.5" y="-8" width="13" height="1.8" rx="0.6" fill="#C89D54"/>
+        <rect x="-5.5" y="-6.2" width="11" height="13.5" rx="1" fill="#13151B" stroke="#C89D54" stroke-width="1"/>
+        <circle cx="0" cy="1.2" r="8.5" fill="url(#spFlameGlow)" class="lantern-glow"/>
+        <path d="M0 -1.8 C1.8 0.5 1.9 2.6 0 3.7 C-1.9 2.6 -1.8 0.5 0 -1.8 Z" fill="#F5DFAB"/>
+        <line x1="-1.8" y1="-6.2" x2="-1.8" y2="7.3" stroke="#8B6D36" stroke-width="0.65" opacity="0.75"/>
+        <line x1="1.8" y1="-6.2" x2="1.8" y2="7.3" stroke="#8B6D36" stroke-width="0.65" opacity="0.75"/>
+        <rect x="-6.8" y="7.3" width="13.6" height="2.1" rx="0.7" fill="url(#spBrass)"/>
+      </g>
+
+      <!-- Slender sculpted gold-graphite icicle pendant (ref_06 style) -->
+      <g id="sym-icicle">
+        <circle cx="0" cy="-14" r="1.8" stroke="#C89D54" stroke-width="0.95" fill="none"/>
+        <rect x="-2.4" y="-12.2" width="4.8" height="2.4" rx="0.6" fill="url(#spBrass)"/>
+        <path d="M-2.8 -9.6 C-3.6 -4 -2.2 4 0 16 C2.2 4 3.6 -4 2.8 -9.6 Z" fill="url(#spIcicle)" stroke="#C89D54" stroke-opacity="0.65" stroke-width="0.7"/>
+        <path d="M-0.7 -8 C-1 -3 -0.5 3 0 11" stroke="#F4DFA8" stroke-opacity="0.55" stroke-width="0.65" stroke-linecap="round" fill="none"/>
+      </g>
+
+      <!-- Line-art gold barber scissors pendant (ref_06 style) -->
+      <g id="sym-scissors">
+        <circle cx="0" cy="-12" r="1.8" stroke="#8B6D36" stroke-width="0.9" fill="none"/>
+        <g stroke="#C89D54" stroke-width="1.05" stroke-linecap="round" fill="none">
+          <line x1="-4.8" y1="-8" x2="4.2" y2="7.5"/>
+          <line x1="4.8" y1="-8" x2="-4.2" y2="7.5"/>
+          <circle cx="-4.8" cy="9.2" r="2.3"/>
+          <circle cx="4.8" cy="9.2" r="2.3"/>
+        </g>
+        <circle cx="0" cy="0.5" r="0.9" fill="#E7C787"/>
+      </g>
+
+      <!-- Midpoint diamond clasp (ref_05 border style) -->
+      <g id="sym-clasp">
+        <polygon points="0,-6 6,0 0,6 -6,0" fill="#14161B" stroke="#C89D54" stroke-width="1"/>
+        <polygon points="0,-3 3,0 0,3 -3,0" fill="#C89D54"/>
+      </g>
+    </defs>
+  </svg>
+
   <div class="page">
-    <!-- Unified Holiday 2027 Header -->
+    <!-- Unified Holiday 2027 Header with Barber Garland -->
     <header class="topbar">
       <div class="topbar-row">
         <div class="topbar-brand">
@@ -19,16 +130,24 @@
         </div>
         <span class="demo-badge" aria-label="Демонстраційний макет">DEMO-МАКЕТ</span>
       </div>
-      <!-- Restrained bronze-graphite header garland -->
-      <svg class="garland garland--header" viewBox="0 0 360 22" fill="none" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 3 Q60 15 120 5 Q180 16 240 5 Q300 15 360 3" stroke="#6F5932" stroke-opacity="0.72" stroke-width="1"/>
-        <path d="M0 4 Q90 12 180 6 Q270 12 360 4" stroke="#363B46" stroke-opacity="0.7" stroke-width="0.75"/>
-        <g class="garland-bulb garland-bulb--a"><circle cx="36" cy="9.5" r="5.5" fill="#C89D54" opacity="0.22"/><circle cx="36" cy="9.5" r="2.1" fill="#C89D54"/><circle cx="36" cy="9.2" r="0.9" fill="#F2DCA8"/></g>
-        <g class="garland-bulb garland-bulb--b"><circle cx="84" cy="9.5" r="5" fill="#C89D54" opacity="0.18"/><circle cx="84" cy="9.5" r="1.8" fill="#C89D54"/><circle cx="84" cy="9.2" r="0.8" fill="#F2DCA8"/></g>
-        <g class="garland-bulb garland-bulb--c"><circle cx="150" cy="10.2" r="5.8" fill="#C89D54" opacity="0.24"/><circle cx="150" cy="10.2" r="2.2" fill="#C89D54"/><circle cx="150" cy="9.9" r="0.9" fill="#F2DCA8"/></g>
-        <g class="garland-bulb garland-bulb--a"><circle cx="210" cy="10.2" r="5" fill="#C89D54" opacity="0.2"/><circle cx="210" cy="10.2" r="1.9" fill="#C89D54"/><circle cx="210" cy="9.9" r="0.8" fill="#F2DCA8"/></g>
-        <g class="garland-bulb garland-bulb--b"><circle cx="276" cy="9.5" r="5.5" fill="#C89D54" opacity="0.22"/><circle cx="276" cy="9.5" r="2.1" fill="#C89D54"/><circle cx="276" cy="9.2" r="0.9" fill="#F2DCA8"/></g>
-        <g class="garland-bulb garland-bulb--c"><circle cx="324" cy="9.5" r="5" fill="#C89D54" opacity="0.18"/><circle cx="324" cy="9.5" r="1.8" fill="#C89D54"/><circle cx="324" cy="9.2" r="0.8" fill="#F2DCA8"/></g>
+
+      <!-- Restrained Barber Garland: pine sprigs, lanterns, scissors, icicles & clean ornaments -->
+      <svg class="garland garland--header" viewBox="0 0 360 44" fill="none" aria-hidden="true">
+        <!-- Dark pine sprigs behind braided bronze cord -->
+        <g stroke="#1C3927" stroke-width="1.35" stroke-linecap="round" opacity="0.88">
+          <path d="M12 7 L26 2 M18 9 L35 5 M84 11 L70 4 M92 10 L108 5 M168 11 L154 4 M184 11 L200 4 M262 10 L248 4 M276 10 L292 5 M334 7 L348 2"/>
+        </g>
+        <!-- Braided bronze-graphite cord -->
+        <path d="M2 5 Q60 19 120 8 Q180 20 240 8 Q300 19 358 5" stroke="#8B6D36" stroke-width="1.4" stroke-opacity="0.88"/>
+        <path d="M2 6.2 Q60 20.2 120 9.2 Q180 21.2 240 9.2 Q300 20.2 358 6.2" stroke="#2A2E38" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <!-- Hanging elements (ref_06 rhythm) -->
+        <use href="#sym-lantern" transform="translate(38, 25) scale(0.72)"/>
+        <use href="#sym-icicle" transform="translate(88, 25) scale(0.76)"/>
+        <use href="#sym-scissors" transform="translate(136, 22) scale(0.78)"/>
+        <use href="#sym-ornament-scissors" transform="translate(180, 26) scale(0.56)"/>
+        <use href="#sym-scissors" transform="translate(224, 22) scale(0.78)"/>
+        <use href="#sym-icicle" transform="translate(272, 25) scale(0.76)"/>
+        <use href="#sym-lantern" transform="translate(322, 25) scale(0.72)"/>
       </svg>
     </header>
 
@@ -36,58 +155,43 @@
       <section class="intro" aria-labelledby="page-title">
         <div class="season-kicker-row">
           <span class="season-dot" aria-hidden="true"></span>
-          <span class="season-kicker">Зимова серія · Дніпро · ЖК «MOZART»</span>
+          <span class="season-kicker">Зимова серія 2027 · Дніпро · ЖК «MOZART»</span>
         </div>
         <h1 id="page-title" class="page-title">Подарунковий сертифікат або бронь на січень</h1>
-        <p class="page-lead">Оберіть пакет, додайте побажання та спосіб доставки — картка оновиться миттєво й акуратно запакується у фірмовий конверт 2027.</p>
+        <p class="page-lead">Оберіть пакет, додайте побажання та спосіб доставки — одразу сформується готовий макет сертифіката для електронної видачі або друку адміністратором.</p>
       </section>
 
-      <!-- Live Certificate Preview with Garland Wrap -->
-      <section class="preview-section garland-wrap" aria-label="Живе прев'ю сертифіката">
-        <svg class="garland garland--card" viewBox="0 0 360 22" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M14 4 Q72 17 132 5 Q180 16 228 5 Q288 17 346 4" stroke="#7A6136" stroke-opacity="0.78" stroke-width="1"/>
-          <path d="M18 5 Q96 13 180 6 Q264 13 342 5" stroke="#2D323C" stroke-opacity="0.75" stroke-width="0.8"/>
-          <g class="garland-bulb garland-bulb--a"><circle cx="48" cy="10.2" r="6" fill="#C89D54" opacity="0.24"/><circle cx="48" cy="10.2" r="2.2" fill="#C89D54"/><circle cx="48" cy="9.9" r="0.9" fill="#F3DEA8"/></g>
-          <g class="garland-bulb garland-bulb--b"><circle cx="96" cy="10.5" r="5.2" fill="#C89D54" opacity="0.2"/><circle cx="96" cy="10.5" r="1.9" fill="#C89D54"/><circle cx="96" cy="10.2" r="0.8" fill="#F3DEA8"/></g>
-          <g class="garland-bulb garland-bulb--c"><circle cx="156" cy="10.2" r="5.8" fill="#C89D54" opacity="0.25"/><circle cx="156" cy="10.2" r="2.1" fill="#C89D54"/><circle cx="156" cy="9.9" r="0.9" fill="#F3DEA8"/></g>
-          <g class="garland-bulb garland-bulb--a"><circle cx="204" cy="10.2" r="5.2" fill="#C89D54" opacity="0.2"/><circle cx="204" cy="10.2" r="1.9" fill="#C89D54"/><circle cx="204" cy="9.9" r="0.8" fill="#F3DEA8"/></g>
-          <g class="garland-bulb garland-bulb--b"><circle cx="264" cy="10.5" r="6" fill="#C89D54" opacity="0.24"/><circle cx="264" cy="10.5" r="2.2" fill="#C89D54"/><circle cx="264" cy="10.2" r="0.9" fill="#F3DEA8"/></g>
-          <g class="garland-bulb garland-bulb--c"><circle cx="312" cy="10.2" r="5.2" fill="#C89D54" opacity="0.2"/><circle cx="312" cy="10.2" r="1.9" fill="#C89D54"/><circle cx="312" cy="9.9" r="0.8" fill="#F3DEA8"/></g>
-        </svg>
+      <!-- Live Printable-Style Gift Certificate Preview (ref_05 + ref_06) -->
+      <section class="preview-section" aria-label="Живий макет подарункового сертифіката">
+        <article id="printable-certificate" class="framed-block cert-card" aria-live="polite">
+          <!-- Top Perimeter Barber Garland -->
+          <svg class="garland garland--perimeter" viewBox="0 0 360 36" fill="none" aria-hidden="true">
+            <g stroke="#193323" stroke-width="1.2" stroke-linecap="round" opacity="0.85">
+              <path d="M26 5 L42 1 M114 9 L102 3 M126 9 L140 4 M234 9 L220 4 M246 9 L260 3 M318 1 L334 5"/>
+            </g>
+            <path d="M18 3 Q96 15 180 5 Q264 15 342 3" stroke="#8B6D36" stroke-width="1.15" stroke-opacity="0.82"/>
+            <use href="#sym-lantern" transform="translate(56, 19) scale(0.58)"/>
+            <use href="#sym-icicle" transform="translate(118, 20) scale(0.62)"/>
+            <use href="#sym-clasp" transform="translate(180, 5) scale(0.92)"/>
+            <use href="#sym-icicle" transform="translate(242, 20) scale(0.62)"/>
+            <use href="#sym-lantern" transform="translate(304, 19) scale(0.58)"/>
+          </svg>
 
-        <article class="cert-card" aria-live="polite">
+          <!-- 4-Corner Pine Engraving (ref_05 perimeter) -->
+          <svg class="corner-pine corner-pine--tl" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+          <svg class="corner-pine corner-pine--tr" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+          <svg class="corner-pine corner-pine--bl" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+          <svg class="corner-pine corner-pine--br" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+
+          <!-- Side & Bottom Midpoint Clasps (ref_05 border) -->
+          <svg class="frame-clasp frame-clasp--left" viewBox="-8 -8 16 16" aria-hidden="true"><use href="#sym-clasp"/></svg>
+          <svg class="frame-clasp frame-clasp--right" viewBox="-8 -8 16 16" aria-hidden="true"><use href="#sym-clasp"/></svg>
+          <svg class="frame-clasp frame-clasp--bottom" viewBox="-8 -8 16 16" aria-hidden="true"><use href="#sym-clasp"/></svg>
+
           <div class="cert-inner">
-            <!-- Subtle engraved pine sprigs (top-right & bottom-left) -->
-            <svg class="cert-pine cert-pine--tr" viewBox="0 0 140 120" fill="none" aria-hidden="true">
-              <g stroke="#C89D54" stroke-linecap="round">
-                <path d="M136 4 C112 20, 88 32, 52 38" stroke-width="1.15" opacity="0.85"/>
-                <path d="M136 4 C122 34, 114 60, 108 94" stroke-width="1.05" opacity="0.75"/>
-                <path d="M126 10 C104 38, 86 58, 66 78" stroke-width="0.95" opacity="0.7"/>
-                <path d="M114 17 L102 6 M106 21 L92 10 M97 25 L82 14 M88 29 L73 19 M78 33 L64 24 M68 35 L55 27 M58 37 L46 31" stroke-width="0.85"/>
-                <path d="M112 19 L106 31 M102 23 L96 36 M92 27 L86 41 M82 31 L76 44 M72 34 L66 47 M62 36 L57 48" stroke-width="0.8" stroke="#8B6D36"/>
-                <path d="M128 22 L114 26 M124 34 L109 39 M120 46 L105 52 M116 58 L102 65 M113 70 L99 78 M110 82 L98 90" stroke-width="0.85"/>
-                <path d="M127 26 L137 36 M123 39 L134 50 M119 52 L131 63 M115 65 L127 76 M112 78 L122 89" stroke-width="0.8" stroke="#8B6D36"/>
-                <path d="M108 32 L92 34 M99 42 L83 45 M90 52 L75 56 M82 61 L67 66 M74 70 L60 76" stroke-width="0.8"/>
-                <path d="M104 36 L104 51 M95 46 L94 61 M86 56 L86 71 M78 65 L78 79" stroke-width="0.75" stroke="#8B6D36"/>
-              </g>
-            </svg>
-
-            <svg class="cert-pine cert-pine--bl" viewBox="0 0 140 120" fill="none" aria-hidden="true">
-              <g stroke="#C89D54" stroke-linecap="round">
-                <path d="M4 116 C28 100, 52 88, 88 82" stroke-width="1.15" opacity="0.85"/>
-                <path d="M4 116 C18 86, 26 60, 32 26" stroke-width="1.05" opacity="0.75"/>
-                <path d="M14 110 C36 82, 54 62, 74 42" stroke-width="0.95" opacity="0.7"/>
-                <path d="M26 103 L38 114 M34 99 L48 110 M43 95 L58 106 M52 91 L67 101 M62 87 L76 96 M72 85 L85 93 M82 83 L94 89" stroke-width="0.85"/>
-                <path d="M28 101 L34 89 M38 97 L44 84 M48 93 L54 79 M58 89 L64 76 M68 86 L74 73 M78 84 L83 72" stroke-width="0.8" stroke="#8B6D36"/>
-                <path d="M12 98 L26 94 M16 86 L31 81 M20 74 L35 68 M24 62 L38 55 M27 50 L41 42 M30 38 L42 30" stroke-width="0.85"/>
-                <path d="M13 94 L3 84 M17 81 L6 70 M21 68 L9 57 M25 55 L13 44 M28 42 L18 31" stroke-width="0.8" stroke="#8B6D36"/>
-                <path d="M32 88 L48 86 M41 78 L57 75 M50 68 L65 64 M58 59 L73 54 M66 50 L80 44" stroke-width="0.8"/>
-                <path d="M36 84 L36 69 M45 74 L46 59 M54 64 L54 49 M62 55 L62 41" stroke-width="0.75" stroke="#8B6D36"/>
-              </g>
-            </svg>
-
-            <!-- Top Row: Real Logo + Edition Pill -->
-            <div class="cert-top">
+            <!-- Header: Edition + Real Brand Logo -->
+            <div class="cert-header-centered">
+              <span class="cert-edition-pill">NEW YEAR 2027 • SPECIAL EDITION</span>
               <div class="cert-brand">
                 <img
                   id="cert-logo-img"
@@ -102,286 +206,305 @@
                   <span class="cert-logo-est">EST. 2025</span>
                 </div>
               </div>
-              <div class="cert-badges">
-                <span class="cert-edition-pill">NEW YEAR 2027 • SPECIAL EDITION</span>
-                <span id="cert-scenario-pill" class="cert-scenario-pill">В подарунок до Нового року</span>
-              </div>
+              <h2 id="cert-doc-title" class="cert-doc-title">ПОДАРУНКОВИЙ СЕРТИФІКАТ</h2>
+              <p id="cert-doc-subtitle" class="cert-doc-subtitle">НА ПОСЛУГИ БАРБЕРШОПУ</p>
             </div>
 
-            <!-- Middle Body: Package + Clean Matte Ornament (NO TD letters) -->
-            <div class="cert-hero">
-              <div class="cert-body">
-                <h2 id="cert-package-name" class="cert-package-name">Стрижка комплексна</h2>
-                <p id="cert-package-price" class="cert-package-price">800–1 100 грн</p>
-              </div>
+            <!-- Structured Printable Fields + Clean Scissors-Engraved Matte Ornament -->
+            <div class="cert-structured-grid">
+              <dl class="cert-fields">
+                <div class="cert-field-row">
+                  <dt>Для кого:</dt>
+                  <dd id="cert-recipient-value" class="is-empty">—</dd>
+                </div>
+                <div class="cert-field-row">
+                  <dt>Пакет:</dt>
+                  <dd id="cert-package-name">Стрижка комплексна</dd>
+                </div>
+                <div class="cert-field-row">
+                  <dt>Номінал:</dt>
+                  <dd id="cert-package-price" class="is-gold">800–1 100 грн</dd>
+                </div>
+                <div class="cert-field-row">
+                  <dt>Формат:</dt>
+                  <dd id="cert-scenario-pill">В подарунок до Нового року</dd>
+                </div>
+                <div class="cert-field-row">
+                  <dt>Доставка:</dt>
+                  <dd id="cert-delivery-value">Telegram</dd>
+                </div>
+                <div class="cert-field-row cert-field-row--meta">
+                  <dt>Дата / №:</dt>
+                  <dd><span id="cert-issue-date">17.12.2026</span> · <span id="cert-serial">№ 2027-017</span></dd>
+                </div>
+              </dl>
 
-              <!-- Pure Matte Obsidian Ornament with Brass Cap & Subtle Gold Rim/Sheen (no TD) -->
-              <svg class="cert-ornament" viewBox="0 0 88 104" fill="none" aria-hidden="true">
-                <defs>
-                  <radialGradient id="ornamentMatte" cx="32%" cy="28%" r="72%">
-                    <stop offset="0%" stop-color="#2B2F39"/>
-                    <stop offset="48%" stop-color="#15171D"/>
-                    <stop offset="86%" stop-color="#0C0D11"/>
-                    <stop offset="100%" stop-color="#08090C"/>
-                  </radialGradient>
-                  <radialGradient id="ornamentSheen" cx="28%" cy="24%" r="44%">
-                    <stop offset="0%" stop-color="#C89D54" stop-opacity="0.28"/>
-                    <stop offset="55%" stop-color="#8B6D36" stop-opacity="0.06"/>
-                    <stop offset="100%" stop-color="#0E0F12" stop-opacity="0"/>
-                  </radialGradient>
-                  <linearGradient id="brassCap" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#E5C484"/>
-                    <stop offset="55%" stop-color="#C89D54"/>
-                    <stop offset="100%" stop-color="#8B6D36"/>
-                  </linearGradient>
-                </defs>
-                <!-- Hanging ring & fluted brass crown -->
-                <circle cx="44" cy="8.5" r="5" stroke="url(#brassCap)" stroke-width="1.5"/>
-                <path d="M36.5 14.5 C36.5 13 38 12.5 44 12.5 C50 12.5 51.5 13 51.5 14.5 L52.5 22.5 C48.5 21 39.5 21 35.5 22.5 Z" fill="url(#brassCap)"/>
-                <line x1="39.5" y1="15" x2="39.5" y2="21" stroke="#14161B" stroke-width="0.9" opacity="0.55"/>
-                <line x1="44" y1="14.5" x2="44" y2="21" stroke="#14161B" stroke-width="0.9" opacity="0.55"/>
-                <line x1="48.5" y1="15" x2="48.5" y2="21" stroke="#14161B" stroke-width="0.9" opacity="0.55"/>
-                <!-- Pure matte black sphere -->
-                <circle cx="44" cy="60" r="39" fill="url(#ornamentMatte)" stroke="#C89D54" stroke-opacity="0.5" stroke-width="1.1"/>
-                <circle cx="44" cy="60" r="38" fill="url(#ornamentSheen)"/>
-                <!-- Subtle curved brass specular rim & hairline meridian -->
-                <path d="M18 46 C22 33, 33 25, 47 25" stroke="#E6C687" stroke-opacity="0.34" stroke-width="1.2" stroke-linecap="round"/>
-                <path d="M68 74 C63 86, 52 93, 39 94" stroke="#8B6D36" stroke-opacity="0.32" stroke-width="0.9" stroke-linecap="round"/>
-                <!-- Delicate pine etching near top crown -->
-                <g stroke="#C89D54" stroke-opacity="0.34" stroke-width="0.7" stroke-linecap="round">
-                  <path d="M25 29 L33 36 M21 34 L29 39 M29 26 L36 33"/>
-                  <path d="M63 29 L55 36 M67 34 L59 39 M59 26 L52 33"/>
-                </g>
-                <!-- Clean concentric gold contour ring (no letters) -->
-                <circle cx="44" cy="60" r="24" stroke="#C89D54" stroke-opacity="0.28" stroke-width="0.8"/>
-                <circle cx="44" cy="60" r="20" stroke="#8B6D36" stroke-opacity="0.24" stroke-width="0.65" stroke-dasharray="2 3"/>
+              <!-- Pure Matte Ornament with Scissors & Pine Engraving (NO TD letters) -->
+              <svg class="cert-ornament" viewBox="-26 -30 52 58" aria-hidden="true">
+                <use href="#sym-ornament-scissors"/>
               </svg>
             </div>
 
-            <!-- Recipient & Wish Preview -->
-            <div class="cert-details-box">
-              <div class="cert-recipient-row">
-                <span class="cert-recipient-label">Для кого:</span>
-                <span id="cert-recipient-value" class="cert-recipient-value is-empty">—</span>
-              </div>
-              <p id="cert-wish-preview" class="cert-wish-preview" hidden></p>
+            <!-- Wish Ribbon (ref_05 plaque) -->
+            <div class="cert-wish-plaque">
+              <span class="cert-wish-plaque-tag">З НОВИМ РОКОМ 2027 • HAPPY NEW YEAR 2027</span>
+              <p id="cert-wish-preview" class="cert-wish-preview">«З Новим роком 2027!»</p>
             </div>
 
-            <!-- Built-in Compact Business Card inside Certificate -->
+            <!-- Compact Built-In Business Card inside Certificate (Official Brand Card) -->
             <div class="cert-mini-vcard">
+              <div class="cert-mini-vcard-head">THE DAPPERS BARBERSHOP • ДНІПРО</div>
               <div class="cert-mini-vcard-lines">
                 <span id="cert-vcard-address">Днепр, ул. Короленка, 2К, ЖК «MOZART», 2-й этаж</span>
-                <span id="cert-vcard-meta">Пн–Нд 10:00–21:00 · @Vl_Yosh</span>
+                <span id="cert-vcard-meta">Пн–Нд 10:00–21:00 · Telegram: @the_dappers</span>
               </div>
               <div class="cert-mini-vcard-links">
-                <a id="cert-vcard-booking" class="cert-mini-link cert-mini-link--gold" href="https://dappers.altegio.me" target="_blank" rel="noopener noreferrer">Онлайн-запис &#8599;</a>
-                <a id="cert-vcard-tg" class="cert-mini-link" href="https://t.me/Vl_Yosh" target="_blank" rel="noopener noreferrer">@Vl_Yosh</a>
+                <a id="cert-vcard-booking" class="cert-mini-link cert-mini-link--gold" href="https://dappers.altegio.me" target="_blank" rel="noopener noreferrer">Онлайн-запис: dappers.altegio.me &#8599;</a>
+                <a id="cert-vcard-tg" class="cert-mini-link" href="https://t.me/the_dappers" target="_blank" rel="noopener noreferrer">@the_dappers</a>
               </div>
             </div>
 
-            <!-- Bottom Caption -->
             <div class="cert-footer">
               <span id="cert-bottom-caption" class="cert-bottom-caption">Подарунок до Нового року або візит у січні 2027</span>
             </div>
           </div>
         </article>
-      </section>
 
-      <!-- Unified Holiday Panel 1: Format & Package Selection -->
-      <section class="panel panel--selection garland-wrap" aria-label="Вибір формату та пакета">
-        <svg class="garland garland--panel" viewBox="0 0 360 20" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M12 3 Q90 15 180 4 Q270 15 348 3" stroke="#6F5932" stroke-opacity="0.72" stroke-width="0.95"/>
-          <g class="garland-bulb garland-bulb--b"><circle cx="56" cy="9.2" r="5" fill="#C89D54" opacity="0.22"/><circle cx="56" cy="9.2" r="1.9" fill="#C89D54"/><circle cx="56" cy="9" r="0.8" fill="#F2DCA8"/></g>
-          <g class="garland-bulb garland-bulb--c"><circle cx="122" cy="9.4" r="4.8" fill="#C89D54" opacity="0.18"/><circle cx="122" cy="9.4" r="1.7" fill="#C89D54"/><circle cx="122" cy="9.2" r="0.75" fill="#F2DCA8"/></g>
-          <g class="garland-bulb garland-bulb--a"><circle cx="180" cy="4.8" r="5.2" fill="#C89D54" opacity="0.22"/><circle cx="180" cy="4.8" r="1.9" fill="#C89D54"/><circle cx="180" cy="4.6" r="0.8" fill="#F2DCA8"/></g>
-          <g class="garland-bulb garland-bulb--b"><circle cx="238" cy="9.4" r="4.8" fill="#C89D54" opacity="0.18"/><circle cx="238" cy="9.4" r="1.7" fill="#C89D54"/><circle cx="238" cy="9.2" r="0.75" fill="#F2DCA8"/></g>
-          <g class="garland-bulb garland-bulb--c"><circle cx="304" cy="9.2" r="5" fill="#C89D54" opacity="0.22"/><circle cx="304" cy="9.2" r="1.9" fill="#C89D54"/><circle cx="304" cy="9" r="0.8" fill="#F2DCA8"/></g>
-        </svg>
-
-        <div class="panel-header">
-          <span class="panel-step">01 · Формат та пакет</span>
-          <span class="panel-season-tag">Сезон 2027</span>
-        </div>
-
-        <div class="control-block">
-          <span class="control-label" id="scenario-group-label">Формат</span>
-          <div class="segmented" role="group" aria-labelledby="scenario-group-label" id="scenario-switcher">
-            <!-- Rendered by app.js -->
-          </div>
-        </div>
-
-        <div class="control-block">
-          <div class="control-header">
-            <span class="control-label" id="package-group-label">Оберіть пакет</span>
-            <span class="control-hint">3 варіанти</span>
-          </div>
-          <div class="package-list" role="radiogroup" aria-labelledby="package-group-label" id="package-list">
-            <!-- Rendered by app.js -->
-          </div>
+        <!-- Quick Admin / Electronic Output Bar right under live certificate -->
+        <div class="cert-quick-actions" aria-label="Дії з макетом сертифіката">
+          <button id="quick-print-btn" class="btn-chip" type="button">Друкувати / PDF</button>
+          <button id="quick-png-btn" class="btn-chip btn-chip--gold" type="button">Зберегти PNG для клієнта</button>
         </div>
       </section>
 
-      <!-- Unified Holiday Panel 2: Personalization, Wishes & Delivery -->
-      <section class="panel panel--details garland-wrap" aria-label="Персоналізація та доставка">
-        <svg class="garland garland--panel" viewBox="0 0 360 20" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M12 3 Q90 14 180 4 Q270 14 348 3" stroke="#6F5932" stroke-opacity="0.65" stroke-width="0.9"/>
-          <g class="garland-bulb garland-bulb--a"><circle cx="72" cy="9" r="4.8" fill="#C89D54" opacity="0.2"/><circle cx="72" cy="9" r="1.8" fill="#C89D54"/><circle cx="72" cy="8.8" r="0.75" fill="#F2DCA8"/></g>
-          <g class="garland-bulb garland-bulb--b"><circle cx="180" cy="4.8" r="5" fill="#C89D54" opacity="0.22"/><circle cx="180" cy="4.8" r="1.9" fill="#C89D54"/><circle cx="180" cy="4.6" r="0.8" fill="#F2DCA8"/></g>
-          <g class="garland-bulb garland-bulb--c"><circle cx="288" cy="9" r="4.8" fill="#C89D54" opacity="0.2"/><circle cx="288" cy="9" r="1.8" fill="#C89D54"/><circle cx="288" cy="8.8" r="0.75" fill="#F2DCA8"/></g>
+      <!-- Unified Perimeter Panel 01: Format & Package Selection -->
+      <section class="framed-block panel panel--selection" aria-label="Вибір формату та пакета">
+        <svg class="garland garland--perimeter" viewBox="0 0 360 32" fill="none" aria-hidden="true">
+          <g stroke="#193323" stroke-width="1.1" stroke-linecap="round" opacity="0.82">
+            <path d="M24 4 L40 1 M162 7 L148 2 M198 7 L212 2 M320 1 L336 4"/>
+          </g>
+          <path d="M16 3 Q96 13 180 5 Q264 13 344 3" stroke="#8B6D36" stroke-width="1.05" stroke-opacity="0.78"/>
+          <use href="#sym-scissors" transform="translate(64, 17) scale(0.58)"/>
+          <use href="#sym-lantern" transform="translate(132, 18) scale(0.52)"/>
+          <use href="#sym-clasp" transform="translate(180, 5) scale(0.85)"/>
+          <use href="#sym-lantern" transform="translate(228, 18) scale(0.52)"/>
+          <use href="#sym-icicle" transform="translate(296, 18) scale(0.58)"/>
         </svg>
 
-        <div class="panel-header">
-          <span class="panel-step">02 · Персоналізація та доставка</span>
-          <span class="panel-season-tag" id="test-recipient-pill">Тест: @Vl_Yosh</span>
-        </div>
+        <svg class="corner-pine corner-pine--tl corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--tr corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--bl corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--br corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
 
-        <div class="control-grid">
+        <div class="panel-inner">
+          <div class="panel-header">
+            <span class="panel-step">01 · Формат та пакет</span>
+            <span class="panel-season-tag">Сезон 2027</span>
+          </div>
+
           <div class="control-block">
-            <label class="control-label" for="recipient-input">Ім'я отримувача</label>
-            <div class="input-wrap">
-              <input
-                id="recipient-input"
-                class="text-input"
-                type="text"
-                maxlength="40"
-                autocomplete="off"
-                placeholder="Наприклад, Олексій"
-              >
-              <button
-                id="recipient-clear"
-                class="input-clear"
-                type="button"
-                aria-label="Очистити ім'я"
-                hidden
-              >&times;</button>
+            <span class="control-label" id="scenario-group-label">Формат</span>
+            <div class="segmented" role="group" aria-labelledby="scenario-group-label" id="scenario-switcher">
+              <!-- Rendered by app.js -->
             </div>
           </div>
 
           <div class="control-block">
-            <label class="control-label" for="phone-input">Телефон для зв'язку</label>
-            <input
-              id="phone-input"
-              class="text-input"
-              type="tel"
-              inputmode="tel"
-              maxlength="24"
-              autocomplete="tel"
-              placeholder="+38 (0__) ___-__-__"
-            >
+            <div class="control-header">
+              <span class="control-label" id="package-group-label">Оберіть пакет</span>
+              <span class="control-hint">3 варіанти</span>
+            </div>
+            <div class="package-list" role="radiogroup" aria-labelledby="package-group-label" id="package-list">
+              <!-- Rendered by app.js -->
+            </div>
           </div>
-        </div>
-
-        <div class="control-block">
-          <span class="control-label" id="wish-group-label">Новорічне побажання</span>
-          <div class="wish-presets" role="group" aria-labelledby="wish-group-label" id="wish-presets">
-            <!-- Rendered by app.js -->
-          </div>
-          <textarea
-            id="wish-input"
-            class="text-input text-area"
-            rows="2"
-            maxlength="140"
-            placeholder="Або напишіть власне побажання..."
-          ></textarea>
-        </div>
-
-        <div class="control-block">
-          <span class="control-label" id="delivery-group-label">Спосіб отримання / доставки</span>
-          <div class="segmented" role="group" aria-labelledby="delivery-group-label" id="delivery-switcher">
-            <!-- Rendered by app.js -->
-          </div>
-        </div>
-
-        <div class="control-block email-field-block" id="email-field-block" hidden>
-          <label class="control-label" for="email-input">Email отримувача або покупця</label>
-          <input
-            id="email-input"
-            class="text-input"
-            type="email"
-            inputmode="email"
-            maxlength="80"
-            autocomplete="email"
-            placeholder="name@example.com"
-          >
-        </div>
-
-        <div class="cta-block">
-          <button
-            id="pack-cta"
-            class="btn-primary"
-            type="button"
-          >
-            <span id="pack-cta-text">Оформити та упакувати сертифікат</span>
-            <span class="btn-arrow" aria-hidden="true">&#8594;</span>
-          </button>
-          <p id="cta-helper" class="cta-helper">Тестовий режим (@Vl_Yosh): сертифікат упакується в конверт без автонадсилання заявки</p>
         </div>
       </section>
 
-      <!-- Bottom Compact Mini Business Card with Garland Wrap -->
-      <section class="vcard garland-wrap" aria-labelledby="vcard-title">
-        <svg class="garland garland--panel" viewBox="0 0 360 20" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M12 3 Q72 15 132 4 Q180 14 228 4 Q288 15 348 3" stroke="#6F5932" stroke-opacity="0.72" stroke-width="0.95"/>
-          <g class="garland-bulb garland-bulb--c"><circle cx="52" cy="9.2" r="5" fill="#C89D54" opacity="0.22"/><circle cx="52" cy="9.2" r="1.9" fill="#C89D54"/><circle cx="52" cy="9" r="0.8" fill="#F2DCA8"/></g>
-          <g class="garland-bulb garland-bulb--a"><circle cx="144" cy="8.5" r="4.8" fill="#C89D54" opacity="0.18"/><circle cx="144" cy="8.5" r="1.7" fill="#C89D54"/><circle cx="144" cy="8.3" r="0.75" fill="#F2DCA8"/></g>
-          <g class="garland-bulb garland-bulb--b"><circle cx="216" cy="8.5" r="4.8" fill="#C89D54" opacity="0.18"/><circle cx="216" cy="8.5" r="1.7" fill="#C89D54"/><circle cx="216" cy="8.3" r="0.75" fill="#F2DCA8"/></g>
-          <g class="garland-bulb garland-bulb--a"><circle cx="308" cy="9.2" r="5" fill="#C89D54" opacity="0.22"/><circle cx="308" cy="9.2" r="1.9" fill="#C89D54"/><circle cx="308" cy="9" r="0.8" fill="#F2DCA8"/></g>
+      <!-- Unified Perimeter Panel 02: Personalization, Wishes & Delivery -->
+      <section class="framed-block panel panel--details" aria-label="Персоналізація та доставка">
+        <svg class="garland garland--perimeter" viewBox="0 0 360 32" fill="none" aria-hidden="true">
+          <g stroke="#193323" stroke-width="1.1" stroke-linecap="round" opacity="0.82">
+            <path d="M24 4 L40 1 M162 7 L148 2 M198 7 L212 2 M320 1 L336 4"/>
+          </g>
+          <path d="M16 3 Q96 13 180 5 Q264 13 344 3" stroke="#8B6D36" stroke-width="1.05" stroke-opacity="0.78"/>
+          <use href="#sym-icicle" transform="translate(64, 18) scale(0.58)"/>
+          <use href="#sym-scissors" transform="translate(132, 17) scale(0.56)"/>
+          <use href="#sym-clasp" transform="translate(180, 5) scale(0.85)"/>
+          <use href="#sym-scissors" transform="translate(228, 17) scale(0.56)"/>
+          <use href="#sym-lantern" transform="translate(296, 18) scale(0.52)"/>
         </svg>
 
-        <div class="vcard-header">
-          <div>
-            <p class="vcard-kicker">Міні-візитка · Сезон 2027</p>
-            <h2 id="vcard-title" class="vcard-title">THE DAPPERS</h2>
+        <svg class="corner-pine corner-pine--tl corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--tr corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--bl corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--br corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+
+        <div class="panel-inner">
+          <div class="panel-header">
+            <span class="panel-step">02 · Дані, побажання та доставка</span>
+            <span class="panel-season-tag" id="test-recipient-pill">Тест: @Vl_Yosh</span>
           </div>
-          <span id="vcard-hours-pill" class="vcard-hours-pill">Пн–Нд 10:00–21:00</span>
+
+          <div class="control-grid">
+            <div class="control-block">
+              <label class="control-label" for="recipient-input">Ім'я отримувача</label>
+              <div class="input-wrap">
+                <input
+                  id="recipient-input"
+                  class="text-input"
+                  type="text"
+                  maxlength="40"
+                  autocomplete="off"
+                  placeholder="Наприклад, Олексій"
+                >
+                <button
+                  id="recipient-clear"
+                  class="input-clear"
+                  type="button"
+                  aria-label="Очистити ім'я"
+                  hidden
+                >&times;</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <label class="control-label" for="phone-input">Телефон для зв'язку</label>
+              <input
+                id="phone-input"
+                class="text-input"
+                type="tel"
+                inputmode="tel"
+                maxlength="24"
+                autocomplete="tel"
+                placeholder="+38 (0__) ___-__-__"
+              >
+            </div>
+          </div>
+
+          <div class="control-block">
+            <span class="control-label" id="wish-group-label">Новорічне побажання</span>
+            <div class="wish-presets" role="group" aria-labelledby="wish-group-label" id="wish-presets">
+              <!-- Rendered by app.js -->
+            </div>
+            <textarea
+              id="wish-input"
+              class="text-input text-area"
+              rows="2"
+              maxlength="140"
+              placeholder="Або напишіть власне побажання..."
+            ></textarea>
+          </div>
+
+          <div class="control-block">
+            <span class="control-label" id="delivery-group-label">Спосіб отримання / доставки</span>
+            <div class="segmented" role="group" aria-labelledby="delivery-group-label" id="delivery-switcher">
+              <!-- Rendered by app.js -->
+            </div>
+          </div>
+
+          <div class="control-block email-field-block" id="email-field-block" hidden>
+            <label class="control-label" for="email-input">Email отримувача або покупця</label>
+            <input
+              id="email-input"
+              class="text-input"
+              type="email"
+              inputmode="email"
+              maxlength="80"
+              autocomplete="email"
+              placeholder="name@example.com"
+            >
+          </div>
+
+          <div class="cta-block">
+            <button
+              id="pack-cta"
+              class="btn-primary"
+              type="button"
+            >
+              <span id="pack-cta-text">Оформити та упакувати сертифікат</span>
+              <span class="btn-arrow" aria-hidden="true">&#8594;</span>
+            </button>
+            <p id="cta-helper" class="cta-helper">Тестовий режим (@Vl_Yosh): заявка не надсилається автоматично — спочатку упаковка у конверт та макет для видачі/друку</p>
+          </div>
         </div>
+      </section>
 
-        <dl class="vcard-details">
-          <div class="vcard-row">
-            <dt>Адрес</dt>
-            <dd id="vcard-address">Днепр, ул. Короленка, 2К, ЖК «MOZART», 2-й этаж</dd>
-          </div>
-          <div class="vcard-row">
-            <dt>Графік</dt>
-            <dd id="vcard-schedule">Пн–Нд 10:00–21:00</dd>
-          </div>
-          <div class="vcard-row">
-            <dt>Telegram</dt>
-            <dd><a id="vcard-tg-inline" class="vcard-inline-link" href="https://t.me/Vl_Yosh" target="_blank" rel="noopener noreferrer">@Vl_Yosh</a></dd>
-          </div>
-          <div class="vcard-row" id="vcard-phone-row" hidden>
-            <dt>Телефон</dt>
-            <dd><a id="vcard-phone-link" class="vcard-inline-link" href="#"></a></dd>
-          </div>
-        </dl>
+      <!-- Unified Perimeter Mini Business Card -->
+      <section class="framed-block vcard" aria-labelledby="vcard-title">
+        <svg class="garland garland--perimeter" viewBox="0 0 360 32" fill="none" aria-hidden="true">
+          <g stroke="#193323" stroke-width="1.1" stroke-linecap="round" opacity="0.82">
+            <path d="M24 4 L40 1 M162 7 L148 2 M198 7 L212 2 M320 1 L336 4"/>
+          </g>
+          <path d="M16 3 Q96 13 180 5 Q264 13 344 3" stroke="#8B6D36" stroke-width="1.05" stroke-opacity="0.78"/>
+          <use href="#sym-lantern" transform="translate(68, 18) scale(0.54)"/>
+          <use href="#sym-icicle" transform="translate(132, 18) scale(0.56)"/>
+          <use href="#sym-clasp" transform="translate(180, 5) scale(0.85)"/>
+          <use href="#sym-scissors" transform="translate(228, 17) scale(0.54)"/>
+          <use href="#sym-lantern" transform="translate(292, 18) scale(0.54)"/>
+        </svg>
 
-        <ul id="vcard-notes" class="vcard-notes">
-          <li>Стоимость зависит от категории мастера</li>
-          <li>Действуют скидки на комплексы</li>
-          <li>Паркинг — через звонок администратору</li>
-        </ul>
+        <svg class="corner-pine corner-pine--tl corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--tr corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--bl corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+        <svg class="corner-pine corner-pine--br corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
 
-        <div class="vcard-actions">
-          <a
-            id="vcard-booking-link"
-            class="btn-secondary btn-secondary--accent"
-            href="https://dappers.altegio.me"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Онлайн-запис
-            <span class="btn-arrow" aria-hidden="true">&#8599;</span>
-          </a>
-          <a
-            id="vcard-tg-link"
-            class="btn-secondary"
-            href="https://t.me/Vl_Yosh"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span id="vcard-tg-btn-label">Telegram · @Vl_Yosh</span>
-            <span class="btn-arrow" aria-hidden="true">&#8599;</span>
-          </a>
+        <div class="panel-inner">
+          <div class="vcard-header">
+            <div>
+              <p class="vcard-kicker">Міні-візитка · Сезон 2027</p>
+              <h2 id="vcard-title" class="vcard-title">THE DAPPERS</h2>
+            </div>
+            <span id="vcard-hours-pill" class="vcard-hours-pill">Пн–Нд 10:00–21:00</span>
+          </div>
+
+          <dl class="vcard-details">
+            <div class="vcard-row">
+              <dt>Адрес</dt>
+              <dd id="vcard-address">Днепр, ул. Короленка, 2К, ЖК «MOZART», 2-й этаж</dd>
+            </div>
+            <div class="vcard-row">
+              <dt>Графік</dt>
+              <dd id="vcard-schedule">Пн–Нд 10:00–21:00</dd>
+            </div>
+            <div class="vcard-row">
+              <dt>Telegram</dt>
+              <dd><a id="vcard-tg-inline" class="vcard-inline-link" href="https://t.me/the_dappers" target="_blank" rel="noopener noreferrer">@the_dappers</a></dd>
+            </div>
+            <div class="vcard-row" id="vcard-phone-row" hidden>
+              <dt>Телефон</dt>
+              <dd><a id="vcard-phone-link" class="vcard-inline-link" href="#"></a></dd>
+            </div>
+          </dl>
+
+          <ul id="vcard-notes" class="vcard-notes">
+            <li>Стоимость зависит от категории мастера</li>
+            <li>Действуют скидки на комплексы</li>
+            <li>Паркинг — через звонок администратору</li>
+          </ul>
+
+          <div class="vcard-actions">
+            <a
+              id="vcard-booking-link"
+              class="btn-secondary btn-secondary--accent"
+              href="https://dappers.altegio.me"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Онлайн-запис
+              <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <a
+              id="vcard-tg-link"
+              class="btn-secondary"
+              href="https://t.me/the_dappers"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span id="vcard-tg-btn-label">Telegram · @the_dappers</span>
+              <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
         </div>
       </section>
     </main>
@@ -389,11 +512,8 @@
     <footer class="footer">
       <div class="footer-rule" aria-hidden="true">
         <span></span>
-        <svg class="footer-ornament-dot" viewBox="0 0 18 22" fill="none">
-          <circle cx="9" cy="3" r="1.6" stroke="#C89D54" stroke-width="0.9"/>
-          <rect x="6.8" y="4.5" width="4.4" height="2.4" rx="0.7" fill="#C89D54"/>
-          <circle cx="9" cy="14" r="6.8" fill="#15171D" stroke="#C89D54" stroke-opacity="0.6" stroke-width="0.9"/>
-          <path d="M5.4 11.4 C6.2 9.4 7.8 8.6 9.6 8.8" stroke="#E8CA90" stroke-opacity="0.45" stroke-width="0.8" stroke-linecap="round"/>
+        <svg class="footer-ornament-dot" viewBox="-26 -30 52 58">
+          <use href="#sym-ornament-scissors"/>
         </svg>
         <span></span>
       </div>
@@ -401,183 +521,210 @@
     </footer>
   </div>
 
-  <!-- Fullscreen Envelope Packaging Overlay -->
+  <!-- Fullscreen Envelope Packaging + Printable Admin Layout Overlay -->
   <div id="envelope-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" hidden>
     <div class="overlay-backdrop" id="overlay-backdrop"></div>
-    <div class="overlay-sheet">
-      <svg class="garland garland--overlay" viewBox="0 0 360 20" fill="none" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M16 3 Q90 15 180 4 Q270 15 344 3" stroke="#7A6136" stroke-opacity="0.76" stroke-width="1"/>
-        <g class="garland-bulb garland-bulb--a"><circle cx="62" cy="9.2" r="5.2" fill="#C89D54" opacity="0.24"/><circle cx="62" cy="9.2" r="2" fill="#C89D54"/><circle cx="62" cy="9" r="0.85" fill="#F3DEA8"/></g>
-        <g class="garland-bulb garland-bulb--b"><circle cx="132" cy="9" r="4.8" fill="#C89D54" opacity="0.2"/><circle cx="132" cy="9" r="1.8" fill="#C89D54"/><circle cx="132" cy="8.8" r="0.8" fill="#F3DEA8"/></g>
-        <g class="garland-bulb garland-bulb--c"><circle cx="228" cy="9" r="4.8" fill="#C89D54" opacity="0.2"/><circle cx="228" cy="9" r="1.8" fill="#C89D54"/><circle cx="228" cy="8.8" r="0.8" fill="#F3DEA8"/></g>
-        <g class="garland-bulb garland-bulb--a"><circle cx="298" cy="9.2" r="5.2" fill="#C89D54" opacity="0.24"/><circle cx="298" cy="9.2" r="2" fill="#C89D54"/><circle cx="298" cy="9" r="0.85" fill="#F3DEA8"/></g>
+    <div class="framed-block overlay-sheet">
+      <svg class="garland garland--perimeter" viewBox="0 0 360 32" fill="none" aria-hidden="true">
+        <path d="M16 3 Q96 13 180 5 Q264 13 344 3" stroke="#8B6D36" stroke-width="1.05" stroke-opacity="0.8"/>
+        <use href="#sym-lantern" transform="translate(64, 18) scale(0.54)"/>
+        <use href="#sym-scissors" transform="translate(128, 17) scale(0.55)"/>
+        <use href="#sym-clasp" transform="translate(180, 5) scale(0.85)"/>
+        <use href="#sym-icicle" transform="translate(232, 18) scale(0.56)"/>
+        <use href="#sym-lantern" transform="translate(296, 18) scale(0.54)"/>
       </svg>
 
-      <div class="overlay-topbar">
-        <div class="overlay-title-wrap">
-          <span class="overlay-kicker">NEW YEAR 2027 • GIFT PACKAGING</span>
-          <h2 id="overlay-title" class="overlay-title">Сертифікат упаковано у конверт</h2>
+      <svg class="corner-pine corner-pine--tl corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+      <svg class="corner-pine corner-pine--tr corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+      <svg class="corner-pine corner-pine--bl corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+      <svg class="corner-pine corner-pine--br corner-pine--sm" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+
+      <div class="overlay-inner">
+        <div class="overlay-topbar">
+          <div class="overlay-title-wrap">
+            <span class="overlay-kicker">NEW YEAR 2027 • GIFT PACKAGING</span>
+            <h2 id="overlay-title" class="overlay-title">Сертифікат упаковано у конверт</h2>
+          </div>
+          <button id="overlay-close" class="overlay-close" type="button" aria-label="Закрити вікно">&times;</button>
         </div>
-        <button id="overlay-close" class="overlay-close" type="button" aria-label="Закрити вікно">&times;</button>
-      </div>
 
-      <!-- Animated Envelope Stage -->
-      <div class="envelope-stage" id="envelope-stage">
-        <div class="envelope-shell">
-          <div class="env-back"></div>
+        <!-- Animated Envelope Stage -->
+        <div class="envelope-stage" id="envelope-stage">
+          <div class="envelope-shell">
+            <div class="env-back"></div>
 
-          <!-- Sliding mini certificate card -->
-          <div class="env-mini-cert" id="env-mini-cert">
-            <div class="env-mini-cert-frame">
-              <div class="env-mini-cert-head">
-                <span class="env-mini-brand">THE DAPPERS</span>
-                <span class="env-mini-year">2027</span>
+            <!-- Sliding mini certificate card -->
+            <div class="env-mini-cert" id="env-mini-cert">
+              <div class="env-mini-cert-frame">
+                <div class="env-mini-cert-head">
+                  <span class="env-mini-brand">THE DAPPERS</span>
+                  <span class="env-mini-year">2027</span>
+                </div>
+                <p id="env-card-package" class="env-mini-pkg">Стрижка комплексна</p>
+                <p id="env-card-price" class="env-mini-price">800–1 100 грн</p>
+                <p id="env-card-recipient" class="env-mini-to">Для кого: —</p>
               </div>
-              <p id="env-card-package" class="env-mini-pkg">Стрижка комплексна</p>
-              <p id="env-card-price" class="env-mini-price">800–1 100 грн</p>
-              <p id="env-card-recipient" class="env-mini-to">Для кого: —</p>
+            </div>
+
+            <!-- Front envelope pocket with double gold frame & embossing -->
+            <div class="env-pocket">
+              <div class="env-pocket-inner">
+                <svg class="env-pine env-pine--bl" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+                <svg class="env-pine env-pine--br" viewBox="0 0 88 88" aria-hidden="true"><use href="#sym-pine-corner"/></svg>
+                <span class="env-emboss">THE DAPPERS • 2027</span>
+              </div>
+            </div>
+
+            <!-- Top folding triangular flap -->
+            <div class="env-flap-wrap">
+              <div class="env-flap">
+                <svg class="env-flap-svg" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="envFlapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#22252D"/>
+                      <stop offset="100%" stop-color="#15171D"/>
+                    </linearGradient>
+                  </defs>
+                  <polygon points="0,0 320,0 160,114" fill="url(#envFlapGrad)"/>
+                  <polyline points="2,2 160,113 318,2" fill="none" stroke="#C89D54" stroke-opacity="0.72" stroke-width="1.3"/>
+                  <polyline points="12,5 160,104 308,5" fill="none" stroke="#8B6D36" stroke-opacity="0.45" stroke-width="0.9"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Clean Brass Wax Seal 2027 with crossed barber scissors (no TD) -->
+            <div class="env-seal-wrap" aria-hidden="true">
+              <div class="env-seal">
+                <svg class="env-seal-icon" viewBox="0 0 22 14" fill="none">
+                  <g stroke="#17140E" stroke-width="1.3" stroke-linecap="round">
+                    <line x1="6" y1="2" x2="15" y2="10"/>
+                    <line x1="16" y1="2" x2="7" y2="10"/>
+                    <circle cx="5.5" cy="11.2" r="1.9"/>
+                    <circle cx="16.5" cy="11.2" r="1.9"/>
+                  </g>
+                </svg>
+                <span class="env-seal-year">2027</span>
+              </div>
+              <svg class="env-star env-star--1" viewBox="0 0 16 16" fill="none">
+                <path d="M8 0 L9.4 6.6 L16 8 L9.4 9.4 L8 16 L6.6 9.4 L0 8 L6.6 6.6 Z" fill="#E6C582"/>
+              </svg>
+              <svg class="env-star env-star--2" viewBox="0 0 16 16" fill="none">
+                <path d="M8 0 L9.4 6.6 L16 8 L9.4 9.4 L8 16 L6.6 9.4 L0 8 L6.6 6.6 Z" fill="#C89D54"/>
+              </svg>
+              <svg class="env-star env-star--3" viewBox="0 0 16 16" fill="none">
+                <path d="M8 0 L9.4 6.6 L16 8 L9.4 9.4 L8 16 L6.6 9.4 L0 8 L6.6 6.6 Z" fill="#E6C582"/>
+              </svg>
             </div>
           </div>
+        </div>
 
-          <!-- Front envelope pocket with double gold frame & embossing -->
-          <div class="env-pocket">
-            <div class="env-pocket-inner">
-              <svg class="env-pine env-pine--bl" viewBox="0 0 80 64" fill="none" aria-hidden="true">
-                <g stroke="#C89D54" stroke-linecap="round" stroke-width="0.9" opacity="0.45">
-                  <path d="M4 60 C20 50, 36 44, 56 42"/>
-                  <path d="M4 60 C12 42, 18 28, 22 10"/>
-                  <path d="M18 52 L28 58 M28 48 L39 54 M38 45 L49 50 M12 46 L23 42 M16 35 L27 30 M19 24 L29 19"/>
-                </g>
-              </svg>
-              <svg class="env-pine env-pine--br" viewBox="0 0 80 64" fill="none" aria-hidden="true">
-                <g stroke="#C89D54" stroke-linecap="round" stroke-width="0.9" opacity="0.45">
-                  <path d="M76 60 C60 50, 44 44, 24 42"/>
-                  <path d="M76 60 C68 42, 62 28, 58 10"/>
-                  <path d="M62 52 L52 58 M52 48 L41 54 M42 45 L31 50 M68 46 L57 42 M64 35 L53 30 M61 24 L51 19"/>
-                </g>
-              </svg>
-              <span class="env-emboss">THE DAPPERS • 2027</span>
+        <!-- Back of Envelope: Structured Admin Summary -->
+        <section class="env-summary" aria-label="Дані на обороті конверта">
+          <div class="env-summary-head">
+            <span class="env-summary-brand">THE DAPPERS • 2027</span>
+            <span id="env-summary-scenario" class="env-summary-tag">В подарунок</span>
+          </div>
+          <dl class="env-summary-list">
+            <div class="env-summary-row">
+              <dt>Кому</dt>
+              <dd id="env-sum-to">—</dd>
             </div>
-          </div>
-
-          <!-- Top folding triangular flap -->
-          <div class="env-flap-wrap">
-            <div class="env-flap">
-              <svg class="env-flap-svg" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="envFlapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#22252D"/>
-                    <stop offset="100%" stop-color="#15171D"/>
-                  </linearGradient>
-                </defs>
-                <polygon points="0,0 320,0 160,114" fill="url(#envFlapGrad)"/>
-                <polyline points="2,2 160,113 318,2" fill="none" stroke="#C89D54" stroke-opacity="0.72" stroke-width="1.3"/>
-                <polyline points="12,5 160,104 308,5" fill="none" stroke="#8B6D36" stroke-opacity="0.45" stroke-width="0.9"/>
-              </svg>
+            <div class="env-summary-row">
+              <dt>Тел.</dt>
+              <dd id="env-sum-phone">не вказано</dd>
             </div>
-          </div>
-
-          <!-- Clean Brass Wax Seal 2027 (no TD monogram) + 3 restrained shimmer stars -->
-          <div class="env-seal-wrap" aria-hidden="true">
-            <div class="env-seal">
-              <svg class="env-seal-icon" viewBox="0 0 20 12" fill="none">
-                <path d="M10 1 L11.3 4.8 L15 6 L11.3 7.2 L10 11 L8.7 7.2 L5 6 L8.7 4.8 Z" fill="#17140E"/>
-              </svg>
-              <span class="env-seal-year">2027</span>
+            <div class="env-summary-row">
+              <dt>Доставка</dt>
+              <dd id="env-sum-delivery">Telegram</dd>
             </div>
-            <svg class="env-star env-star--1" viewBox="0 0 16 16" fill="none">
-              <path d="M8 0 L9.4 6.6 L16 8 L9.4 9.4 L8 16 L6.6 9.4 L0 8 L6.6 6.6 Z" fill="#E6C582"/>
-            </svg>
-            <svg class="env-star env-star--2" viewBox="0 0 16 16" fill="none">
-              <path d="M8 0 L9.4 6.6 L16 8 L9.4 9.4 L8 16 L6.6 9.4 L0 8 L6.6 6.6 Z" fill="#C89D54"/>
-            </svg>
-            <svg class="env-star env-star--3" viewBox="0 0 16 16" fill="none">
-              <path d="M8 0 L9.4 6.6 L16 8 L9.4 9.4 L8 16 L6.6 9.4 L0 8 L6.6 6.6 Z" fill="#E6C582"/>
-            </svg>
-          </div>
-        </div>
-      </div>
+            <div class="env-summary-row">
+              <dt>Пакет</dt>
+              <dd id="env-sum-package">Стрижка комплексна (800–1 100 грн)</dd>
+            </div>
+            <div class="env-summary-row">
+              <dt>Побажання</dt>
+              <dd id="env-sum-wish">—</dd>
+            </div>
+            <div class="env-summary-row">
+              <dt>Номер</dt>
+              <dd id="env-sum-serial">№ 2027-017</dd>
+            </div>
+          </dl>
+        </section>
 
-      <!-- Back of Envelope: Engraved Summary -->
-      <section class="env-summary" aria-label="Дані на обороті конверта">
-        <div class="env-summary-head">
-          <span class="env-summary-brand">THE DAPPERS • 2027</span>
-          <span id="env-summary-scenario" class="env-summary-tag">В подарунок</span>
-        </div>
-        <dl class="env-summary-list">
-          <div class="env-summary-row">
-            <dt>Кому</dt>
-            <dd id="env-sum-to">—</dd>
+        <!-- Admin Print & Electronic Export Actions -->
+        <section class="admin-export-box" aria-label="Макет сертифіката для адміністратора">
+          <div class="admin-export-head">
+            <span class="control-label">Макет для видачі / друку</span>
+            <span class="admin-export-tag">Електронний + PDF/Друк</span>
           </div>
-          <div class="env-summary-row">
-            <dt>Тел.</dt>
-            <dd id="env-sum-phone">не вказано</dd>
+          <div class="overlay-actions-row">
+            <button id="overlay-print-btn" class="btn-secondary btn-secondary--accent" type="button">Друкувати / PDF</button>
+            <button id="overlay-png-btn" class="btn-secondary btn-secondary--accent" type="button">Зберегти PNG</button>
           </div>
-          <div class="env-summary-row">
-            <dt>Доставка</dt>
-            <dd id="env-sum-delivery">Telegram (@Vl_Yosh)</dd>
-          </div>
-          <div class="env-summary-row">
-            <dt>Пакет</dt>
-            <dd id="env-sum-package">Стрижка комплексна (800–1 100 грн)</dd>
-          </div>
-          <div class="env-summary-row">
-            <dt>Побажання</dt>
-            <dd id="env-sum-wish">—</dd>
-          </div>
-        </dl>
-      </section>
+        </section>
 
-      <!-- Mini Business Card inside Envelope Overlay -->
-      <section class="overlay-vcard" aria-label="Міні-візитка THE DAPPERS">
-        <div class="overlay-vcard-info">
-          <span class="overlay-vcard-brand">THE DAPPERS · Місце візиту</span>
-          <p id="overlay-vcard-address" class="overlay-vcard-line">Днепр, ул. Короленка, 2К, ЖК «MOZART», 2-й этаж</p>
-          <p id="overlay-vcard-schedule" class="overlay-vcard-sub">Пн–Нд 10:00–21:00 · Telegram: @Vl_Yosh</p>
-          <p id="overlay-vcard-phone" class="overlay-vcard-sub" hidden></p>
-        </div>
-        <a
-          id="overlay-booking-link"
-          class="btn-secondary btn-secondary--accent overlay-booking-btn"
-          href="https://dappers.altegio.me"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Онлайн-запис
-          <span class="btn-arrow" aria-hidden="true">&#8599;</span>
-        </a>
-      </section>
+        <!-- Mini Business Card inside Envelope Overlay (Official Brand Contacts) -->
+        <section class="overlay-vcard" aria-label="Міні-візитка THE DAPPERS">
+          <div class="overlay-vcard-info">
+            <span class="overlay-vcard-brand">THE DAPPERS · Місце візиту</span>
+            <p id="overlay-vcard-address" class="overlay-vcard-line">Днепр, ул. Короленка, 2К, ЖК «MOZART», 2-й этаж</p>
+            <p id="overlay-vcard-schedule" class="overlay-vcard-sub">Пн–Нд 10:00–21:00 · Telegram: @the_dappers</p>
+            <p id="overlay-vcard-phone" class="overlay-vcard-sub" hidden></p>
+          </div>
+          <div class="overlay-actions-row">
+            <a
+              id="overlay-booking-link"
+              class="btn-secondary btn-secondary--accent"
+              href="https://dappers.altegio.me"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Онлайн-запис &#8599;
+            </a>
+            <a
+              id="overlay-brand-tg-link"
+              class="btn-secondary"
+              href="https://t.me/the_dappers"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @the_dappers &#8599;
+            </a>
+          </div>
+        </section>
 
-      <!-- Ready Request / Email Preview -->
-      <section class="overlay-preview" aria-label="Прев'ю тексту заявки">
-        <div class="overlay-preview-head">
-          <span class="control-label">Готовий текст заявки</span>
-          <span id="overlay-mode-badge" class="test-mode-pill">ТЕСТ · @Vl_Yosh</span>
-        </div>
-        <pre id="overlay-message-preview" class="message-preview"></pre>
-        <p id="overlay-test-note" class="overlay-test-note">
-          Безпечний тестовий режим: заявка не надсилається автоматично. За потреби ви можете вручну скопіювати текст або відкрити тестову чернетку для @Vl_Yosh.
-        </p>
-      </section>
+        <!-- Ready Request / Email Preview -->
+        <section class="overlay-preview" aria-label="Прев'ю тексту заявки">
+          <div class="overlay-preview-head">
+            <span class="control-label">Готовий текст заявки</span>
+            <span id="overlay-mode-badge" class="test-mode-pill">ТЕСТ · @Vl_Yosh</span>
+          </div>
+          <pre id="overlay-message-preview" class="message-preview"></pre>
+          <p id="overlay-test-note" class="overlay-test-note">
+            Безпечний тестовий режим: заявка не надсилається автоматично. Натисніть кнопку нижче лише для явного тестового переходу на @Vl_Yosh.
+          </p>
+        </section>
 
-      <!-- Overlay Actions -->
-      <div class="overlay-actions">
-        <button id="overlay-copy-btn" class="btn-primary" type="button">
-          <span id="overlay-copy-text">Скопіювати текст заявки</span>
-        </button>
-        <a
-          id="overlay-send-link"
-          class="btn-secondary btn-secondary--accent"
-          href="https://t.me/Vl_Yosh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span id="overlay-send-text">Відкрити тест у Telegram (@Vl_Yosh)</span>
-          <span class="btn-arrow" aria-hidden="true">&#8599;</span>
-        </a>
-        <div class="overlay-actions-row">
-          <button id="overlay-replay-btn" class="btn-secondary" type="button">Повторити анімацію</button>
-          <button id="overlay-edit-btn" class="btn-secondary" type="button">Змінити дані</button>
+        <!-- Overlay Actions -->
+        <div class="overlay-actions">
+          <button id="overlay-copy-btn" class="btn-primary" type="button">
+            <span id="overlay-copy-text">Скопіювати текст заявки</span>
+          </button>
+          <a
+            id="overlay-send-link"
+            class="btn-secondary btn-secondary--accent"
+            href="https://t.me/Vl_Yosh"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span id="overlay-send-text">Відкрити тест у Telegram (@Vl_Yosh)</span>
+            <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+          <div class="overlay-actions-row">
+            <button id="overlay-replay-btn" class="btn-secondary" type="button">Повторити анімацію</button>
+            <button id="overlay-edit-btn" class="btn-secondary" type="button">Змінити дані</button>
+          </div>
         </div>
       </div>
     </div>
