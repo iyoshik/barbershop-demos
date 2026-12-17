@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0E0F12">
   <title>THE DAPPERS — Новорічний сезон 2027 · Подарункові сертифікати</title>
-  <meta name="description" content="Новорічний спецпроєкт 2027 барбершопу THE DAPPERS у Дніпрі (ЖК MOZART): подарункові сертифікати, січнева бронь та міні-візитка.">
-  <link rel="stylesheet" href="styles.css?v=2027-14">
+  <meta name="description" content="Новорічний спецпроєкт 2027 барбершопу THE DAPPERS у Дніпрі (ЖК MOZART): подарункові сертифікати та міні-візитка.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=2027-15">
 </head>
 <body>
   <div class="page">
@@ -44,8 +47,8 @@
           <span class="season-dot" aria-hidden="true"></span>
           <span class="season-kicker">Зимова серія 2027 · Дніпро · ЖК «MOZART»</span>
         </div>
-        <h1 id="page-title" class="page-title">Подарунковий сертифікат або бронь на січень</h1>
-        <p class="page-lead">Оберіть пакет, додайте побажання та спосіб доставки — картка сертифіката оновиться миттєво й акуратно запакується у фірмовий конверт.</p>
+        <h1 id="page-title" class="page-title">Подарунковий сертифікат THE DAPPERS</h1>
+        <p class="page-lead">Оберіть пакет послуг, додайте побажання та зручний спосіб отримання — картка сертифіката оновиться миттєво й акуратно запакується у фірмовий конверт.</p>
       </section>
 
       <!-- Live Certificate Preview (IMG_2886.png / ref_05 Reference Edition) -->
@@ -84,7 +87,7 @@
                 <p id="cert-doc-subtitle" class="cert-doc-subtitle">НА ПОСЛУГИ БАРБЕРШОПУ</p>
               </div>
 
-              <!-- Structured IMG_2886 Fields -->
+              <!-- Clean Printable Certificate Fields (ZERO technical delivery/contact data!) -->
               <div class="cert-structured-grid">
                 <dl class="cert-fields">
                   <div class="cert-field-row">
@@ -99,17 +102,9 @@
                     <dt>Сума / номінал:</dt>
                     <dd id="cert-package-price" class="is-gold">800–1 100 грн</dd>
                   </div>
-                  <div class="cert-field-row">
+                  <div class="cert-field-row" id="cert-sender-row" hidden>
                     <dt>Від кого:</dt>
                     <dd id="cert-sender-value" class="is-empty">—</dd>
-                  </div>
-                  <div class="cert-field-row">
-                    <dt>Формат:</dt>
-                    <dd id="cert-scenario-pill">В подарунок до Нового року</dd>
-                  </div>
-                  <div class="cert-field-row">
-                    <dt>Доставка:</dt>
-                    <dd id="cert-delivery-value">Telegram</dd>
                   </div>
                   <div class="cert-field-row cert-field-row--meta">
                     <dt>Дата видачі:</dt>
@@ -118,17 +113,17 @@
                 </dl>
               </div>
 
-              <!-- Holiday Plaque (IMG_2886) -->
+              <!-- Holiday Plaque & Wish -->
               <div class="cert-wish-plaque">
                 <span class="cert-wish-plaque-tag">З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027</span>
                 <p id="cert-wish-preview" class="cert-wish-preview">«З Новим роком 2027!»</p>
               </div>
 
-              <!-- Built-In Contact Block + Scannable Branded QR Codes -->
+              <!-- Built-In Barbershop Contact Block + Scannable Branded QR Codes -->
               <div class="cert-mini-vcard">
                 <div class="cert-mini-vcard-head">THE DAPPERS BARBERSHOP · ДНІПРО</div>
                 <div class="cert-mini-vcard-lines">
-                  <span id="cert-vcard-address">вул. Короленка, 2К, ЖК «MOZART», 2-й поверх</span>
+                  <span id="cert-vcard-address">Дніпро, вул. Короленка, 2К, ЖК «MOZART», 2-й поверх</span>
                   <span id="cert-vcard-meta">Пн–Нд 10:00–21:00</span>
                 </div>
                 <div class="cert-qr-strip">
@@ -143,10 +138,6 @@
                     <span id="cert-qr-tg-handle" class="qr-sub">@Vl_Yosh &#8599;</span>
                   </a>
                 </div>
-              </div>
-
-              <div class="cert-footer">
-                <span id="cert-bottom-caption" class="cert-bottom-caption">Подарунок до Нового року або візит у січні 2027</span>
               </div>
             </div>
           </article>
@@ -165,29 +156,18 @@
         </div>
       </section>
 
-      <!-- Panel 01: Format & Package Selection with Corner-Anchored Full Garland -->
+      <!-- Package Selection Panel (3 service packages) -->
+      <!-- TODO: обсудить с руководством акцию -10% на бронь января -->
       <div class="plaque-shell">
         <div class="garland-rig garland-rig--panel" data-garland="panel-1" aria-hidden="true">
           <img class="garland-rope-img" src="assets/decor/rope_pine_arch.png" alt="" width="912" height="396" loading="lazy" decoding="async">
         </div>
 
-        <section class="framed-block panel panel--selection" aria-label="Вибір формату та пакета">
+        <section class="framed-block panel panel--selection" aria-label="Вибір пакета послуг">
           <div class="panel-inner">
-            <div class="panel-header">
-              <span class="panel-step">01 · Формат та пакет</span>
-              <span class="panel-season-tag">Сезон 2027</span>
-            </div>
-
-            <div class="control-block">
-              <span class="control-label" id="scenario-group-label">Формат</span>
-              <div class="segmented" role="group" aria-labelledby="scenario-group-label" id="scenario-switcher">
-                <!-- Rendered by app.js -->
-              </div>
-            </div>
-
             <div class="control-block">
               <div class="control-header">
-                <span class="control-label" id="package-group-label">Оберіть пакет</span>
+                <h2 class="panel-heading" id="package-group-label">Оберіть пакет послуг</h2>
                 <span class="control-hint">3 варіанти</span>
               </div>
               <div class="package-list" role="radiogroup" aria-labelledby="package-group-label" id="package-list">
@@ -198,22 +178,21 @@
         </section>
       </div>
 
-      <!-- Panel 02: Personalization, Wishes & Delivery with Corner-Anchored Full Garland -->
+      <!-- Certificate Personalization & Delivery Dropdown Panel -->
       <div class="plaque-shell">
         <div class="garland-rig garland-rig--panel" data-garland="panel-2" aria-hidden="true">
           <img class="garland-rope-img" src="assets/decor/rope_pine_arch.png" alt="" width="912" height="396" loading="lazy" decoding="async">
         </div>
 
-        <section class="framed-block panel panel--details" aria-label="Персоналізація та доставка">
+        <section class="framed-block panel panel--details" aria-label="Оформлення та спосіб отримання">
           <div class="panel-inner">
             <div class="panel-header">
-              <span class="panel-step">02 · Дані, побажання та доставка</span>
-              <span class="panel-season-tag">Сезон 2027</span>
+              <h2 class="panel-heading">Оформлення сертифіката</h2>
             </div>
 
             <div class="control-grid">
               <div class="control-block">
-                <label class="control-label" for="recipient-input">Ім'я отримувача</label>
+                <label class="control-label" for="recipient-input">Кому (ім'я отримувача)</label>
                 <div class="input-wrap">
                   <input
                     id="recipient-input"
@@ -234,7 +213,7 @@
               </div>
 
               <div class="control-block">
-                <label class="control-label" for="sender-input">Від кого (необязательно)</label>
+                <label class="control-label" for="sender-input">Від кого (за бажанням)</label>
                 <input
                   id="sender-input"
                   class="text-input"
@@ -242,19 +221,6 @@
                   maxlength="40"
                   autocomplete="off"
                   placeholder="Наприклад, від друзів або колег"
-                >
-              </div>
-
-              <div class="control-block">
-                <label class="control-label" for="phone-input">Телефон для зв'язку</label>
-                <input
-                  id="phone-input"
-                  class="text-input"
-                  type="tel"
-                  inputmode="tel"
-                  maxlength="24"
-                  autocomplete="tel"
-                  placeholder="+38 (0__) ___-__-__"
                 >
               </div>
             </div>
@@ -274,16 +240,19 @@
             </div>
 
             <div class="control-block">
-              <span class="control-label" id="delivery-group-label">Спосіб отримання / доставки</span>
-              <div class="segmented" role="group" aria-labelledby="delivery-group-label" id="delivery-switcher">
-                <!-- Rendered by app.js -->
+              <label class="control-label" for="delivery-select">Спосіб отримання</label>
+              <div class="select-wrap">
+                <select id="delivery-select" class="text-input select-input" aria-label="Спосіб отримання сертифіката">
+                  <!-- Rendered by app.js -->
+                </select>
+                <span class="select-chevron" aria-hidden="true">&#9662;</span>
               </div>
             </div>
 
-            <div class="control-block email-field-block" id="email-field-block" hidden>
-              <label class="control-label" for="email-input">Email отримувача або покупця</label>
+            <div class="control-block delivery-contact-block" id="delivery-contact-block">
+              <label class="control-label" id="delivery-contact-label" for="delivery-contact-input">Email отримувача або покупця</label>
               <input
-                id="email-input"
+                id="delivery-contact-input"
                 class="text-input"
                 type="email"
                 inputmode="email"
@@ -291,6 +260,7 @@
                 autocomplete="email"
                 placeholder="name@example.com"
               >
+              <p class="field-privacy-note">Контакт передається лише адміністратору — на сертифікаті не відображається</p>
             </div>
 
             <div class="cta-block">
@@ -302,13 +272,13 @@
                 <span id="pack-cta-text">Оформити та упакувати сертифікат</span>
                 <span class="btn-arrow" aria-hidden="true">&#8594;</span>
               </button>
-              <p id="cta-helper" class="cta-helper">Сертифікат упакується у фірмовий конверт із готовим текстом для відправки</p>
+              <p id="cta-helper" class="cta-helper">Сертифікат упакується у фірмовий конверт із готовою заявкою для адміністратора</p>
             </div>
           </div>
         </section>
       </div>
 
-      <!-- Mini Business Card with Corner-Anchored Full Garland -->
+      <!-- Mini Business Card with Corner-Anchored Full Garland (clickable QR cards only, no duplicate buttons) -->
       <div class="plaque-shell">
         <div class="garland-rig garland-rig--panel" data-garland="vcard" aria-hidden="true">
           <img class="garland-rope-img" src="assets/decor/rope_pine_arch.png" alt="" width="912" height="396" loading="lazy" decoding="async">
@@ -318,7 +288,7 @@
           <div class="panel-inner">
             <div class="vcard-header">
               <div>
-                <p class="vcard-kicker">Міні-візитка · Сезон 2027</p>
+                <p class="vcard-kicker">Міні-візитка</p>
                 <h2 id="vcard-title" class="vcard-title">THE DAPPERS</h2>
               </div>
               <span id="vcard-hours-pill" class="vcard-hours-pill">Пн–Нд 10:00–21:00</span>
@@ -349,7 +319,7 @@
               <li>Паркінг — за дзвінком адміністратору</li>
             </ul>
 
-            <!-- Branded QR Codes inside Mini Business Card -->
+            <!-- Branded Clickable QR Codes inside Mini Business Card (no duplicate buttons below) -->
             <div class="vcard-qr-grid">
               <a id="vcard-qr-booking-link" class="qr-card" href="https://dappers.altegio.me" target="_blank" rel="noopener noreferrer">
                 <img class="qr-img" src="assets/decor/qr_booking.png" alt="QR онлайн-запис" width="186" height="186" loading="lazy" decoding="async">
@@ -360,29 +330,6 @@
                 <img id="vcard-qr-tg-img" class="qr-img" src="assets/decor/qr_tg_test.png" alt="QR Telegram" width="186" height="186" loading="lazy" decoding="async">
                 <span class="qr-caption">Telegram</span>
                 <span id="vcard-qr-tg-handle" class="qr-sub">@Vl_Yosh &#8599;</span>
-              </a>
-            </div>
-
-            <div class="vcard-actions">
-              <a
-                id="vcard-booking-link"
-                class="btn-secondary btn-secondary--accent"
-                href="https://dappers.altegio.me"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Онлайн-запис
-                <span class="btn-arrow" aria-hidden="true">&#8599;</span>
-              </a>
-              <a
-                id="vcard-tg-link"
-                class="btn-secondary"
-                href="https://t.me/Vl_Yosh"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span id="vcard-tg-btn-label">Telegram · @Vl_Yosh</span>
-                <span class="btn-arrow" aria-hidden="true">&#8599;</span>
               </a>
             </div>
           </div>
@@ -499,28 +446,20 @@
             </div>
           </div>
 
-          <!-- Back of Envelope: Structured Summary -->
-          <section class="env-summary" aria-label="Дані на обороті конверта">
+          <!-- Back of Envelope: Admin Order Summary -->
+          <section class="env-summary" aria-label="Дані заявки для адміністратора">
             <div class="env-summary-head">
               <span class="env-summary-brand">THE DAPPERS • 2027</span>
-              <span id="env-summary-scenario" class="env-summary-tag">В подарунок</span>
+              <span id="env-summary-scenario" class="env-summary-tag">Заявка адміністратору</span>
             </div>
             <dl class="env-summary-list">
               <div class="env-summary-row">
                 <dt>Кому</dt>
                 <dd id="env-sum-to">—</dd>
               </div>
-              <div class="env-summary-row">
+              <div class="env-summary-row" id="env-sum-from-row" hidden>
                 <dt>Від кого</dt>
                 <dd id="env-sum-from">—</dd>
-              </div>
-              <div class="env-summary-row">
-                <dt>Тел.</dt>
-                <dd id="env-sum-phone">не вказано</dd>
-              </div>
-              <div class="env-summary-row">
-                <dt>Доставка</dt>
-                <dd id="env-sum-delivery">Telegram</dd>
               </div>
               <div class="env-summary-row">
                 <dt>Пакет</dt>
@@ -531,22 +470,33 @@
                 <dd id="env-sum-wish">—</dd>
               </div>
               <div class="env-summary-row">
+                <dt>Отримання</dt>
+                <dd id="env-sum-delivery">Email</dd>
+              </div>
+              <div class="env-summary-row">
+                <dt>Контакт</dt>
+                <dd id="env-sum-contact">не вказано</dd>
+              </div>
+              <div class="env-summary-row">
                 <dt>Номер</dt>
                 <dd id="env-sum-serial">№ 2027-017</dd>
               </div>
             </dl>
           </section>
 
-          <!-- Hidden Admin-Only Print & PNG Export inside Envelope Overlay -->
+          <!-- Hidden Admin-Only Print, PNG & Clean Text Export inside Envelope Overlay -->
           <section id="admin-overlay-box" class="admin-export-box" hidden aria-label="Макет сертифіката для адміністратора">
             <div class="admin-export-head">
-              <span class="control-label">Адмін · Макет для видачі / друку</span>
-              <span class="admin-export-tag">PDF / PNG</span>
+              <span class="control-label">Адмін · Чистий сертифікат для видачі</span>
+              <span class="admin-export-tag">PDF / PNG / Email</span>
             </div>
             <div class="overlay-actions-row">
               <button id="overlay-print-btn" class="btn-chip" type="button">Друкувати / PDF</button>
               <button id="overlay-png-btn" class="btn-chip btn-chip--gold" type="button">Зберегти PNG</button>
             </div>
+            <button id="overlay-copy-clean-btn" class="btn-chip" type="button">
+              <span id="overlay-copy-clean-text">Скопіювати чистий сертифікат для клієнта</span>
+            </button>
           </section>
 
           <!-- Mini Business Card inside Envelope Overlay -->
@@ -612,6 +562,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2027-14"></script>
+  <script src="app.js?v=2027-15"></script>
 </body>
 </html>

@@ -24,24 +24,9 @@ const CONFIG = {
     "Діють знижки на комплекси",
     "Паркінг — за дзвінком адміністратору"
   ],
-  scenarios: [
-    {
-      id: "gift",
-      label: "В подарунок до Нового року",
-      shortLabel: "В подарунок",
-      badge: "В подарунок до Нового року",
-      docTitle: "ПОДАРУНКОВИЙ СЕРТИФІКАТ",
-      docSubtitle: "НА ПОСЛУГИ БАРБЕРШОПУ"
-    },
-    {
-      id: "january",
-      label: "Бронь на січень 2027",
-      shortLabel: "Бронь · січень 2027",
-      badge: "Бронь на січень 2027",
-      docTitle: "СЕРТИФІКАТ НА ВІЗИТ",
-      docSubtitle: "СІЧНЕВА БРОНЬ 2027 · БАРБЕРШОП"
-    }
-  ],
+  // TODO: обсудить с руководством акцию -10% на бронь января
+  docTitle: "ПОДАРУНКОВИЙ СЕРТИФІКАТ",
+  docSubtitle: "НА ПОСЛУГИ БАРБЕРШОПУ",
   packages: [
     {
       id: "haircut-complex",
@@ -69,12 +54,49 @@ const CONFIG = {
   ],
   deliveryMethods: [
     {
-      id: "telegram",
-      label: "Telegram"
+      id: "email",
+      label: "Email",
+      contactLabel: "Email отримувача або покупця",
+      placeholder: "name@example.com",
+      inputType: "email",
+      inputMode: "email",
+      autocomplete: "email"
     },
     {
-      id: "email",
-      label: "Email"
+      id: "telegram",
+      label: "Telegram",
+      contactLabel: "Telegram для доставки",
+      placeholder: "@username або номер телефону для Telegram",
+      inputType: "text",
+      inputMode: "text",
+      autocomplete: "off"
+    },
+    {
+      id: "instagram",
+      label: "Instagram Direct",
+      contactLabel: "Instagram Direct",
+      placeholder: "@username в Instagram (для відправки в Direct)",
+      inputType: "text",
+      inputMode: "text",
+      autocomplete: "off"
+    },
+    {
+      id: "viber",
+      label: "Viber",
+      contactLabel: "Viber для доставки",
+      placeholder: "Номер телефону для Viber",
+      inputType: "tel",
+      inputMode: "tel",
+      autocomplete: "tel"
+    },
+    {
+      id: "envelope",
+      label: "У фірмовому конверті (під ялинку)",
+      contactLabel: "Телефон для зв'язку та узгодження отримання",
+      placeholder: "+38 (0__) ___-__-__",
+      inputType: "tel",
+      inputMode: "tel",
+      autocomplete: "tel"
     }
   ]
 };
@@ -95,14 +117,18 @@ const CONFIG = {
   }
 
   const state = {
-    scenarioId: CONFIG.scenarios[0].id,
     packageId: CONFIG.packages[0].id,
     recipientName: "",
     senderName: "",
-    phone: "",
     wish: CONFIG.wishPresets[0],
     deliveryId: CONFIG.deliveryMethods[0].id,
-    email: "",
+    deliveryContacts: {
+      email: "",
+      telegram: "",
+      instagram: "",
+      viber: "",
+      envelope: ""
+    },
     issueDate: formatToday(),
     serial: makeSerialNumber(),
     adminMode: false
@@ -113,12 +139,11 @@ const CONFIG = {
     logoFallback: document.getElementById("cert-logo-fallback"),
     docTitle: document.getElementById("cert-doc-title"),
     docSubtitle: document.getElementById("cert-doc-subtitle"),
-    scenarioPill: document.getElementById("cert-scenario-pill"),
     packageName: document.getElementById("cert-package-name"),
     packagePrice: document.getElementById("cert-package-price"),
     recipientValue: document.getElementById("cert-recipient-value"),
+    senderRow: document.getElementById("cert-sender-row"),
     senderValue: document.getElementById("cert-sender-value"),
-    deliveryValue: document.getElementById("cert-delivery-value"),
     issueDate: document.getElementById("cert-issue-date"),
     serial: document.getElementById("cert-serial"),
     wishPreview: document.getElementById("cert-wish-preview"),
@@ -129,7 +154,6 @@ const CONFIG = {
     certQrTgHandle: document.getElementById("cert-qr-tg-handle"),
     qrBookingImg: document.getElementById("qr-booking-img"),
     qrTgImg: document.getElementById("qr-tg-img"),
-    certBottomCaption: document.getElementById("cert-bottom-caption"),
 
     adminCertBar: document.getElementById("admin-cert-bar"),
     adminExitBtn: document.getElementById("admin-exit-btn"),
@@ -137,17 +161,15 @@ const CONFIG = {
     quickPrintBtn: document.getElementById("quick-print-btn"),
     quickPngBtn: document.getElementById("quick-png-btn"),
 
-    scenarioSwitcher: document.getElementById("scenario-switcher"),
     packageList: document.getElementById("package-list"),
     recipientInput: document.getElementById("recipient-input"),
     recipientClear: document.getElementById("recipient-clear"),
     senderInput: document.getElementById("sender-input"),
-    phoneInput: document.getElementById("phone-input"),
     wishPresets: document.getElementById("wish-presets"),
     wishInput: document.getElementById("wish-input"),
-    deliverySwitcher: document.getElementById("delivery-switcher"),
-    emailFieldBlock: document.getElementById("email-field-block"),
-    emailInput: document.getElementById("email-input"),
+    deliverySelect: document.getElementById("delivery-select"),
+    deliveryContactLabel: document.getElementById("delivery-contact-label"),
+    deliveryContactInput: document.getElementById("delivery-contact-input"),
     packCta: document.getElementById("pack-cta"),
     packCtaText: document.getElementById("pack-cta-text"),
     ctaHelper: document.getElementById("cta-helper"),
@@ -163,9 +185,6 @@ const CONFIG = {
     vcardQrTgLink: document.getElementById("vcard-qr-tg-link"),
     vcardQrTgImg: document.getElementById("vcard-qr-tg-img"),
     vcardQrTgHandle: document.getElementById("vcard-qr-tg-handle"),
-    vcardBookingLink: document.getElementById("vcard-booking-link"),
-    vcardTgLink: document.getElementById("vcard-tg-link"),
-    vcardTgBtnLabel: document.getElementById("vcard-tg-btn-label"),
 
     overlay: document.getElementById("envelope-overlay"),
     overlayBackdrop: document.getElementById("overlay-backdrop"),
@@ -176,9 +195,10 @@ const CONFIG = {
     envCardRecipient: document.getElementById("env-card-recipient"),
     envSummaryScenario: document.getElementById("env-summary-scenario"),
     envSumTo: document.getElementById("env-sum-to"),
+    envSumFromRow: document.getElementById("env-sum-from-row"),
     envSumFrom: document.getElementById("env-sum-from"),
-    envSumPhone: document.getElementById("env-sum-phone"),
     envSumDelivery: document.getElementById("env-sum-delivery"),
+    envSumContact: document.getElementById("env-sum-contact"),
     envSumPackage: document.getElementById("env-sum-package"),
     envSumWish: document.getElementById("env-sum-wish"),
     envSumSerial: document.getElementById("env-sum-serial"),
@@ -186,6 +206,8 @@ const CONFIG = {
     adminOverlayBox: document.getElementById("admin-overlay-box"),
     overlayPrintBtn: document.getElementById("overlay-print-btn"),
     overlayPngBtn: document.getElementById("overlay-png-btn"),
+    overlayCopyCleanBtn: document.getElementById("overlay-copy-clean-btn"),
+    overlayCopyCleanText: document.getElementById("overlay-copy-clean-text"),
     overlayVcardAddress: document.getElementById("overlay-vcard-address"),
     overlayVcardSchedule: document.getElementById("overlay-vcard-schedule"),
     overlayVcardPhone: document.getElementById("overlay-vcard-phone"),
@@ -270,10 +292,6 @@ const CONFIG = {
     return img;
   }
 
-  function getActiveScenario() {
-    return CONFIG.scenarios.find((s) => s.id === state.scenarioId) || CONFIG.scenarios[0];
-  }
-
   function getActivePackage() {
     return CONFIG.packages.find((p) => p.id === state.packageId) || CONFIG.packages[0];
   }
@@ -282,22 +300,15 @@ const CONFIG = {
     return CONFIG.deliveryMethods.find((d) => d.id === state.deliveryId) || CONFIG.deliveryMethods[0];
   }
 
-  function formatDeliverySummary() {
-    const delivery = getActiveDelivery();
-    const cleanEmail = state.email.trim();
-    if (delivery.id === "email") {
-      return cleanEmail ? `Email (${cleanEmail})` : "Email (адресу уточню)";
-    }
-    return "Telegram";
+  function getActiveDeliveryContact() {
+    return (state.deliveryContacts[state.deliveryId] || "").trim();
   }
 
-  // Structured certificate & request text (IMG_2886 reference format for both Telegram and Email)
-  function buildMessage() {
-    const scenario = getActiveScenario();
+  // 100% CLEAN Certificate Text for Client / Email (ZERO technical delivery or buyer contact info!)
+  function buildCleanCertificateText() {
     const pkg = getActivePackage();
     const cleanName = state.recipientName.trim();
     const cleanSender = state.senderName.trim();
-    const cleanPhone = state.phone.trim();
     const cleanWish = state.wish.trim();
     const adminPhone = (CONFIG.phone || "").trim();
     const tgHandle = getActiveTelegramHandle();
@@ -306,31 +317,31 @@ const CONFIG = {
     const lines = [
       `NEW YEAR 2027 · SPECIAL EDITION`,
       `${CONFIG.brandName} (${CONFIG.established})`,
-      `${scenario.docTitle} — ${scenario.docSubtitle}`,
+      `${CONFIG.docTitle} — ${CONFIG.docSubtitle}`,
       "────────────────────────",
       `КОМУ: ${cleanName || "—"}`,
       `ПАКЕТ: ${pkg.title}`,
-      `СУМА / НОМІНАЛ: ${pkg.price}`,
-      `ВІД КОГО: ${cleanSender || "—"}`,
-      `ДАТА ВИДАЧІ: ${state.issueDate}   ${state.serial}`,
-      `ФОРМАТ: ${scenario.label}`,
-      `ДОСТАВКА: ${formatDeliverySummary()}`,
-      `ТЕЛЕФОН: ${cleanPhone || "не вказано"}`
+      `СУМА / НОМІНАЛ: ${pkg.price}`
     ];
 
+    if (cleanSender) {
+      lines.push(`ВІД КОГО: ${cleanSender}`);
+    }
+
     lines.push(
+      `ДАТА ВИДАЧІ: ${state.issueDate}   ${state.serial}`,
       "────────────────────────",
       `З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027`
     );
 
     if (cleanWish) {
-      lines.push(`Побажання: «${cleanWish}»`);
+      lines.push(`ПОБАЖАННЯ: «${cleanWish}»`);
     }
 
     lines.push(
       "",
       `THE DAPPERS BARBERSHOP · ДНІПРО`,
-      `Адреса: ${CONFIG.addressShort}`,
+      `Адреса: ${CONFIG.addressFull}`,
       `Графік: ${CONFIG.schedule}`,
       `Telegram: @${tgHandle} (${tgUrl})`
     );
@@ -343,14 +354,24 @@ const CONFIG = {
     return lines.join("\n");
   }
 
-  function buildSendUrl(message) {
+  // Admin Order Request Text (sent to @Vl_Yosh in testMode; appends channel + contact ONLY for administrator)
+  function buildAdminRequestMessage() {
     const delivery = getActiveDelivery();
-    if (delivery.id === "email") {
-      const to = state.email.trim();
-      const subject = encodeURIComponent(`${CONFIG.brandName} — Подарунковий сертифікат 2027 (${state.serial})`);
-      const body = encodeURIComponent(message);
-      return `mailto:${encodeURIComponent(to)}?subject=${subject}&body=${body}`;
-    }
+    const contactVal = getActiveDeliveryContact();
+    const cleanCert = buildCleanCertificateText();
+
+    const adminBlock = [
+      "",
+      "────────────────────────",
+      "ДАНІ ДОСТАВКИ (ЛИШЕ ДЛЯ АДМІНІСТРАТОРА):",
+      `Спосіб отримання: ${delivery.label}`,
+      `${delivery.contactLabel}: ${contactVal || "не вказано"}`
+    ].join("\n");
+
+    return `${cleanCert}${adminBlock}`;
+  }
+
+  function buildSendUrl(message) {
     return `https://t.me/${CONFIG.contactValue}?text=${encodeURIComponent(message)}`;
   }
 
@@ -412,7 +433,7 @@ const CONFIG = {
     const qrTgSrc = getActiveQrTgSrc();
     const adminPhone = (CONFIG.phone || "").trim();
 
-    if (els.certVcardAddress) els.certVcardAddress.textContent = CONFIG.addressShort;
+    if (els.certVcardAddress) els.certVcardAddress.textContent = CONFIG.addressFull;
     if (els.certVcardMeta) {
       const metaParts = [CONFIG.schedule];
       if (adminPhone) metaParts.push(adminPhone);
@@ -424,11 +445,10 @@ const CONFIG = {
     if (els.certQrTgHandle) els.certQrTgHandle.textContent = `@${tgHandle} ↗`;
     if (els.qrBookingImg) els.qrBookingImg.src = CONFIG.qrBookingSrc;
     if (els.qrTgImg) els.qrTgImg.src = qrTgSrc;
-    if (els.certBottomCaption) els.certBottomCaption.textContent = CONFIG.bottomCaption;
 
     if (els.packCtaText) els.packCtaText.textContent = CONFIG.ctaLabel;
     if (els.ctaHelper) {
-      els.ctaHelper.textContent = "Сертифікат упакується у фірмовий конверт із готовим текстом для відправки";
+      els.ctaHelper.textContent = "Сертифікат упакується у фірмовий конверт із готовою заявкою для адміністратора";
     }
 
     if (els.vcardHoursPill) els.vcardHoursPill.textContent = CONFIG.schedule;
@@ -462,9 +482,6 @@ const CONFIG = {
     if (els.vcardQrTgLink) els.vcardQrTgLink.href = tgUrl;
     if (els.vcardQrTgImg) els.vcardQrTgImg.src = qrTgSrc;
     if (els.vcardQrTgHandle) els.vcardQrTgHandle.textContent = `@${tgHandle} ↗`;
-    if (els.vcardBookingLink) els.vcardBookingLink.href = CONFIG.bookingUrl;
-    if (els.vcardTgLink) els.vcardTgLink.href = tgUrl;
-    if (els.vcardTgBtnLabel) els.vcardTgBtnLabel.textContent = `Telegram · @${tgHandle}`;
 
     if (els.overlayVcardAddress) els.overlayVcardAddress.textContent = CONFIG.addressShort;
     if (els.overlayVcardSchedule) {
@@ -483,24 +500,6 @@ const CONFIG = {
       els.overlayBrandTgLink.href = tgUrl;
       els.overlayBrandTgLink.textContent = `@${tgHandle} ↗`;
     }
-  }
-
-  function renderScenarios() {
-    els.scenarioSwitcher.innerHTML = "";
-    CONFIG.scenarios.forEach((scenario) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "segmented-btn";
-      btn.textContent = scenario.label;
-      btn.dataset.scenarioId = scenario.id;
-      btn.setAttribute("aria-pressed", String(scenario.id === state.scenarioId));
-      btn.addEventListener("click", () => {
-        if (state.scenarioId === scenario.id) return;
-        state.scenarioId = scenario.id;
-        updateUI();
-      });
-      els.scenarioSwitcher.appendChild(btn);
-    });
   }
 
   function renderPackages() {
@@ -589,64 +588,69 @@ const CONFIG = {
   }
 
   function renderDeliveryMethods() {
-    els.deliverySwitcher.innerHTML = "";
+    if (!els.deliverySelect) return;
+    els.deliverySelect.innerHTML = "";
     CONFIG.deliveryMethods.forEach((method) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "segmented-btn";
-      btn.textContent = method.label;
-      btn.dataset.deliveryId = method.id;
-      btn.setAttribute("aria-pressed", String(method.id === state.deliveryId));
-      btn.addEventListener("click", () => {
-        if (state.deliveryId === method.id) return;
-        state.deliveryId = method.id;
-        updateUI();
-      });
-      els.deliverySwitcher.appendChild(btn);
+      const opt = document.createElement("option");
+      opt.value = method.id;
+      opt.textContent = method.label;
+      if (method.id === state.deliveryId) {
+        opt.selected = true;
+      }
+      els.deliverySelect.appendChild(opt);
     });
+    els.deliverySelect.value = state.deliveryId;
+  }
+
+  function syncDeliveryContactField() {
+    const method = getActiveDelivery();
+    if (els.deliveryContactLabel) {
+      els.deliveryContactLabel.textContent = method.contactLabel;
+    }
+    if (els.deliveryContactInput) {
+      els.deliveryContactInput.type = method.inputType || "text";
+      els.deliveryContactInput.placeholder = method.placeholder || "";
+      els.deliveryContactInput.setAttribute("inputmode", method.inputMode || "text");
+      els.deliveryContactInput.setAttribute("autocomplete", method.autocomplete || "off");
+      els.deliveryContactInput.value = state.deliveryContacts[method.id] || "";
+    }
   }
 
   function updateOverlayContent() {
-    const scenario = getActiveScenario();
     const pkg = getActivePackage();
     const delivery = getActiveDelivery();
     const cleanName = state.recipientName.trim();
     const cleanSender = state.senderName.trim();
-    const cleanPhone = state.phone.trim();
     const cleanWish = state.wish.trim();
-    const message = buildMessage();
+    const contactVal = getActiveDeliveryContact();
+    const adminMessage = buildAdminRequestMessage();
 
     els.envCardPackage.textContent = pkg.title;
     els.envCardPrice.textContent = pkg.price;
     els.envCardRecipient.textContent = `Для кого: ${cleanName || "—"}`;
 
-    els.envSummaryScenario.textContent = scenario.shortLabel;
+    if (els.envSummaryScenario) els.envSummaryScenario.textContent = "Заявка адміністратору";
     els.envSumTo.textContent = cleanName || "—";
-    if (els.envSumFrom) els.envSumFrom.textContent = cleanSender || "—";
-    els.envSumPhone.textContent = cleanPhone || "не вказано";
-    els.envSumDelivery.textContent = formatDeliverySummary();
+    if (els.envSumFromRow && els.envSumFrom) {
+      els.envSumFromRow.hidden = !cleanSender;
+      els.envSumFrom.textContent = cleanSender || "—";
+    }
+    if (els.envSumDelivery) els.envSumDelivery.textContent = delivery.label;
+    if (els.envSumContact) els.envSumContact.textContent = contactVal || "не вказано";
     els.envSumPackage.textContent = `${pkg.title} (${pkg.price})`;
     els.envSumWish.textContent = cleanWish || "—";
     if (els.envSumSerial) els.envSumSerial.textContent = `${state.issueDate} · ${state.serial}`;
 
-    els.overlayMessagePreview.textContent = message;
-    els.overlaySendLink.href = buildSendUrl(message);
-    els.overlaySendText.textContent =
-      delivery.id === "email"
-        ? "Відкрити лист в Email"
-        : `Надіслати в Telegram (@${CONFIG.contactValue})`;
+    els.overlayMessagePreview.textContent = adminMessage;
+    els.overlaySendLink.href = buildSendUrl(adminMessage);
+    els.overlaySendText.textContent = `Надіслати заявку в Telegram (@${CONFIG.contactValue})`;
   }
 
   function updateUI() {
-    const scenario = getActiveScenario();
     const pkg = getActivePackage();
     const cleanName = state.recipientName.trim();
     const cleanSender = state.senderName.trim();
     const cleanWish = state.wish.trim();
-
-    els.scenarioSwitcher.querySelectorAll(".segmented-btn").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.scenarioId === state.scenarioId));
-    });
 
     els.packageList.querySelectorAll(".package-card").forEach((card) => {
       card.setAttribute("aria-checked", String(card.dataset.packageId === state.packageId));
@@ -656,18 +660,14 @@ const CONFIG = {
       chip.setAttribute("aria-pressed", String(chip.dataset.preset === cleanWish));
     });
 
-    els.deliverySwitcher.querySelectorAll(".segmented-btn").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.deliveryId === state.deliveryId));
-    });
+    if (els.deliverySelect && els.deliverySelect.value !== state.deliveryId) {
+      els.deliverySelect.value = state.deliveryId;
+    }
 
-    els.emailFieldBlock.hidden = state.deliveryId !== "email";
-
-    if (els.docTitle) els.docTitle.textContent = scenario.docTitle;
-    if (els.docSubtitle) els.docSubtitle.textContent = scenario.docSubtitle;
-    els.scenarioPill.textContent = scenario.badge;
+    if (els.docTitle) els.docTitle.textContent = CONFIG.docTitle;
+    if (els.docSubtitle) els.docSubtitle.textContent = CONFIG.docSubtitle;
     els.packageName.textContent = pkg.title;
     els.packagePrice.textContent = pkg.price;
-    if (els.deliveryValue) els.deliveryValue.textContent = formatDeliverySummary();
     if (els.issueDate) els.issueDate.textContent = state.issueDate;
     if (els.serial) els.serial.textContent = state.serial;
 
@@ -679,11 +679,13 @@ const CONFIG = {
       els.recipientValue.classList.add("is-empty");
     }
 
-    if (els.senderValue) {
+    if (els.senderRow && els.senderValue) {
       if (cleanSender) {
+        els.senderRow.hidden = false;
         els.senderValue.textContent = cleanSender;
         els.senderValue.classList.remove("is-empty");
       } else {
+        els.senderRow.hidden = true;
         els.senderValue.textContent = "—";
         els.senderValue.classList.add("is-empty");
       }
@@ -761,10 +763,9 @@ const CONFIG = {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const scenario = getActiveScenario();
     const pkg = getActivePackage();
     const cleanName = state.recipientName.trim() || "—";
-    const cleanSender = state.senderName.trim() || "—";
+    const cleanSender = state.senderName.trim();
     const cleanWish = state.wish.trim();
     const adminPhone = (CONFIG.phone || "").trim();
     const tgHandle = getActiveTelegramHandle();
@@ -844,36 +845,38 @@ const CONFIG = {
       cursorY = drewLogo.y + drewLogo.h + 64;
     }
 
-    // Title & Subtitle (IMG_2886)
+    // Title & Subtitle (fix_ref_02 / ref_05 brandbook palette)
     ctx.fillStyle = "#C89D54";
-    ctx.font = "700 50px Georgia, serif";
-    ctx.fillText(scenario.docTitle, W / 2, cursorY);
+    ctx.font = "700 54px 'Cormorant Garamond', Georgia, serif";
+    ctx.fillText(CONFIG.docTitle, W / 2, cursorY);
 
-    ctx.fillStyle = "#D2D6DF";
-    ctx.font = "600 24px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-    ctx.fillText(scenario.docSubtitle, W / 2, cursorY + 44);
+    ctx.fillStyle = "#D4CBB9";
+    ctx.font = "600 24px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    ctx.fillText(CONFIG.docSubtitle, W / 2, cursorY + 44);
 
-    // Structured fields (IMG_2886)
+    // Clean Certificate Fields ONLY (ZERO delivery channel or buyer contact info!)
     const rows = [
       ["КОМУ:", cleanName],
       ["ПАКЕТ:", pkg.title],
-      ["СУМА / НОМІНАЛ:", pkg.price],
-      ["ВІД КОГО:", cleanSender],
-      ["ДАТА ВИДАЧІ:", `${state.issueDate}   ·   ${state.serial}`]
+      ["СУМА / НОМІНАЛ:", pkg.price]
     ];
+    if (cleanSender) {
+      rows.push(["ВІД КОГО:", cleanSender]);
+    }
+    rows.push(["ДАТА ВИДАЧІ:", `${state.issueDate}   ·   ${state.serial}`]);
 
     let rowY = cursorY + 126;
     const leftX = 126;
     const rightX = W - 126;
     rows.forEach(([label, val]) => {
       ctx.textAlign = "left";
-      ctx.fillStyle = "#9AA0A6";
-      ctx.font = "600 23px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillStyle = "#B5AEA0";
+      ctx.font = "600 23px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText(label, leftX, rowY);
 
       ctx.textAlign = "right";
-      ctx.fillStyle = label.includes("СУМА") ? "#C89D54" : "#F4F5F7";
-      ctx.font = "700 28px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillStyle = label.includes("СУМА") ? "#C89D54" : "#E8E2D5";
+      ctx.font = "700 28px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText(val, rightX, rowY);
 
       ctx.strokeStyle = "rgba(139, 109, 54, 0.44)";
@@ -882,31 +885,31 @@ const CONFIG = {
       ctx.moveTo(leftX, rowY + 18);
       ctx.lineTo(rightX, rowY + 18);
       ctx.stroke();
-      rowY += 76;
+      rowY += 78;
     });
 
-    // Holiday Plaque (IMG_2886)
-    const plaqueY = rowY + 18;
+    // Holiday Plaque & Wish (fix_ref_02 / ref_05)
+    const plaqueY = rowY + 24;
     ctx.fillStyle = "rgba(13, 27, 19, 0.74)";
-    ctx.fillRect(126, plaqueY, W - 252, 118);
+    ctx.fillRect(126, plaqueY, W - 252, 122);
     ctx.strokeStyle = "rgba(200, 157, 84, 0.68)";
     ctx.lineWidth = 2;
-    ctx.strokeRect(126, plaqueY, W - 252, 118);
+    ctx.strokeRect(126, plaqueY, W - 252, 122);
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#C89D54";
-    ctx.font = "700 20px -apple-system, sans-serif";
-    ctx.fillText("З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027", W / 2, plaqueY + 40);
+    ctx.font = "700 20px 'Manrope', -apple-system, sans-serif";
+    ctx.fillText("З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027", W / 2, plaqueY + 42);
 
-    ctx.fillStyle = "#EAD09B";
-    ctx.font = "italic 27px Georgia, serif";
+    ctx.fillStyle = "#E2C17A";
+    ctx.font = "italic 29px 'Cormorant Garamond', Georgia, serif";
     const wishLines = wrapCanvasText(ctx, cleanWish ? `«${cleanWish}»` : "«З найкращими побажаннями»", W - 320);
     wishLines.slice(0, 2).forEach((line, i) => {
-      ctx.fillText(line, W / 2, plaqueY + 80 + i * 30);
+      ctx.fillText(line, W / 2, plaqueY + 84 + i * 30);
     });
 
-    // Bottom Contact Block + Scannable Branded QR Codes (proportional square QRs!)
-    const qrY = plaqueY + 148;
+    // Bottom Barbershop Contact Block + Scannable Branded QR Codes (proportional square QRs!)
+    const qrY = plaqueY + 156;
     const qrSize = 148;
     if (els.qrBookingImg && els.qrBookingImg.complete && els.qrBookingImg.naturalWidth > 0) {
       drawContained(ctx, els.qrBookingImg, 134, qrY, qrSize, qrSize);
@@ -914,8 +917,8 @@ const CONFIG = {
       ctx.lineWidth = 2;
       ctx.strokeRect(134, qrY, qrSize, qrSize);
       ctx.textAlign = "center";
-      ctx.fillStyle = "#E8CA90";
-      ctx.font = "600 17px -apple-system, sans-serif";
+      ctx.fillStyle = "#E2C17A";
+      ctx.font = "600 17px 'Manrope', -apple-system, sans-serif";
       ctx.fillText("Онлайн-запис", 134 + qrSize / 2, qrY + qrSize + 24);
     }
 
@@ -926,29 +929,29 @@ const CONFIG = {
       ctx.lineWidth = 2;
       ctx.strokeRect(rightQrX, qrY, qrSize, qrSize);
       ctx.textAlign = "center";
-      ctx.fillStyle = "#E8CA90";
-      ctx.font = "600 17px -apple-system, sans-serif";
+      ctx.fillStyle = "#E2C17A";
+      ctx.font = "600 17px 'Manrope', -apple-system, sans-serif";
       ctx.fillText(`@${tgHandle}`, rightQrX + qrSize / 2, qrY + qrSize + 24);
     }
 
-    // Center Contact Info between QRs
+    // Center Barbershop Contact Info between QRs
     ctx.textAlign = "center";
     ctx.fillStyle = "#C89D54";
-    ctx.font = "700 22px -apple-system, sans-serif";
+    ctx.font = "700 22px 'Manrope', -apple-system, sans-serif";
     ctx.fillText("THE DAPPERS BARBERSHOP · ДНІПРО", W / 2, qrY + 34);
 
-    ctx.fillStyle = "#F4F5F7";
-    ctx.font = "500 20px -apple-system, sans-serif";
+    ctx.fillStyle = "#E8E2D5";
+    ctx.font = "500 20px 'Manrope', -apple-system, sans-serif";
     ctx.fillText(CONFIG.addressShort, W / 2, qrY + 70);
 
     const scheduleParts = [CONFIG.schedule];
     if (adminPhone) scheduleParts.push(adminPhone);
-    ctx.fillStyle = "#9AA0A6";
-    ctx.font = "500 19px -apple-system, sans-serif";
+    ctx.fillStyle = "#B5AEA0";
+    ctx.font = "500 19px 'Manrope', -apple-system, sans-serif";
     ctx.fillText(scheduleParts.join(" · "), W / 2, qrY + 104);
 
-    ctx.fillStyle = "#E8CA90";
-    ctx.font = "600 20px -apple-system, sans-serif";
+    ctx.fillStyle = "#E2C17A";
+    ctx.font = "600 20px 'Manrope', -apple-system, sans-serif";
     ctx.fillText(`${CONFIG.bookingUrl.replace(/^https?:\/\//, "")}  ·  @${tgHandle}`, W / 2, qrY + 140);
 
     try {
@@ -995,24 +998,35 @@ const CONFIG = {
     }, 280);
   }
 
-  function copyMessageText() {
-    const text = buildMessage();
+  function copyTextToClipboard(text, labelEl, defaultText) {
     const markCopied = () => {
-      els.overlayCopyText.textContent = "Текст скопійовано ✓";
+      if (labelEl) labelEl.textContent = "Текст скопійовано ✓";
       if (copyResetTimer) clearTimeout(copyResetTimer);
       copyResetTimer = setTimeout(() => {
-        els.overlayCopyText.textContent = "Скопіювати текст";
+        if (labelEl) labelEl.textContent = defaultText;
       }, 2200);
     };
 
     if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
+      navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied, labelEl));
     } else {
-      fallbackCopy(text, markCopied);
+      fallbackCopy(text, markCopied, labelEl);
     }
   }
 
-  function fallbackCopy(text, onSuccess) {
+  function copyMessageText() {
+    copyTextToClipboard(buildAdminRequestMessage(), els.overlayCopyText, "Скопіювати текст");
+  }
+
+  function copyCleanCertificateText() {
+    copyTextToClipboard(
+      buildCleanCertificateText(),
+      els.overlayCopyCleanText,
+      "Скопіювати чистий сертифікат для клієнта"
+    );
+  }
+
+  function fallbackCopy(text, onSuccess, labelEl) {
     const area = document.createElement("textarea");
     area.value = text;
     area.setAttribute("readonly", "");
@@ -1024,7 +1038,7 @@ const CONFIG = {
       document.execCommand("copy");
       onSuccess();
     } catch (_) {
-      els.overlayCopyText.textContent = "Виділіть текст вище вручну";
+      if (labelEl) labelEl.textContent = "Виділіть текст вище вручну";
     }
     document.body.removeChild(area);
   }
@@ -1049,25 +1063,31 @@ const CONFIG = {
       });
     }
 
-    els.phoneInput.addEventListener("input", (event) => {
-      state.phone = event.target.value;
-      updateUI();
-    });
-
     els.wishInput.addEventListener("input", (event) => {
       state.wish = event.target.value;
       updateUI();
     });
 
-    els.emailInput.addEventListener("input", (event) => {
-      state.email = event.target.value;
-      updateUI();
-    });
+    if (els.deliverySelect) {
+      els.deliverySelect.addEventListener("change", (event) => {
+        state.deliveryId = event.target.value;
+        syncDeliveryContactField();
+        updateUI();
+      });
+    }
+
+    if (els.deliveryContactInput) {
+      els.deliveryContactInput.addEventListener("input", (event) => {
+        state.deliveryContacts[state.deliveryId] = event.target.value;
+        updateOverlayContent();
+      });
+    }
 
     if (els.quickPrintBtn) els.quickPrintBtn.addEventListener("click", printCertificateLayout);
     if (els.quickPngBtn) els.quickPngBtn.addEventListener("click", exportCertificatePng);
     if (els.overlayPrintBtn) els.overlayPrintBtn.addEventListener("click", printCertificateLayout);
     if (els.overlayPngBtn) els.overlayPngBtn.addEventListener("click", exportCertificatePng);
+    if (els.overlayCopyCleanBtn) els.overlayCopyCleanBtn.addEventListener("click", copyCleanCertificateText);
 
     els.packCta.addEventListener("click", openEnvelopeOverlay);
     els.overlayClose.addEventListener("click", closeEnvelopeOverlay);
@@ -1361,10 +1381,10 @@ const CONFIG = {
 
   setupLogoFallback();
   renderStaticFromConfig();
-  renderScenarios();
   renderPackages();
   renderWishPresets();
   renderDeliveryMethods();
+  syncDeliveryContactField();
   els.wishInput.value = state.wish;
   bindEvents();
   initAdminMode();
