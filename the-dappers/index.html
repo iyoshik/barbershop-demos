@@ -8,8 +8,8 @@
   <meta name="description" content="Новорічний спецпроєкт 2027 барбершопу THE DAPPERS у Дніпрі (ЖК MOZART): подарункові сертифікати та міні-візитка.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=2027-21">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@500;600;700&family=Marck+Script&display=swap">
+  <link rel="stylesheet" href="styles.css?v=2027-22">
 </head>
 <body>
   <div class="page">
@@ -268,31 +268,33 @@
                 <p id="cert-doc-subtitle" class="cert-doc-subtitle">НА ПОСЛУГИ БАРБЕРШОПУ</p>
               </div>
 
-              <!-- Clean Printable Certificate Fields (certificate_poster_4qr_2027.jpg: ONLY КОМУ, ПОСЛУГА, БОНУС, ВІД КОГО) -->
-              <div class="cert-structured-grid">
-                <dl class="cert-fields">
-                  <div class="cert-field-row">
-                    <dt>Кому:</dt>
-                    <dd id="cert-recipient-value" class="is-empty">—</dd>
-                  </div>
-                  <div class="cert-field-row">
-                    <dt>Послуга:</dt>
-                    <dd id="cert-package-name" class="is-gold">Стрижка комплексна</dd>
-                  </div>
-                  <div class="cert-field-row">
-                    <dt>Бонус:</dt>
-                    <dd id="cert-bonus-value">Гоління</dd>
-                  </div>
-                  <div class="cert-field-row" id="cert-sender-row">
-                    <dt>Від кого:</dt>
-                    <dd id="cert-sender-value" class="is-empty">—</dd>
-                  </div>
-                </dl>
-              </div>
+              <!-- Clean Centered Calligraphic Certificate Fields (NO brackets, NO lines, NO date/serial/price) -->
+              <dl class="cert-fields-centered">
+                <div class="cert-field-stack">
+                  <dt class="cert-field-cap">КОМУ</dt>
+                  <dd id="cert-recipient-value" class="cert-field-script is-empty">—</dd>
+                </div>
+                <div class="cert-field-stack">
+                  <dt class="cert-field-cap">ПОСЛУГА</dt>
+                  <dd id="cert-package-name" class="cert-field-script">Стрижка комплексна</dd>
+                </div>
+                <div class="cert-field-stack">
+                  <dt class="cert-field-cap">БОНУС</dt>
+                  <dd id="cert-bonus-value" class="cert-field-script">Гоління</dd>
+                </div>
+                <div class="cert-field-stack" id="cert-sender-row">
+                  <dt class="cert-field-cap">ВІД КОГО</dt>
+                  <dd id="cert-sender-value" class="cert-field-script is-empty">—</dd>
+                </div>
+              </dl>
 
-              <!-- Holiday Plaque & Wish -->
-              <div class="cert-wish-plaque">
-                <span class="cert-wish-plaque-tag">З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027</span>
+              <!-- Ornamental Holiday Plaque + Italic Wish Directly Underneath -->
+              <div class="cert-holiday-block">
+                <div class="cert-ornamental-plaque">
+                  <span class="cert-plaque-flourish" aria-hidden="true">&#10022;</span>
+                  <span class="cert-wish-plaque-tag">З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027</span>
+                  <span class="cert-plaque-flourish" aria-hidden="true">&#10022;</span>
+                </div>
                 <p id="cert-wish-preview" class="cert-wish-preview">«Щоб у 2027-му рівними були не лише канти, а й справи!»</p>
               </div>
 
@@ -754,6 +756,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2027-21"></script>
+  <script src="app.js?v=2027-22"></script>
 </body>
 </html>

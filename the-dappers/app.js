@@ -1407,59 +1407,58 @@ const CONFIG = {
     ctx.font = "600 24px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
     ctx.fillText(CONFIG.docSubtitle, W / 2, cursorY + 44);
 
-    // Clean Certificate Fields ONLY (exact certificate_poster_4qr_2027.jpg: КОМУ, ПОСЛУГА, БОНУС, ВІД КОГО — ZERO date, serial, price or client contacts!)
-    const rows = [
-      ["КОМУ:", cleanName],
-      ["ПОСЛУГА:", pkg.title],
-      ["БОНУС:", state.bonus],
-      ["ВІД КОГО:", cleanSender || "—"]
+    // Clean Centered Vertical Calligraphic Fields (NO brackets, NO horizontal lines, NO date/serial/price!)
+    const stacks = [
+      ["КОМУ", cleanName],
+      ["ПОСЛУГА", pkg.title],
+      ["БОНУС", state.bonus],
+      ["ВІД КОГО", cleanSender || "—"]
     ];
 
-    let rowY = cursorY + 126;
-    const leftX = 126;
-    const rightX = W - 126;
-    rows.forEach(([label, val]) => {
-      ctx.textAlign = "left";
-      ctx.fillStyle = "#B5AEA0";
-      ctx.font = "600 24px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-      ctx.fillText(label, leftX, rowY);
+    let stackY = cursorY + 102;
+    ctx.textAlign = "center";
+    stacks.forEach(([cap, val]) => {
+      ctx.fillStyle = "#C89D54";
+      ctx.font = "700 18px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText(cap, W / 2, stackY);
 
-      ctx.textAlign = "right";
-      ctx.fillStyle = label.includes("ПОСЛУГА") ? "#C89D54" : "#E8E2D5";
-      ctx.font = "700 28px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-      ctx.fillText(val, rightX, rowY);
+      const scriptSize = String(val).length > 24 ? 36 : 44;
+      ctx.fillStyle = val === "—" ? "rgba(230, 199, 138, 0.56)" : "#E6C78A";
+      ctx.font = `400 ${scriptSize}px 'Marck Script', 'Cormorant Garamond', Georgia, serif`;
+      ctx.fillText(val, W / 2, stackY + 42);
 
-      ctx.strokeStyle = "rgba(139, 109, 54, 0.48)";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(leftX, rowY + 18);
-      ctx.lineTo(rightX, rowY + 18);
-      ctx.stroke();
-      rowY += 78;
+      stackY += 86;
     });
 
-    // Holiday Plaque & Wish
-    const plaqueY = rowY + 18;
+    // Ornamental Double-Bordered Holiday Plaque
+    const plaqueY = stackY - 4;
+    const plaqueW = W - 260;
+    const plaqueX = (W - plaqueW) / 2;
+    const plaqueH = 54;
     ctx.fillStyle = "rgba(13, 27, 19, 0.74)";
-    ctx.fillRect(126, plaqueY, W - 252, 118);
-    ctx.strokeStyle = "rgba(200, 157, 84, 0.68)";
+    ctx.fillRect(plaqueX, plaqueY, plaqueW, plaqueH);
+    ctx.strokeStyle = "rgba(200, 157, 84, 0.72)";
     ctx.lineWidth = 2;
-    ctx.strokeRect(126, plaqueY, W - 252, 118);
+    ctx.strokeRect(plaqueX, plaqueY, plaqueW, plaqueH);
+    ctx.strokeStyle = "rgba(139, 109, 54, 0.42)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(plaqueX + 6, plaqueY + 6, plaqueW - 12, plaqueH - 12);
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#C89D54";
     ctx.font = "700 20px 'Manrope', -apple-system, sans-serif";
-    ctx.fillText("З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027", W / 2, plaqueY + 38);
+    ctx.fillText("✦   З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027   ✦", W / 2, plaqueY + 34);
 
-    ctx.fillStyle = "#E2C17A";
-    ctx.font = "italic 28px 'Cormorant Garamond', Georgia, serif";
-    const wishLines = wrapCanvasText(ctx, cleanWish ? `«${cleanWish}»` : `«${CONFIG.wishPresets[0]}»`, W - 320);
+    // Italic Wish Directly Underneath the Plaque
+    ctx.fillStyle = "#E6C78A";
+    ctx.font = "italic 27px 'Cormorant Garamond', Georgia, serif";
+    const wishLines = wrapCanvasText(ctx, cleanWish ? `«${cleanWish}»` : `«${CONFIG.wishPresets[0]}»`, W - 280);
     wishLines.slice(0, 2).forEach((line, i) => {
-      ctx.fillText(line, W / 2, plaqueY + 78 + i * 30);
+      ctx.fillText(line, W / 2, plaqueY + plaqueH + 40 + i * 32);
     });
 
-    // 4 Proportional Branded QR Codes Row ABOVE Barbershop Contacts (exact certificate_poster_4qr_2027.jpg order!)
-    const qrY = plaqueY + 148;
+    // 4 Proportional Branded QR Codes Row ABOVE Barbershop Contacts
+    const qrY = plaqueY + plaqueH + 114;
     const qrSize = 136;
     const qrGap = 44;
     const totalQrW = qrSize * 4 + qrGap * 3;
@@ -2037,10 +2036,28 @@ const CONFIG = {
     if (parallaxNodes.length === 0 || typeof window === "undefined" || typeof window.addEventListener !== "function") return;
 
     let scheduled = false;
+    let lastScrollY = (window.scrollY || window.pageYOffset) || 0;
+    let bpResetTimer = null;
+
     function updateParallax() {
       scheduled = false;
       if (motionQuery && motionQuery.matches) return;
       if (typeof diorama.getBoundingClientRect !== "function") return;
+      const curY = (window.scrollY || window.pageYOffset) || 0;
+      const dy = curY - lastScrollY;
+      lastScrollY = curY;
+
+      if (barberPole && barberPole.style && typeof barberPole.style.setProperty === "function" && dy !== 0) {
+        const tilt = Math.max(-7.5, Math.min(7.5, dy * 0.14));
+        barberPole.style.setProperty("--bp-scroll-deg", `${tilt.toFixed(2)}deg`);
+        if (bpResetTimer) clearTimeout(bpResetTimer);
+        bpResetTimer = setTimeout(() => {
+          if (barberPole.style && typeof barberPole.style.setProperty === "function") {
+            barberPole.style.setProperty("--bp-scroll-deg", "0deg");
+          }
+        }, 220);
+      }
+
       const rect = diorama.getBoundingClientRect();
       const viewH = window.innerHeight || 667;
       // Normalized progress [-1 .. 1] around center of viewport
