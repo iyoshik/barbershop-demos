@@ -262,12 +262,14 @@ textarea {
 .cert-corner-pine--bl {
   bottom: 8px;
   left: 8px;
+  opacity: 0.36;
   transform: scaleY(-1);
 }
 
 .cert-corner-pine--br {
   bottom: 8px;
   right: 8px;
+  opacity: 0.36;
   transform: scaleY(-1);
 }
 
@@ -608,7 +610,7 @@ textarea {
   position: relative;
   z-index: 4;
   height: auto;
-  padding: 196px 18px 22px;
+  padding: 196px 18px 26px;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -3080,7 +3082,7 @@ textarea {
   }
 
   .cert-inner {
-    padding: 168px 14px 18px;
+    padding: 168px 14px 24px;
   }
 
   .cert-logo-img {
