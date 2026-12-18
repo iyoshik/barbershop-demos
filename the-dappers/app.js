@@ -39,20 +39,20 @@ const CONFIG = {
     {
       id: "haircut-complex",
       title: "Стрижка комплексна",
-      price: "800–1 100 грн",
+      price: "1 100 грн",
       desc: "Ножиці, машинка та фінальне укладання."
     },
     {
       id: "haircut-beard",
-      title: "Стрижка + борода / гоління",
-      price: "от 1 100 грн",
-      desc: "Комплекс стрижки з оформленням бороди або голінням із гарячими рушниками."
+      title: "Стрижка + борода",
+      price: "1 500 грн",
+      desc: "Комплекс стрижки з оформленням бороди та гарячими рушниками."
     },
     {
-      id: "care-camouflage",
-      title: "Уход / камуфляж / образ",
-      price: "от 600 грн",
-      desc: "Камуфляж бороди або волосся, догляд чи підбір образу."
+      id: "father-son",
+      title: "Батько і син (комплекс)",
+      price: "1 600 грн",
+      desc: "Стрижка для тата та сина від одного майстра з фірмовим укладанням."
     }
   ],
   bonuses: [
@@ -61,9 +61,10 @@ const CONFIG = {
     "Маска-скраб для шкіри голови"
   ],
   wishPresets: [
-    "З Новим роком 2027!",
-    "Для бездоганного стилю у новому році",
-    "З найкращими побажаннями"
+    "Щоб у 2027-му рівними були не лише канти, а й справи!",
+    "Новий рік — нова стрижка, старий добрий ти. Зі святом!",
+    "Нехай гострішими за наші ножиці будуть лише твої жарти!",
+    "Борода в порядку, голова свіжа — можна й у 2027-й заходити!"
   ],
   deliveryMethods: [
     {
@@ -1973,6 +1974,78 @@ const CONFIG = {
     }
   }
 
+  // Interactive Multi-Layer Footer Diorama: scroll micro-parallax + touch/click barber pole & envelope
+  function initFooterDioramaInteractions() {
+    const diorama = document.getElementById("footer-diorama");
+    if (!diorama) return;
+
+    const barberPole = document.getElementById("diorama-barber-pole");
+    const envBtn = document.getElementById("diorama-envelope");
+
+    if (barberPole) {
+      let nudgeTimer = null;
+      barberPole.addEventListener("click", () => {
+        barberPole.classList.remove("is-nudged");
+        void barberPole.offsetWidth;
+        barberPole.classList.add("is-nudged");
+        if (nudgeTimer) clearTimeout(nudgeTimer);
+        nudgeTimer = setTimeout(() => {
+          barberPole.classList.remove("is-nudged");
+        }, 1550);
+      });
+    }
+
+    if (envBtn) {
+      envBtn.addEventListener("click", () => {
+        envBtn.classList.toggle("is-lifted");
+      });
+    }
+
+    const motionQuery =
+      typeof window !== "undefined" && typeof window.matchMedia === "function"
+        ? window.matchMedia("(prefers-reduced-motion: reduce)")
+        : null;
+    if (motionQuery && motionQuery.matches) return;
+
+    const parallaxNodes = diorama.querySelectorAll ? Array.from(diorama.querySelectorAll("[data-parallax]")) : [];
+    if (parallaxNodes.length === 0 || typeof window === "undefined" || typeof window.addEventListener !== "function") return;
+
+    let scheduled = false;
+    function updateParallax() {
+      scheduled = false;
+      if (motionQuery && motionQuery.matches) return;
+      if (typeof diorama.getBoundingClientRect !== "function") return;
+      const rect = diorama.getBoundingClientRect();
+      const viewH = window.innerHeight || 667;
+      // Normalized progress [-1 .. 1] around center of viewport
+      const centerDist = ((rect.top + rect.height / 2) - viewH / 2) / viewH;
+      const clamped = Math.max(-1, Math.min(1, centerDist));
+
+      parallaxNodes.forEach((node) => {
+        const factor = parseFloat(node.dataset && node.dataset.parallax ? node.dataset.parallax : "0") || 0;
+        const shiftY = Math.max(-16, Math.min(16, clamped * factor * 48));
+        if (node.style) {
+          if (node.id === "diorama-envelope") {
+            const lifted = node.classList && node.classList.contains("is-lifted");
+            node.style.transform = `rotate(${lifted ? 2 : 4}deg) translate3d(0, ${(shiftY + (lifted ? -4 : 0)).toFixed(1)}px, 0)`;
+          } else {
+            node.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0)`;
+          }
+        }
+      });
+    }
+
+    function onScrollParallax() {
+      if (!scheduled && typeof requestAnimationFrame === "function") {
+        scheduled = true;
+        requestAnimationFrame(updateParallax);
+      }
+    }
+
+    window.addEventListener("scroll", onScrollParallax, { passive: true });
+    onScrollParallax();
+  }
+
   setupLogoFallback();
   renderStaticFromConfig();
   renderPackages();
@@ -1987,4 +2060,5 @@ const CONFIG = {
   updateUI();
   hydrateGarlandRigs();
   initIndependentScrollPhysics();
+  initFooterDioramaInteractions();
 })();
