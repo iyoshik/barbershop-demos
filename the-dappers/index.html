@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@500;600;700&family=Marck+Script&display=swap">
-  <link rel="stylesheet" href="styles.css?v=2027-23">
+  <link rel="stylesheet" href="styles.css?v=2027-24">
 </head>
 <body>
   <div class="page">
@@ -240,106 +240,8 @@
             <img class="garland-rope-img" src="assets/decor/rope_pine_arch.png" alt="" width="912" height="396" decoding="async">
           </div>
 
-          <article id="printable-certificate" class="framed-block cert-card" aria-live="polite">
-            <!-- Classic mid-edge diamond frame ornaments matching certificate_clean_final_2027.jpg -->
-            <span class="cert-edge-diamond cert-edge-diamond--bottom" aria-hidden="true"></span>
-            <span class="cert-edge-diamond cert-edge-diamond--left" aria-hidden="true"></span>
-            <span class="cert-edge-diamond cert-edge-diamond--right" aria-hidden="true"></span>
-
-            <!-- Volumetric green pine sprigs tucked cleanly inside bottom corners -->
-            <img class="cert-bottom-pine cert-bottom-pine--bl" src="assets/decor/pine_sprig_l.png" alt="" width="199" height="84" aria-hidden="true" decoding="async">
-            <img class="cert-bottom-pine cert-bottom-pine--br" src="assets/decor/pine_sprig_r.png" alt="" width="200" height="95" aria-hidden="true" decoding="async">
-
-            <div class="cert-inner">
-              <!-- Classic Poster Brand Emblem -->
-              <div class="cert-header-centered">
-                <div class="cert-brand">
-                  <img
-                    id="cert-logo-img"
-                    class="cert-logo-img"
-                    src="assets/decor/emblem_the_dappers_2027.png"
-                    width="640"
-                    height="483"
-                    alt="THE DAPPERS — New Year 2027 Special Edition Barbershop"
-                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='assets/logo_the_dappers_transparent.png';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.classList.add('is-screen-blend');this.src='assets/logo_the_dappers.jpg';}else{this.hidden=true;var fb=document.getElementById('cert-logo-fallback');if(fb)fb.hidden=false;}"
-                  >
-                  <div id="cert-logo-fallback" class="cert-logo-fallback" hidden>
-                    <span class="cert-logo-name">THE DAPPERS</span>
-                    <span class="cert-logo-sep" aria-hidden="true">•</span>
-                    <span class="cert-logo-est">EST. 2025</span>
-                  </div>
-                </div>
-                <h2 id="cert-doc-title" class="cert-doc-title">ПОДАРУНКОВИЙ СЕРТИФІКАТ</h2>
-                <p id="cert-doc-subtitle" class="cert-doc-subtitle">НА ПОСЛУГИ БАРБЕРШОПУ</p>
-              </div>
-
-              <!-- Clean Centered Calligraphic Certificate Fields (NO brackets, NO lines, NO date/serial/price) -->
-              <dl class="cert-fields-centered">
-                <div class="cert-field-stack">
-                  <dt class="cert-field-cap">КОМУ</dt>
-                  <dd id="cert-recipient-value" class="cert-field-script is-empty">—</dd>
-                </div>
-                <div class="cert-field-stack">
-                  <dt class="cert-field-cap">ПОСЛУГА</dt>
-                  <dd id="cert-package-name" class="cert-field-script">Стрижка комплексна</dd>
-                </div>
-                <div class="cert-field-stack">
-                  <dt class="cert-field-cap">БОНУС</dt>
-                  <dd id="cert-bonus-value" class="cert-field-script">Гоління</dd>
-                </div>
-                <div class="cert-field-stack" id="cert-sender-row">
-                  <dt class="cert-field-cap">ВІД КОГО</dt>
-                  <dd id="cert-sender-value" class="cert-field-script is-empty">—</dd>
-                </div>
-              </dl>
-
-              <!-- Ornamental Holiday Plaque + Italic Wish Directly Underneath -->
-              <div class="cert-holiday-block">
-                <div class="cert-ornamental-plaque">
-                  <span class="cert-plaque-flourish" aria-hidden="true">&#10022;</span>
-                  <span class="cert-wish-plaque-tag">З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027</span>
-                  <span class="cert-plaque-flourish" aria-hidden="true">&#10022;</span>
-                </div>
-                <p id="cert-wish-preview" class="cert-wish-preview">«Щоб у 2027-му рівними були не лише канти, а й справи!»</p>
-                <svg class="cert-wish-ornament" viewBox="0 0 120 26" width="120" height="26" fill="none" aria-hidden="true">
-                  <path d="M8 7H48M72 7H112" stroke="#C89D54" stroke-opacity="0.58" stroke-width="0.9" stroke-linecap="round"/>
-                  <path d="M48 7L53 4.5L56 7L53 9.5Z" fill="#C89D54" fill-opacity="0.72"/>
-                  <path d="M72 7L67 4.5L64 7L67 9.5Z" fill="#C89D54" fill-opacity="0.72"/>
-                  <line x1="60" y1="7" x2="60" y2="12" stroke="#C89D54" stroke-width="1"/>
-                  <rect x="58" y="11" width="4" height="2.4" rx="0.6" fill="#C89D54"/>
-                  <circle cx="60" cy="18.5" r="5" fill="#14161B" stroke="#C89D54" stroke-width="1.15"/>
-                  <circle cx="58.4" cy="16.8" r="1.2" fill="#E6C78A" fill-opacity="0.7"/>
-                </svg>
-              </div>
-
-              <!-- 4 Compact Golden QR Codes Row + Barbershop Contacts (certificate_clean_final_2027.jpg) -->
-              <div class="cert-mini-vcard">
-                <div class="cert-qr-row-4">
-                  <a id="cert-qr-booking-link" class="qr-card qr-card--compact" href="https://dappers.altegio.me" target="_blank" rel="noopener noreferrer">
-                    <img id="qr-booking-img" class="qr-img" src="assets/decor/qr_booking.png" alt="QR Сайт" width="240" height="240" decoding="async">
-                    <span class="qr-caption">Сайт</span>
-                  </a>
-                  <a id="cert-qr-tg-link" class="qr-card qr-card--compact" href="https://t.me/Vl_Yosh" target="_blank" rel="noopener noreferrer">
-                    <img id="qr-tg-img" class="qr-img" src="assets/decor/qr_tg_test.png" alt="QR Telegram" width="240" height="240" decoding="async">
-                    <span class="qr-caption">Telegram</span>
-                  </a>
-                  <a id="cert-qr-ig-link" class="qr-card qr-card--compact" href="https://instagram.com/the_dappers" target="_blank" rel="noopener noreferrer">
-                    <img id="qr-ig-img" class="qr-img" src="assets/decor/qr_instagram.png" alt="QR Instagram" width="240" height="240" decoding="async">
-                    <span class="qr-caption">Instagram</span>
-                  </a>
-                  <a id="cert-qr-yt-link" class="qr-card qr-card--compact" href="https://youtube.com/@the_dappers" target="_blank" rel="noopener noreferrer">
-                    <img id="qr-yt-img" class="qr-img" src="assets/decor/qr_youtube.png" alt="QR YouTube" width="240" height="240" decoding="async">
-                    <span class="qr-caption">YouTube</span>
-                  </a>
-                </div>
-                <div class="cert-mini-vcard-head">THE DAPPERS BARBERSHOP • ДНІПРО</div>
-                <div class="cert-mini-vcard-lines">
-                  <span id="cert-vcard-address">вул. Короленка, 2К, ЖК «MOZART», 2-й поверх</span>
-                  <span id="cert-vcard-meta">Пн–Нд 10:00–21:00 • dappers.altegio.me</span>
-                </div>
-              </div>
-            </div>
-          </article>
+          <!-- Single code-rendered certificate template (renderCertificateCard in app.js) -->
+          <article id="printable-certificate" class="cert-card" aria-live="polite"></article>
         </div>
 
         <!-- Review Confirmation Actions: Confirm -> Envelope Ceremony OR Return to Edit -->
@@ -770,6 +672,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2027-23"></script>
+  <script src="app.js?v=2027-24"></script>
 </body>
 </html>

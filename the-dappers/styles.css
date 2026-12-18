@@ -238,25 +238,36 @@ textarea {
   z-index: 4;
 }
 
-/* Bottom corner green pine sprigs inside certificate (IMG_2886) */
-.cert-bottom-pine {
+/* 4-corner green pine sprigs inside code-rendered certificate */
+.cert-corner-pine {
   position: absolute;
-  bottom: 6px;
   width: 96px;
   height: auto;
   object-fit: contain;
-  opacity: 0.42;
+  opacity: 0.44;
   pointer-events: none;
   z-index: 1;
 }
 
-.cert-bottom-pine--bl {
-  left: 6px;
+.cert-corner-pine--tl {
+  top: 8px;
+  left: 8px;
+}
+
+.cert-corner-pine--tr {
+  top: 8px;
+  right: 8px;
+}
+
+.cert-corner-pine--bl {
+  bottom: 8px;
+  left: 8px;
   transform: scaleY(-1);
 }
 
-.cert-bottom-pine--br {
-  right: 6px;
+.cert-corner-pine--br {
+  bottom: 8px;
+  right: 8px;
   transform: scaleY(-1);
 }
 
@@ -518,15 +529,44 @@ textarea {
   padding-top: 4px;
 }
 
+/* Clean code-rendered certificate card: NO overflow: hidden, NO fixed height */
 .cert-card {
-  border-color: rgba(200, 157, 84, 0.78);
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  border-radius: var(--radius-card);
+  border: 1.5px solid #C89D54;
   background:
     radial-gradient(circle at 50% 8%, rgba(200, 157, 84, 0.08), transparent 46%),
-    radial-gradient(circle at 10% 96%, rgba(13, 27, 19, 0.7), transparent 52%),
+    radial-gradient(circle at 10% 96%, rgba(13, 27, 19, 0.72), transparent 52%),
     #0E0F12;
   box-shadow:
     0 22px 46px rgba(0, 0, 0, 0.62),
     0 0 32px rgba(200, 157, 84, 0.14);
+}
+
+/* Double gold perimeter inner hairline */
+.cert-card::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: calc(var(--radius-card) - 5px);
+  border: 1px solid rgba(200, 157, 84, 0.56);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cert-card::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: calc(var(--radius-card) - 8px);
+  border: 1px solid rgba(139, 109, 54, 0.32);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .cert-edge-diamond {
@@ -538,6 +578,12 @@ textarea {
   transform: rotate(45deg);
   pointer-events: none;
   z-index: 3;
+}
+
+.cert-edge-diamond--top {
+  top: 2px;
+  left: 50%;
+  margin-left: -4.5px;
 }
 
 .cert-edge-diamond--bottom {
@@ -561,10 +607,11 @@ textarea {
 .cert-inner {
   position: relative;
   z-index: 4;
-  padding: 196px 18px 18px;
+  height: auto;
+  padding: 196px 18px 22px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 15px;
 }
 
 .cert-header-centered {
@@ -599,9 +646,9 @@ textarea {
 
 .cert-logo-img {
   display: block;
-  height: 124px;
-  max-width: 220px;
-  width: auto;
+  width: 204px;
+  max-width: 72%;
+  height: auto;
   padding: 0;
   object-fit: contain;
   background: transparent;
@@ -1722,40 +1769,6 @@ textarea {
 .btn-secondary--accent:hover {
   border-color: var(--accent);
   background: rgba(200, 157, 84, 0.12);
-}
-
-/* 4-QR Brand Contact Showcase + Blended Festive Footer Scene (replaces old vcard) */
-.brand-qr-showcase {
-  position: relative;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 6px 0 4px;
-}
-
-.brand-qr-head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 4px;
-}
-
-.brand-qr-kicker {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--accent);
-}
-
-.brand-qr-meta {
-  margin: 0;
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.4;
 }
 
 /* ============================================================
@@ -3067,12 +3080,17 @@ textarea {
   }
 
   .cert-inner {
-    padding: 168px 14px 15px;
+    padding: 168px 14px 18px;
   }
 
   .cert-logo-img {
-    height: 108px;
-    max-width: 196px;
+    width: 180px;
+    max-width: 72%;
+    height: auto;
+  }
+
+  .cert-corner-pine {
+    width: 82px;
   }
 
   .cert-doc-title {
@@ -3175,10 +3193,10 @@ textarea {
   .intro,
   .review-intro,
   .review-actions,
+  .garland-rig--cert,
   .garland-rig--panel,
   .admin-panel,
   .panel,
-  .brand-qr-showcase,
   .footer-diorama,
   .footer,
   .overlay {
@@ -3187,6 +3205,10 @@ textarea {
 
   #certificate-review-section {
     display: flex !important;
+  }
+
+  .plaque-shell--cert {
+    margin-top: 0 !important;
   }
 
   .page {
@@ -3202,8 +3224,14 @@ textarea {
 
   .cert-card {
     box-shadow: none !important;
+    overflow: visible !important;
+    height: auto !important;
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .cert-inner {
+    padding: 28px 22px 24px !important;
   }
 
   .cert-doc-title {

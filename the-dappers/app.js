@@ -155,29 +155,7 @@ const CONFIG = {
   };
 
   const els = {
-    logoImg: document.getElementById("cert-logo-img"),
-    logoFallback: document.getElementById("cert-logo-fallback"),
-    docTitle: document.getElementById("cert-doc-title"),
-    docSubtitle: document.getElementById("cert-doc-subtitle"),
-    packageName: document.getElementById("cert-package-name"),
-    bonusValue: document.getElementById("cert-bonus-value"),
-    recipientValue: document.getElementById("cert-recipient-value"),
-    senderRow: document.getElementById("cert-sender-row"),
-    senderValue: document.getElementById("cert-sender-value"),
-    issueDate: document.getElementById("cert-issue-date"),
-    serial: document.getElementById("cert-serial"),
-    wishPreview: document.getElementById("cert-wish-preview"),
-    certVcardAddress: document.getElementById("cert-vcard-address"),
-    certVcardMeta: document.getElementById("cert-vcard-meta"),
-    certQrBookingLink: document.getElementById("cert-qr-booking-link"),
-    certQrTgLink: document.getElementById("cert-qr-tg-link"),
-    certQrIgLink: document.getElementById("cert-qr-ig-link"),
-    certQrYtLink: document.getElementById("cert-qr-yt-link"),
-    qrBookingImg: document.getElementById("qr-booking-img"),
-    qrTgImg: document.getElementById("qr-tg-img"),
-    qrIgImg: document.getElementById("qr-ig-img"),
-    qrYtImg: document.getElementById("qr-yt-img"),
-
+    certMount: document.getElementById("printable-certificate"),
     adminCertBar: document.getElementById("admin-cert-bar"),
     adminExitBtn: document.getElementById("admin-exit-btn"),
     adminTrigger: document.getElementById("admin-trigger"),
@@ -275,42 +253,42 @@ const CONFIG = {
     return CONFIG.testMode ? CONFIG.qrTgTestSrc : CONFIG.qrTgBrandSrc;
   }
 
-  function setupLogoFallback() {
-    if (!els.logoImg || !els.logoFallback) return;
+  function setupLogoFallback(logoImg, logoFallback) {
+    if (!logoImg || !logoFallback) return;
 
     const showFallback = () => {
-      els.logoImg.hidden = true;
-      els.logoFallback.hidden = false;
+      logoImg.hidden = true;
+      logoFallback.hidden = false;
     };
 
     const showImage = () => {
-      els.logoImg.hidden = false;
-      els.logoFallback.hidden = true;
+      logoImg.hidden = false;
+      logoFallback.hidden = true;
     };
 
-    els.logoImg.addEventListener("error", () => {
-      if (!els.logoImg.dataset.fb && CONFIG.logoFallbackSrc) {
-        els.logoImg.dataset.fb = "1";
-        els.logoImg.src = CONFIG.logoFallbackSrc;
-      } else if (els.logoImg.dataset.fb === "1" && CONFIG.logoSecondaryFallbackSrc) {
-        els.logoImg.dataset.fb = "2";
-        els.logoImg.classList.add("is-screen-blend");
-        els.logoImg.src = CONFIG.logoSecondaryFallbackSrc;
+    logoImg.addEventListener("error", () => {
+      if (!logoImg.dataset.fb && CONFIG.logoFallbackSrc) {
+        logoImg.dataset.fb = "1";
+        logoImg.src = CONFIG.logoFallbackSrc;
+      } else if (logoImg.dataset.fb === "1" && CONFIG.logoSecondaryFallbackSrc) {
+        logoImg.dataset.fb = "2";
+        logoImg.classList.add("is-screen-blend");
+        logoImg.src = CONFIG.logoSecondaryFallbackSrc;
       } else {
         showFallback();
       }
     });
 
-    els.logoImg.addEventListener("load", () => {
-      if (els.logoImg.naturalWidth > 0) {
+    logoImg.addEventListener("load", () => {
+      if (logoImg.naturalWidth > 0) {
         showImage();
       } else {
         showFallback();
       }
     });
 
-    if (els.logoImg.complete) {
-      if (els.logoImg.naturalWidth === 0) {
+    if (logoImg.complete) {
+      if (logoImg.naturalWidth === 0) {
         showFallback();
       } else {
         showImage();
@@ -742,25 +720,7 @@ const CONFIG = {
 
   function renderStaticFromConfig() {
     const tgHandle = getActiveTelegramHandle();
-    const tgUrl = getActiveTelegramUrl();
-    const qrTgSrc = getActiveQrTgSrc();
     const adminPhone = (CONFIG.phone || "").trim();
-
-    if (els.certVcardAddress) els.certVcardAddress.textContent = CONFIG.addressShort;
-    if (els.certVcardMeta) {
-      const metaParts = [CONFIG.schedule, CONFIG.bookingUrl.replace(/^https?:\/\//, "")];
-      if (adminPhone) metaParts.push(adminPhone);
-      els.certVcardMeta.textContent = metaParts.join(" • ");
-    }
-
-    if (els.certQrBookingLink) els.certQrBookingLink.href = CONFIG.bookingUrl;
-    if (els.certQrTgLink) els.certQrTgLink.href = tgUrl;
-    if (els.certQrIgLink) els.certQrIgLink.href = CONFIG.instagramUrl;
-    if (els.certQrYtLink) els.certQrYtLink.href = CONFIG.youtubeUrl;
-    if (els.qrBookingImg) els.qrBookingImg.src = CONFIG.qrBookingSrc;
-    if (els.qrTgImg) els.qrTgImg.src = qrTgSrc;
-    if (els.qrIgImg) els.qrIgImg.src = CONFIG.qrInstagramSrc;
-    if (els.qrYtImg) els.qrYtImg.src = CONFIG.qrYoutubeSrc;
 
     if (els.reviewCtaText) els.reviewCtaText.textContent = "Перевірити сертифікат";
     if (els.ctaHelper) {
@@ -1196,10 +1156,548 @@ const CONFIG = {
     updatePaymentAndDeliveryUI();
   }
 
-  function updateUI() {
+  // ====================================================================
+  // Single Unified Code-Driven Certificate Template (Preview / Print / Export)
+  // Zero raster poster overlay, zero brackets/lines/date/serial/price/contacts.
+  // ====================================================================
+  function getCertificateModel() {
     const pkg = getActivePackage();
-    const cleanName = state.recipientName.trim();
+    const cleanRecipient = state.recipientName.trim();
     const cleanSender = state.senderName.trim();
+    const cleanWish = state.wish.trim();
+    const adminPhone = (CONFIG.phone || "").trim();
+    const metaParts = [CONFIG.schedule, CONFIG.bookingUrl.replace(/^https?:\/\//, "")];
+    if (adminPhone) metaParts.push(adminPhone);
+
+    return {
+      emblemSrc: CONFIG.logoSrc,
+      brandName: CONFIG.brandName,
+      established: CONFIG.established,
+      docTitle: CONFIG.docTitle,
+      docSubtitle: CONFIG.docSubtitle,
+      fields: [
+        { key: "recipient", id: "cert-recipient-value", label: "КОМУ", value: cleanRecipient || "—", isEmpty: !cleanRecipient },
+        { key: "service", id: "cert-package-name", label: "ПОСЛУГА", value: pkg.title, isEmpty: false },
+        { key: "bonus", id: "cert-bonus-value", label: "БОНУС", value: state.bonus || CONFIG.bonuses[0], isEmpty: false },
+        { key: "sender", id: "cert-sender-value", label: "ВІД КОГО", value: cleanSender || "—", isEmpty: !cleanSender }
+      ],
+      holidayTag: "З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027",
+      wish: cleanWish ? `«${cleanWish}»` : "",
+      qrs: [
+        { key: "site", id: "qr-booking-img", linkId: "cert-qr-booking-link", label: "Сайт", href: CONFIG.bookingUrl, src: CONFIG.qrBookingSrc },
+        { key: "telegram", id: "qr-tg-img", linkId: "cert-qr-tg-link", label: "Telegram", href: getActiveTelegramUrl(), src: getActiveQrTgSrc() },
+        { key: "instagram", id: "qr-ig-img", linkId: "cert-qr-ig-link", label: "Instagram", href: CONFIG.instagramUrl, src: CONFIG.qrInstagramSrc },
+        { key: "youtube", id: "qr-yt-img", linkId: "cert-qr-yt-link", label: "YouTube", href: CONFIG.youtubeUrl, src: CONFIG.qrYoutubeSrc }
+      ],
+      barbershopHead: "THE DAPPERS BARBERSHOP • ДНІПРО",
+      address: CONFIG.addressShort,
+      meta: metaParts.join(" • ")
+    };
+  }
+
+  function createSvgEl(tag, attrs = {}) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+    return el;
+  }
+
+  function buildWishOrnamentSvg() {
+    const svg = createSvgEl("svg", {
+      class: "cert-wish-ornament",
+      viewBox: "0 0 120 26",
+      width: "120",
+      height: "26",
+      fill: "none",
+      "aria-hidden": "true"
+    });
+    svg.appendChild(createSvgEl("path", {
+      d: "M8 7H48M72 7H112",
+      stroke: "#C89D54",
+      "stroke-opacity": "0.58",
+      "stroke-width": "0.9",
+      "stroke-linecap": "round"
+    }));
+    svg.appendChild(createSvgEl("path", { d: "M48 7L53 4.5L56 7L53 9.5Z", fill: "#C89D54", "fill-opacity": "0.72" }));
+    svg.appendChild(createSvgEl("path", { d: "M72 7L67 4.5L64 7L67 9.5Z", fill: "#C89D54", "fill-opacity": "0.72" }));
+    svg.appendChild(createSvgEl("line", { x1: "60", y1: "7", x2: "60", y2: "12", stroke: "#C89D54", "stroke-width": "1" }));
+    svg.appendChild(createSvgEl("rect", { x: "58", y: "11", width: "4", height: "2.4", rx: "0.6", fill: "#C89D54" }));
+    svg.appendChild(createSvgEl("circle", { cx: "60", cy: "18.5", r: "5", fill: "#14161B", stroke: "#C89D54", "stroke-width": "1.15" }));
+    svg.appendChild(createSvgEl("circle", { cx: "58.4", cy: "16.8", r: "1.2", fill: "#E6C78A", "fill-opacity": "0.7" }));
+    return svg;
+  }
+
+  let certDomRefs = null;
+
+  function ensureCertificateCardDom(mountEl, model) {
+    if (!mountEl) return null;
+    if (certDomRefs && certDomRefs.mount === mountEl && mountEl.dataset.certRendered === "1") {
+      return certDomRefs;
+    }
+
+    mountEl.innerHTML = "";
+    mountEl.dataset.certRendered = "1";
+
+    // 4 subtle mid-edge gold diamond ornaments
+    ["top", "bottom", "left", "right"].forEach((pos) => {
+      const diamond = document.createElement("span");
+      diamond.className = `cert-edge-diamond cert-edge-diamond--${pos}`;
+      diamond.setAttribute("aria-hidden", "true");
+      mountEl.appendChild(diamond);
+    });
+
+    // 4 pine corners inside the double gold border
+    const pineCorners = [
+      { cls: "cert-corner-pine cert-corner-pine--tl", src: "assets/decor/pine_sprig_l.png", w: 199, h: 84 },
+      { cls: "cert-corner-pine cert-corner-pine--tr", src: "assets/decor/pine_sprig_r.png", w: 200, h: 95 },
+      { cls: "cert-corner-pine cert-corner-pine--bl", src: "assets/decor/pine_sprig_l.png", w: 199, h: 84 },
+      { cls: "cert-corner-pine cert-corner-pine--br", src: "assets/decor/pine_sprig_r.png", w: 200, h: 95 }
+    ];
+    const pineImgs = {};
+    pineCorners.forEach((p) => {
+      const img = document.createElement("img");
+      img.className = p.cls;
+      img.src = p.src;
+      img.alt = "";
+      img.width = p.w;
+      img.height = p.h;
+      img.setAttribute("aria-hidden", "true");
+      img.decoding = "async";
+      mountEl.appendChild(img);
+      if (p.cls.includes("--bl")) pineImgs.left = img;
+      if (p.cls.includes("--br")) pineImgs.right = img;
+    });
+
+    const inner = document.createElement("div");
+    inner.className = "cert-inner";
+
+    // Top emblem + Title / Subtitle
+    const header = document.createElement("div");
+    header.className = "cert-header-centered";
+
+    const brand = document.createElement("div");
+    brand.className = "cert-brand";
+
+    const logoImg = document.createElement("img");
+    logoImg.id = "cert-logo-img";
+    logoImg.className = "cert-logo-img";
+    logoImg.src = model.emblemSrc;
+    logoImg.width = 640;
+    logoImg.height = 483;
+    logoImg.alt = "THE DAPPERS — New Year 2027 Special Edition Barbershop";
+    logoImg.decoding = "async";
+
+    const logoFallback = document.createElement("div");
+    logoFallback.id = "cert-logo-fallback";
+    logoFallback.className = "cert-logo-fallback";
+    logoFallback.hidden = true;
+
+    const fbName = document.createElement("span");
+    fbName.className = "cert-logo-name";
+    fbName.textContent = model.brandName;
+    const fbSep = document.createElement("span");
+    fbSep.className = "cert-logo-sep";
+    fbSep.setAttribute("aria-hidden", "true");
+    fbSep.textContent = "•";
+    const fbEst = document.createElement("span");
+    fbEst.className = "cert-logo-est";
+    fbEst.textContent = model.established;
+    logoFallback.append(fbName, fbSep, fbEst);
+
+    brand.append(logoImg, logoFallback);
+    setupLogoFallback(logoImg, logoFallback);
+
+    const docTitle = document.createElement("h2");
+    docTitle.id = "cert-doc-title";
+    docTitle.className = "cert-doc-title";
+
+    const docSubtitle = document.createElement("p");
+    docSubtitle.id = "cert-doc-subtitle";
+    docSubtitle.className = "cert-doc-subtitle";
+
+    header.append(brand, docTitle, docSubtitle);
+
+    // 4 clean centered blocks: КОМУ, ПОСЛУГА, БОНУС, ВІД КОГО
+    const fieldsList = document.createElement("dl");
+    fieldsList.className = "cert-fields-centered";
+    const fieldValueEls = {};
+
+    model.fields.forEach((f) => {
+      const stack = document.createElement("div");
+      stack.className = "cert-field-stack";
+      if (f.key === "sender") stack.id = "cert-sender-row";
+
+      const dt = document.createElement("dt");
+      dt.className = "cert-field-cap";
+      dt.textContent = f.label;
+
+      const dd = document.createElement("dd");
+      dd.id = f.id;
+      dd.className = "cert-field-script";
+      dd.textContent = f.value;
+
+      stack.append(dt, dd);
+      fieldsList.appendChild(stack);
+      fieldValueEls[f.key] = dd;
+    });
+
+    // Holiday plaque + quote + subtle bauble flourish
+    const holidayBlock = document.createElement("div");
+    holidayBlock.className = "cert-holiday-block";
+
+    const plaque = document.createElement("div");
+    plaque.className = "cert-ornamental-plaque";
+    const fL = document.createElement("span");
+    fL.className = "cert-plaque-flourish";
+    fL.setAttribute("aria-hidden", "true");
+    fL.textContent = "✦";
+    const plaqueTag = document.createElement("span");
+    plaqueTag.className = "cert-wish-plaque-tag";
+    plaqueTag.textContent = model.holidayTag;
+    const fR = document.createElement("span");
+    fR.className = "cert-plaque-flourish";
+    fR.setAttribute("aria-hidden", "true");
+    fR.textContent = "✦";
+    plaque.append(fL, plaqueTag, fR);
+
+    const wishPreview = document.createElement("p");
+    wishPreview.id = "cert-wish-preview";
+    wishPreview.className = "cert-wish-preview";
+
+    holidayBlock.append(plaque, wishPreview, buildWishOrnamentSvg());
+
+    // 4 golden QR codes + Barbershop contacts
+    const miniVcard = document.createElement("div");
+    miniVcard.className = "cert-mini-vcard";
+
+    const qrRow = document.createElement("div");
+    qrRow.className = "cert-qr-row-4";
+    const qrRefs = {};
+
+    model.qrs.forEach((q) => {
+      const link = document.createElement("a");
+      link.id = q.linkId;
+      link.className = "qr-card qr-card--compact";
+      link.href = q.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      const img = document.createElement("img");
+      img.id = q.id;
+      img.className = "qr-img";
+      img.src = q.src;
+      img.alt = `QR ${q.label}`;
+      img.width = 240;
+      img.height = 240;
+      img.decoding = "async";
+
+      const cap = document.createElement("span");
+      cap.className = "qr-caption";
+      cap.textContent = q.label;
+
+      link.append(img, cap);
+      qrRow.appendChild(link);
+      qrRefs[q.key] = { link, img };
+    });
+
+    const vcardHead = document.createElement("div");
+    vcardHead.className = "cert-mini-vcard-head";
+
+    const vcardLines = document.createElement("div");
+    vcardLines.className = "cert-mini-vcard-lines";
+    const vcardAddress = document.createElement("span");
+    vcardAddress.id = "cert-vcard-address";
+    const vcardMeta = document.createElement("span");
+    vcardMeta.id = "cert-vcard-meta";
+    vcardLines.append(vcardAddress, vcardMeta);
+
+    miniVcard.append(qrRow, vcardHead, vcardLines);
+
+    inner.append(header, fieldsList, holidayBlock, miniVcard);
+    mountEl.appendChild(inner);
+
+    certDomRefs = {
+      mount: mountEl,
+      logoImg,
+      logoFallback,
+      pineImgs,
+      docTitle,
+      docSubtitle,
+      fieldValueEls,
+      plaqueTag,
+      wishPreview,
+      qrRefs,
+      vcardHead,
+      vcardAddress,
+      vcardMeta
+    };
+    return certDomRefs;
+  }
+
+  function renderCertificateCanvas(model) {
+    const refs = ensureCertificateCardDom(els.certMount, model);
+    const canvas = document.createElement("canvas");
+    const W = 1080;
+    const H = 1528;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+
+    // Matte obsidian background #0E0F12
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, "#15171D");
+    bgGrad.addColorStop(0.55, "#0E0F12");
+    bgGrad.addColorStop(1, "#0D1B13");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Double gold perimeter border #C89D54 + mid-edge diamonds
+    ctx.strokeStyle = "#C89D54";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(42, 42, W - 84, H - 84);
+    ctx.strokeStyle = "rgba(139, 109, 54, 0.78)";
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(58, 58, W - 116, H - 116);
+
+    function drawEdgeDiamond(cx, cy, rx, ry) {
+      ctx.save();
+      ctx.fillStyle = "#0E0F12";
+      ctx.strokeStyle = "#C89D54";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - ry);
+      ctx.lineTo(cx + rx, cy);
+      ctx.lineTo(cx, cy + ry);
+      ctx.lineTo(cx - rx, cy);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+    drawEdgeDiamond(W / 2, 50, 20, 11);
+    drawEdgeDiamond(W / 2, H - 50, 20, 11);
+    drawEdgeDiamond(50, H / 2, 11, 20);
+    drawEdgeDiamond(W - 50, H / 2, 11, 20);
+
+    // 4 pine corners (strictly proportional)
+    const pineL = refs && refs.pineImgs ? refs.pineImgs.left : null;
+    const pineR = refs && refs.pineImgs ? refs.pineImgs.right : null;
+    if (pineL && pineL.complete && pineL.naturalWidth > 0) {
+      drawContained(ctx, pineL, 48, 48, 250, 120);
+      ctx.save();
+      ctx.translate(0, H);
+      ctx.scale(1, -1);
+      drawContained(ctx, pineL, 48, 48, 230, 110);
+      ctx.restore();
+    }
+    if (pineR && pineR.complete && pineR.naturalWidth > 0) {
+      drawContained(ctx, pineR, W - 298, 48, 250, 120);
+      ctx.save();
+      ctx.translate(0, H);
+      ctx.scale(1, -1);
+      drawContained(ctx, pineR, W - 278, 48, 230, 110);
+      ctx.restore();
+    }
+
+    // Emblem THE DAPPERS
+    ctx.textAlign = "center";
+    let cursorY = 398;
+    const logoImg = refs ? refs.logoImg : null;
+    const drewLogo = drawContained(ctx, logoImg, (W - 360) / 2, 92, 360, 258);
+    if (!drewLogo) {
+      ctx.fillStyle = "#E8CA90";
+      ctx.font = "600 22px 'Manrope', -apple-system, sans-serif";
+      ctx.fillText("NEW YEAR 2027 · SPECIAL EDITION", W / 2, 146);
+      ctx.fillStyle = "#C89D54";
+      ctx.font = "700 54px 'Cormorant Garamond', Georgia, serif";
+      ctx.fillText(model.brandName, W / 2, 224);
+      ctx.fillStyle = "#C89D54";
+      ctx.font = "600 22px 'Manrope', -apple-system, sans-serif";
+      ctx.fillText(`${model.established} · BARBERSHOP`, W / 2, 266);
+      cursorY = 348;
+    } else {
+      cursorY = drewLogo.y + drewLogo.h + 64;
+    }
+
+    // Title & Subtitle
+    ctx.fillStyle = "#C89D54";
+    ctx.font = "700 54px 'Cormorant Garamond', Georgia, serif";
+    ctx.fillText(model.docTitle, W / 2, cursorY);
+
+    ctx.fillStyle = "#D4CBB9";
+    ctx.font = "600 24px 'Manrope', -apple-system, sans-serif";
+    ctx.fillText(model.docSubtitle, W / 2, cursorY + 44);
+
+    // 4 centered blocks: КОМУ, ПОСЛУГА, БОНУС, ВІД КОГО (no brackets, no lines, no date/serial/price)
+    let stackY = cursorY + 100;
+    ctx.textAlign = "center";
+    model.fields.forEach((f) => {
+      ctx.fillStyle = "#C89D54";
+      ctx.font = "700 18px 'Manrope', -apple-system, sans-serif";
+      ctx.fillText(f.label, W / 2, stackY);
+
+      const valSize = String(f.value).length > 24 ? 35 : 42;
+      ctx.fillStyle = f.isEmpty ? "rgba(230, 199, 138, 0.56)" : "#E6C78A";
+      ctx.font = `italic 600 ${valSize}px 'Cormorant Garamond', Georgia, serif`;
+      ctx.fillText(f.value, W / 2, stackY + 42);
+
+      stackY += 84;
+    });
+
+    // Holiday plaque
+    const plaqueY = stackY - 4;
+    const plaqueW = W - 260;
+    const plaqueX = (W - plaqueW) / 2;
+    const plaqueH = 54;
+    ctx.fillStyle = "rgba(13, 27, 19, 0.74)";
+    ctx.fillRect(plaqueX, plaqueY, plaqueW, plaqueH);
+    ctx.strokeStyle = "rgba(200, 157, 84, 0.72)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(plaqueX, plaqueY, plaqueW, plaqueH);
+    ctx.strokeStyle = "rgba(139, 109, 54, 0.42)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(plaqueX + 6, plaqueY + 6, plaqueW - 12, plaqueH - 12);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#C89D54";
+    ctx.font = "700 20px 'Manrope', -apple-system, sans-serif";
+    ctx.fillText(`✦   ${model.holidayTag}   ✦`, W / 2, plaqueY + 34);
+
+    // Italic quote directly under plaque
+    ctx.fillStyle = "#E6C78A";
+    ctx.font = "italic 27px 'Cormorant Garamond', Georgia, serif";
+    const wishText = model.wish || `«${CONFIG.wishPresets[0]}»`;
+    const wishLines = wrapCanvasText(ctx, wishText, W - 280);
+    wishLines.slice(0, 2).forEach((line, i) => {
+      ctx.fillText(line, W / 2, plaqueY + plaqueH + 38 + i * 30);
+    });
+
+    // Subtle gold hanging bauble flourish
+    const ornY = plaqueY + plaqueH + (wishLines.length > 1 ? 84 : 62);
+    ctx.save();
+    ctx.strokeStyle = "rgba(200, 157, 84, 0.65)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 110, ornY);
+    ctx.lineTo(W / 2 - 22, ornY);
+    ctx.moveTo(W / 2 + 22, ornY);
+    ctx.lineTo(W / 2 + 110, ornY);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(W / 2, ornY);
+    ctx.lineTo(W / 2, ornY + 10);
+    ctx.stroke();
+    ctx.fillStyle = "#14161B";
+    ctx.strokeStyle = "#C89D54";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(W / 2, ornY + 19, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // 4 proportional golden QR codes inside certificate
+    const qrY = ornY + 42;
+    const qrSize = 136;
+    const qrGap = 44;
+    const totalQrW = qrSize * 4 + qrGap * 3;
+    const startQrX = Math.round((W - totalQrW) / 2);
+    model.qrs.forEach((q, idx) => {
+      const qx = startQrX + idx * (qrSize + qrGap);
+      const qImg = refs && refs.qrRefs && refs.qrRefs[q.key] ? refs.qrRefs[q.key].img : null;
+      if (qImg && qImg.complete && qImg.naturalWidth > 0) {
+        drawContained(ctx, qImg, qx, qrY, qrSize, qrSize);
+        ctx.strokeStyle = "rgba(200, 157, 84, 0.72)";
+        ctx.lineWidth = 2.4;
+        ctx.strokeRect(qx, qrY, qrSize, qrSize);
+      }
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#E2C17A";
+      ctx.font = "600 18px 'Manrope', -apple-system, sans-serif";
+      ctx.fillText(q.label, qx + qrSize / 2, qrY + qrSize + 26);
+    });
+
+    // Barbershop contacts
+    const contactY = qrY + qrSize + 70;
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#C89D54";
+    ctx.font = "700 22px 'Manrope', -apple-system, sans-serif";
+    ctx.fillText(model.barbershopHead, W / 2, contactY);
+
+    ctx.fillStyle = "#E8E2D5";
+    ctx.font = "500 19px 'Manrope', -apple-system, sans-serif";
+    ctx.fillText(model.address, W / 2, contactY + 32);
+
+    ctx.fillStyle = "#B5AEA0";
+    ctx.font = "500 18px 'Manrope', -apple-system, sans-serif";
+    ctx.fillText(model.meta, W / 2, contactY + 62);
+
+    return canvas;
+  }
+
+  function renderCertificateCard(options = {}) {
+    const mode = options.mode || "dom";
+    const mountEl = options.mountEl || els.certMount;
+    const model = options.data || getCertificateModel();
+
+    if (mode === "canvas") {
+      return renderCertificateCanvas(model);
+    }
+
+    const refs = ensureCertificateCardDom(mountEl, model);
+    if (refs) {
+      refs.docTitle.textContent = model.docTitle;
+      refs.docSubtitle.textContent = model.docSubtitle;
+      refs.plaqueTag.textContent = model.holidayTag;
+
+      model.fields.forEach((f) => {
+        const el = refs.fieldValueEls[f.key];
+        if (!el) return;
+        el.textContent = f.value;
+        el.classList.toggle("is-empty", Boolean(f.isEmpty));
+      });
+
+      if (model.wish) {
+        refs.wishPreview.hidden = false;
+        refs.wishPreview.textContent = model.wish;
+      } else {
+        refs.wishPreview.hidden = true;
+        refs.wishPreview.textContent = "";
+      }
+
+      model.qrs.forEach((q) => {
+        const qrRef = refs.qrRefs[q.key];
+        if (!qrRef) return;
+        qrRef.link.href = q.href;
+        if (qrRef.img.getAttribute("src") !== q.src) {
+          qrRef.img.src = q.src;
+        }
+      });
+
+      refs.vcardHead.textContent = model.barbershopHead;
+      refs.vcardAddress.textContent = model.address;
+      refs.vcardMeta.textContent = model.meta;
+    }
+
+    if (mode === "print") {
+      if (els.overlay && !els.overlay.hidden) {
+        els.overlay.classList.remove("is-open");
+        els.overlay.hidden = true;
+        document.body.classList.remove("is-modal-open");
+      }
+      if (typeof window !== "undefined" && typeof window.print === "function") {
+        window.print();
+      }
+    }
+
+    return mountEl;
+  }
+
+  if (typeof window !== "undefined") {
+    window.renderCertificateCard = renderCertificateCard;
+  }
+
+  function updateUI() {
     const cleanWish = state.wish.trim();
 
     els.packageList.querySelectorAll(".package-card").forEach((card) => {
@@ -1218,54 +1716,14 @@ const CONFIG = {
       els.deliverySelect.value = state.deliveryId;
     }
 
-    if (els.docTitle) els.docTitle.textContent = CONFIG.docTitle;
-    if (els.docSubtitle) els.docSubtitle.textContent = CONFIG.docSubtitle;
-    els.packageName.textContent = pkg.title;
-    if (els.bonusValue) els.bonusValue.textContent = state.bonus;
-    if (els.issueDate) els.issueDate.textContent = state.issueDate;
-    if (els.serial) els.serial.textContent = state.serial;
-
-    if (cleanName) {
-      els.recipientValue.textContent = cleanName;
-      els.recipientValue.classList.remove("is-empty");
-    } else {
-      els.recipientValue.textContent = "—";
-      els.recipientValue.classList.add("is-empty");
-    }
-
-    if (els.senderRow && els.senderValue) {
-      els.senderRow.hidden = false;
-      if (cleanSender) {
-        els.senderValue.textContent = cleanSender;
-        els.senderValue.classList.remove("is-empty");
-      } else {
-        els.senderValue.textContent = "—";
-        els.senderValue.classList.add("is-empty");
-      }
-    }
-
-    if (cleanWish) {
-      els.wishPreview.hidden = false;
-      els.wishPreview.textContent = `«${cleanWish}»`;
-    } else {
-      els.wishPreview.hidden = true;
-      els.wishPreview.textContent = "";
-    }
+    renderCertificateCard({ mode: "dom" });
 
     els.recipientClear.hidden = state.recipientName.length === 0;
     updateOverlayContent();
   }
 
   function printCertificateLayout() {
-    const wasOpen = !els.overlay.hidden;
-    if (wasOpen) {
-      els.overlay.classList.remove("is-open");
-      els.overlay.hidden = true;
-      document.body.classList.remove("is-modal-open");
-    }
-    if (typeof window.print === "function") {
-      window.print();
-    }
+    renderCertificateCard({ mode: "print" });
   }
 
   function wrapCanvasText(ctx, text, maxWidth) {
@@ -1306,223 +1764,13 @@ const CONFIG = {
     }
   }
 
-  // Export high-res IMG_2886 printable certificate PNG (strict aspect ratios, seamless logo, scannable QRs)
+  // Export high-res printable certificate PNG from the single renderCertificateCard template
   function exportCertificatePng() {
-    const canvas = document.createElement("canvas");
-    const W = 1080;
-    const H = 1528;
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const pkg = getActivePackage();
-    const cleanName = state.recipientName.trim() || "—";
-    const cleanSender = state.senderName.trim();
-    const cleanWish = state.wish.trim();
-    const adminPhone = (CONFIG.phone || "").trim();
-    const tgHandle = getActiveTelegramHandle();
-
-    // Matte dark obsidian background
-    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-    bgGrad.addColorStop(0, "#15171D");
-    bgGrad.addColorStop(0.55, "#0E0F12");
-    bgGrad.addColorStop(1, "#0D1B13");
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, W, H);
-
-    // Double perimeter gold-bronze frame with classic beveled diamond ornaments (fix_ref_02 / ref_05)
-    ctx.strokeStyle = "#C89D54";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(42, 42, W - 84, H - 84);
-    ctx.strokeStyle = "rgba(139, 109, 54, 0.78)";
-    ctx.lineWidth = 1.6;
-    ctx.strokeRect(58, 58, W - 116, H - 116);
-
-    function drawEdgeDiamond(cx, cy, rx, ry) {
-      ctx.save();
-      ctx.fillStyle = "#111318";
-      ctx.strokeStyle = "#C89D54";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - ry);
-      ctx.lineTo(cx + rx, cy);
-      ctx.lineTo(cx, cy + ry);
-      ctx.lineTo(cx - rx, cy);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
+    const canvas = renderCertificateCard({ mode: "canvas" });
+    if (!canvas) {
+      printCertificateLayout();
+      return;
     }
-    drawEdgeDiamond(W / 2, 50, 20, 11);
-    drawEdgeDiamond(W / 2, H - 50, 20, 11);
-    drawEdgeDiamond(50, H / 2, 11, 20);
-    drawEdgeDiamond(W - 50, H / 2, 11, 20);
-
-    // Volumetric 3D green pine sprigs at 4 corners (strictly proportional!)
-    const pineL = document.querySelector(".cert-bottom-pine--bl");
-    const pineR = document.querySelector(".cert-bottom-pine--br");
-    if (pineL && pineL.complete && pineL.naturalWidth > 0) {
-      drawContained(ctx, pineL, 48, 48, 250, 120);
-      ctx.save();
-      ctx.translate(0, H);
-      ctx.scale(1, -1);
-      drawContained(ctx, pineL, 48, 48, 230, 110);
-      ctx.restore();
-    }
-    if (pineR && pineR.complete && pineR.naturalWidth > 0) {
-      drawContained(ctx, pineR, W - 298, 48, 250, 120);
-      ctx.save();
-      ctx.translate(0, H);
-      ctx.scale(1, -1);
-      drawContained(ctx, pineR, W - 278, 48, 230, 110);
-      ctx.restore();
-    }
-
-    // Full Golden Crest Emblem (NEW YEAR 2027 · SPECIAL EDITION / THE DAPPERS / EST. 2025 BARBERSHOP)
-    ctx.textAlign = "center";
-    let cursorY = 398;
-    const drewLogo = drawContained(ctx, els.logoImg, (W - 360) / 2, 92, 360, 258);
-    if (!drewLogo) {
-      ctx.fillStyle = "#E8CA90";
-      ctx.font = "600 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-      ctx.fillText("NEW YEAR 2027 · SPECIAL EDITION", W / 2, 146);
-      ctx.fillStyle = "#C89D54";
-      ctx.font = "700 54px Georgia, serif";
-      ctx.fillText(CONFIG.brandName, W / 2, 224);
-      ctx.fillStyle = "#C89D54";
-      ctx.font = "600 22px -apple-system, sans-serif";
-      ctx.fillText(`${CONFIG.established} · BARBERSHOP`, W / 2, 266);
-      cursorY = 348;
-    } else {
-      cursorY = drewLogo.y + drewLogo.h + 64;
-    }
-
-    // Title & Subtitle (fix_ref_02 / ref_05 brandbook palette)
-    ctx.fillStyle = "#C89D54";
-    ctx.font = "700 54px 'Cormorant Garamond', Georgia, serif";
-    ctx.fillText(CONFIG.docTitle, W / 2, cursorY);
-
-    ctx.fillStyle = "#D4CBB9";
-    ctx.font = "600 24px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-    ctx.fillText(CONFIG.docSubtitle, W / 2, cursorY + 44);
-
-    // Clean Centered Vertical Italic Serif Fields matching certificate_clean_final_2027.jpg (NO brackets, NO lines, NO date/serial/price!)
-    const stacks = [
-      ["КОМУ", cleanName],
-      ["ПОСЛУГА", pkg.title],
-      ["БОНУС", state.bonus],
-      ["ВІД КОГО", cleanSender || "—"]
-    ];
-
-    let stackY = cursorY + 100;
-    ctx.textAlign = "center";
-    stacks.forEach(([cap, val]) => {
-      ctx.fillStyle = "#C89D54";
-      ctx.font = "700 18px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-      ctx.fillText(cap, W / 2, stackY);
-
-      const valSize = String(val).length > 24 ? 35 : 42;
-      ctx.fillStyle = val === "—" ? "rgba(230, 199, 138, 0.56)" : "#E6C78A";
-      ctx.font = `italic 600 ${valSize}px 'Cormorant Garamond', Georgia, serif`;
-      ctx.fillText(val, W / 2, stackY + 42);
-
-      stackY += 84;
-    });
-
-    // Ornamental Double-Bordered Holiday Plaque
-    const plaqueY = stackY - 4;
-    const plaqueW = W - 260;
-    const plaqueX = (W - plaqueW) / 2;
-    const plaqueH = 54;
-    ctx.fillStyle = "rgba(13, 27, 19, 0.74)";
-    ctx.fillRect(plaqueX, plaqueY, plaqueW, plaqueH);
-    ctx.strokeStyle = "rgba(200, 157, 84, 0.72)";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(plaqueX, plaqueY, plaqueW, plaqueH);
-    ctx.strokeStyle = "rgba(139, 109, 54, 0.42)";
-    ctx.lineWidth = 1;
-    ctx.strokeRect(plaqueX + 6, plaqueY + 6, plaqueW - 12, plaqueH - 12);
-
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#C89D54";
-    ctx.font = "700 20px 'Manrope', -apple-system, sans-serif";
-    ctx.fillText("✦   З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027   ✦", W / 2, plaqueY + 34);
-
-    // Italic Wish Directly Underneath the Plaque
-    ctx.fillStyle = "#E6C78A";
-    ctx.font = "italic 27px 'Cormorant Garamond', Georgia, serif";
-    const wishLines = wrapCanvasText(ctx, cleanWish ? `«${cleanWish}»` : `«${CONFIG.wishPresets[0]}»`, W - 280);
-    wishLines.slice(0, 2).forEach((line, i) => {
-      ctx.fillText(line, W / 2, plaqueY + plaqueH + 38 + i * 30);
-    });
-
-    // Subtle Gold Hanging Bauble Flourish Below Wish (certificate_clean_final_2027.jpg)
-    const ornY = plaqueY + plaqueH + (wishLines.length > 1 ? 84 : 62);
-    ctx.save();
-    ctx.strokeStyle = "rgba(200, 157, 84, 0.65)";
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.moveTo(W / 2 - 110, ornY);
-    ctx.lineTo(W / 2 - 22, ornY);
-    ctx.moveTo(W / 2 + 22, ornY);
-    ctx.lineTo(W / 2 + 110, ornY);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(W / 2, ornY);
-    ctx.lineTo(W / 2, ornY + 10);
-    ctx.stroke();
-    ctx.fillStyle = "#14161B";
-    ctx.strokeStyle = "#C89D54";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(W / 2, ornY + 19, 9, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-
-    // 4 Proportional Branded QR Codes Row ABOVE Barbershop Contacts
-    const qrY = ornY + 42;
-    const qrSize = 136;
-    const qrGap = 44;
-    const totalQrW = qrSize * 4 + qrGap * 3;
-    const startQrX = Math.round((W - totalQrW) / 2);
-    const qrList = [
-      { img: els.qrBookingImg, label: "Сайт" },
-      { img: els.qrTgImg, label: "Telegram" },
-      { img: els.qrIgImg, label: "Instagram" },
-      { img: els.qrYtImg, label: "YouTube" }
-    ];
-    qrList.forEach((item, idx) => {
-      const qx = startQrX + idx * (qrSize + qrGap);
-      if (item.img && item.img.complete && item.img.naturalWidth > 0) {
-        drawContained(ctx, item.img, qx, qrY, qrSize, qrSize);
-        ctx.strokeStyle = "rgba(200, 157, 84, 0.72)";
-        ctx.lineWidth = 2.4;
-        ctx.strokeRect(qx, qrY, qrSize, qrSize);
-      }
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#E2C17A";
-      ctx.font = "600 18px 'Manrope', -apple-system, sans-serif";
-      ctx.fillText(item.label, qx + qrSize / 2, qrY + qrSize + 26);
-    });
-
-    // Barbershop Contact Footer below 4 QRs (exact certificate_clean_final_2027.jpg 3-line structure)
-    const contactY = qrY + qrSize + 70;
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#C89D54";
-    ctx.font = "700 22px 'Manrope', -apple-system, sans-serif";
-    ctx.fillText("THE DAPPERS BARBERSHOP • ДНІПРО", W / 2, contactY);
-
-    ctx.fillStyle = "#E8E2D5";
-    ctx.font = "500 19px 'Manrope', -apple-system, sans-serif";
-    ctx.fillText(CONFIG.addressShort, W / 2, contactY + 32);
-
-    const scheduleParts = [CONFIG.schedule, CONFIG.bookingUrl.replace(/^https?:\/\//, "")];
-    if (adminPhone) scheduleParts.push(adminPhone);
-    ctx.fillStyle = "#B5AEA0";
-    ctx.font = "500 18px 'Manrope', -apple-system, sans-serif";
-    ctx.fillText(scheduleParts.join(" • "), W / 2, contactY + 62);
 
     try {
       const link = document.createElement("a");
@@ -2113,7 +2361,6 @@ const CONFIG = {
     onScrollParallax();
   }
 
-  setupLogoFallback();
   renderStaticFromConfig();
   renderPackages();
   renderBonuses();
