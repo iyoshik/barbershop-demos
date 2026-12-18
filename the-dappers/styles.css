@@ -519,14 +519,43 @@ textarea {
 }
 
 .cert-card {
-  border-color: rgba(200, 157, 84, 0.72);
+  border-color: rgba(200, 157, 84, 0.78);
   background:
-    radial-gradient(circle at 50% 0%, rgba(200, 157, 84, 0.1), transparent 48%),
-    radial-gradient(circle at 10% 96%, rgba(13, 27, 19, 0.82), transparent 54%),
-    linear-gradient(156deg, #16181E 0%, #101217 55%, #0F1613 100%);
+    radial-gradient(circle at 50% 8%, rgba(200, 157, 84, 0.08), transparent 46%),
+    radial-gradient(circle at 10% 96%, rgba(13, 27, 19, 0.7), transparent 52%),
+    #0E0F12;
   box-shadow:
-    0 22px 46px rgba(0, 0, 0, 0.6),
+    0 22px 46px rgba(0, 0, 0, 0.62),
     0 0 32px rgba(200, 157, 84, 0.14);
+}
+
+.cert-edge-diamond {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #0E0F12;
+  border: 1.2px solid rgba(200, 157, 84, 0.85);
+  transform: rotate(45deg);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cert-edge-diamond--bottom {
+  bottom: 2px;
+  left: 50%;
+  margin-left: -4.5px;
+}
+
+.cert-edge-diamond--left {
+  left: 2px;
+  top: 52%;
+  margin-top: -4.5px;
+}
+
+.cert-edge-diamond--right {
+  right: 2px;
+  top: 52%;
+  margin-top: -4.5px;
 }
 
 .cert-inner {
@@ -671,12 +700,13 @@ textarea {
 
 .cert-field-script {
   margin: 0;
-  font-family: var(--font-script);
-  font-size: 27px;
-  font-weight: 400;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 25px;
+  font-weight: 600;
   color: #E6C78A;
   line-height: 1.16;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.015em;
   text-shadow: 0 2px 12px rgba(200, 157, 84, 0.18);
   overflow-wrap: anywhere;
   max-width: 100%;
@@ -737,6 +767,16 @@ textarea {
   line-height: 1.38;
   color: #E6C78A;
   overflow-wrap: anywhere;
+}
+
+.cert-wish-ornament {
+  display: block;
+  width: 104px;
+  max-width: 100%;
+  height: 22px;
+  margin: 0 auto;
+  pointer-events: none;
+  opacity: 0.92;
 }
 
 /* Clean Poster Footer Inside Certificate (4 QR Row + Barbershop Contacts, no heavy box) */
@@ -815,11 +855,11 @@ textarea {
   color: rgba(232, 202, 144, 0.88);
 }
 
-/* 4 Compact Golden QR Codes Row on Certificate (exact certificate_poster_4qr_2027.jpg layout) */
+/* 4 Compact Golden QR Codes Row on Certificate (certificate_clean_final_2027.jpg) */
 .cert-qr-row-4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  gap: 8px;
   margin-bottom: 6px;
 }
 
@@ -830,36 +870,37 @@ textarea {
   flex-direction: column;
   align-items: center;
   gap: 5px;
-  padding: 6px 4px;
+  padding: 4px 2px;
   border-radius: 8px;
-  background: rgba(14, 15, 18, 0.92);
-  border: 1px solid rgba(200, 157, 84, 0.36);
+  background: transparent;
+  border: none;
   text-align: center;
-  transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
+  transition: transform 140ms ease, opacity 140ms ease;
 }
 
-.qr-card:hover {
-  border-color: var(--accent);
-  background: var(--surface-active);
+.qr-card:hover .qr-img {
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 14px rgba(200, 157, 84, 0.28);
 }
 
 .qr-card:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .qr-img {
   display: block;
-  width: 60px;
-  height: 60px;
+  width: 66px;
+  height: 66px;
   max-width: 100%;
-  border-radius: 6px;
-  border: 1px solid rgba(139, 109, 54, 0.42);
+  border-radius: 7px;
+  border: 1.5px solid rgba(200, 157, 84, 0.72);
   background: #0E0F12;
   object-fit: contain;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .qr-caption {
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--accent-bright);
@@ -3039,7 +3080,7 @@ textarea {
   }
 
   .cert-field-script {
-    font-size: 24px;
+    font-size: 22px;
   }
 
   .cert-wish-plaque-tag {
@@ -3052,12 +3093,12 @@ textarea {
   }
 
   .qr-img {
-    width: 52px;
-    height: 52px;
+    width: 58px;
+    height: 58px;
   }
 
   .qr-caption {
-    font-size: 9px;
+    font-size: 9.5px;
   }
 
   .panel-inner {

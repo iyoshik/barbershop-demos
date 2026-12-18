@@ -746,11 +746,11 @@ const CONFIG = {
     const qrTgSrc = getActiveQrTgSrc();
     const adminPhone = (CONFIG.phone || "").trim();
 
-    if (els.certVcardAddress) els.certVcardAddress.textContent = CONFIG.addressFull;
+    if (els.certVcardAddress) els.certVcardAddress.textContent = CONFIG.addressShort;
     if (els.certVcardMeta) {
       const metaParts = [CONFIG.schedule, CONFIG.bookingUrl.replace(/^https?:\/\//, "")];
       if (adminPhone) metaParts.push(adminPhone);
-      els.certVcardMeta.textContent = metaParts.join(" · ");
+      els.certVcardMeta.textContent = metaParts.join(" • ");
     }
 
     if (els.certQrBookingLink) els.certQrBookingLink.href = CONFIG.bookingUrl;
@@ -1407,7 +1407,7 @@ const CONFIG = {
     ctx.font = "600 24px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
     ctx.fillText(CONFIG.docSubtitle, W / 2, cursorY + 44);
 
-    // Clean Centered Vertical Calligraphic Fields (NO brackets, NO horizontal lines, NO date/serial/price!)
+    // Clean Centered Vertical Italic Serif Fields matching certificate_clean_final_2027.jpg (NO brackets, NO lines, NO date/serial/price!)
     const stacks = [
       ["КОМУ", cleanName],
       ["ПОСЛУГА", pkg.title],
@@ -1415,19 +1415,19 @@ const CONFIG = {
       ["ВІД КОГО", cleanSender || "—"]
     ];
 
-    let stackY = cursorY + 102;
+    let stackY = cursorY + 100;
     ctx.textAlign = "center";
     stacks.forEach(([cap, val]) => {
       ctx.fillStyle = "#C89D54";
       ctx.font = "700 18px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText(cap, W / 2, stackY);
 
-      const scriptSize = String(val).length > 24 ? 36 : 44;
+      const valSize = String(val).length > 24 ? 35 : 42;
       ctx.fillStyle = val === "—" ? "rgba(230, 199, 138, 0.56)" : "#E6C78A";
-      ctx.font = `400 ${scriptSize}px 'Marck Script', 'Cormorant Garamond', Georgia, serif`;
+      ctx.font = `italic 600 ${valSize}px 'Cormorant Garamond', Georgia, serif`;
       ctx.fillText(val, W / 2, stackY + 42);
 
-      stackY += 86;
+      stackY += 84;
     });
 
     // Ornamental Double-Bordered Holiday Plaque
@@ -1454,11 +1454,35 @@ const CONFIG = {
     ctx.font = "italic 27px 'Cormorant Garamond', Georgia, serif";
     const wishLines = wrapCanvasText(ctx, cleanWish ? `«${cleanWish}»` : `«${CONFIG.wishPresets[0]}»`, W - 280);
     wishLines.slice(0, 2).forEach((line, i) => {
-      ctx.fillText(line, W / 2, plaqueY + plaqueH + 40 + i * 32);
+      ctx.fillText(line, W / 2, plaqueY + plaqueH + 38 + i * 30);
     });
 
+    // Subtle Gold Hanging Bauble Flourish Below Wish (certificate_clean_final_2027.jpg)
+    const ornY = plaqueY + plaqueH + (wishLines.length > 1 ? 84 : 62);
+    ctx.save();
+    ctx.strokeStyle = "rgba(200, 157, 84, 0.65)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 110, ornY);
+    ctx.lineTo(W / 2 - 22, ornY);
+    ctx.moveTo(W / 2 + 22, ornY);
+    ctx.lineTo(W / 2 + 110, ornY);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(W / 2, ornY);
+    ctx.lineTo(W / 2, ornY + 10);
+    ctx.stroke();
+    ctx.fillStyle = "#14161B";
+    ctx.strokeStyle = "#C89D54";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(W / 2, ornY + 19, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
     // 4 Proportional Branded QR Codes Row ABOVE Barbershop Contacts
-    const qrY = plaqueY + plaqueH + 114;
+    const qrY = ornY + 42;
     const qrSize = 136;
     const qrGap = 44;
     const totalQrW = qrSize * 4 + qrGap * 3;
@@ -1473,8 +1497,8 @@ const CONFIG = {
       const qx = startQrX + idx * (qrSize + qrGap);
       if (item.img && item.img.complete && item.img.naturalWidth > 0) {
         drawContained(ctx, item.img, qx, qrY, qrSize, qrSize);
-        ctx.strokeStyle = "rgba(200, 157, 84, 0.55)";
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(200, 157, 84, 0.72)";
+        ctx.lineWidth = 2.4;
         ctx.strokeRect(qx, qrY, qrSize, qrSize);
       }
       ctx.textAlign = "center";
@@ -1483,22 +1507,22 @@ const CONFIG = {
       ctx.fillText(item.label, qx + qrSize / 2, qrY + qrSize + 26);
     });
 
-    // Barbershop Contact Footer below 4 QRs
-    const contactY = qrY + qrSize + 72;
+    // Barbershop Contact Footer below 4 QRs (exact certificate_clean_final_2027.jpg 3-line structure)
+    const contactY = qrY + qrSize + 70;
     ctx.textAlign = "center";
     ctx.fillStyle = "#C89D54";
     ctx.font = "700 22px 'Manrope', -apple-system, sans-serif";
-    ctx.fillText("THE DAPPERS BARBERSHOP · ДНІПРО", W / 2, contactY);
+    ctx.fillText("THE DAPPERS BARBERSHOP • ДНІПРО", W / 2, contactY);
 
     ctx.fillStyle = "#E8E2D5";
     ctx.font = "500 19px 'Manrope', -apple-system, sans-serif";
-    ctx.fillText(CONFIG.addressFull, W / 2, contactY + 32);
+    ctx.fillText(CONFIG.addressShort, W / 2, contactY + 32);
 
     const scheduleParts = [CONFIG.schedule, CONFIG.bookingUrl.replace(/^https?:\/\//, "")];
     if (adminPhone) scheduleParts.push(adminPhone);
     ctx.fillStyle = "#B5AEA0";
     ctx.font = "500 18px 'Manrope', -apple-system, sans-serif";
-    ctx.fillText(scheduleParts.join(" · "), W / 2, contactY + 62);
+    ctx.fillText(scheduleParts.join(" • "), W / 2, contactY + 62);
 
     try {
       const link = document.createElement("a");
