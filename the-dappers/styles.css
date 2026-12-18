@@ -838,12 +838,12 @@ textarea {
   color: rgba(232, 202, 144, 0.88);
 }
 
-/* 4 Branded Clickable QR Code Tiles (Site, Telegram, Instagram, YouTube — Obsidian & Gold) */
-.qr-grid-4 {
+/* 4 Compact Golden QR Codes Row on Certificate (exact certificate_poster_4qr_2027.jpg layout) */
+.cert-qr-row-4 {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 6px;
 }
 
 .qr-card {
@@ -852,10 +852,10 @@ textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 10px 8px;
-  border-radius: var(--radius-sm);
-  background: rgba(23, 25, 30, 0.88);
+  gap: 5px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  background: rgba(14, 15, 18, 0.92);
   border: 1px solid rgba(200, 157, 84, 0.36);
   text-align: center;
   transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
@@ -867,39 +867,27 @@ textarea {
 }
 
 .qr-card:active {
-  transform: scale(0.985);
+  transform: scale(0.98);
 }
 
 .qr-img {
   display: block;
-  width: 96px;
-  height: 96px;
+  width: 60px;
+  height: 60px;
   max-width: 100%;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid rgba(139, 109, 54, 0.42);
   background: #0E0F12;
   object-fit: contain;
 }
 
-.cert-qr-strip .qr-img {
-  width: 82px;
-  height: 82px;
-}
-
 .qr-caption {
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--accent-bright);
-  line-height: 1.2;
-}
-
-.qr-sub {
-  font-size: 10.5px;
-  font-weight: 500;
-  color: var(--text-muted);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+  line-height: 1.15;
+  white-space: nowrap;
 }
 
 /* Hidden Admin Toolbar (visible only in Admin Mode) */
@@ -1457,6 +1445,12 @@ textarea {
   color: var(--accent);
   pointer-events: none;
   line-height: 1;
+}
+
+.client-contacts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
 .delivery-contact-block {
@@ -3075,13 +3069,12 @@ textarea {
   }
 
   .qr-img {
-    width: 86px;
-    height: 86px;
+    width: 52px;
+    height: 52px;
   }
 
-  .cert-qr-strip .qr-img {
-    width: 74px;
-    height: 74px;
+  .qr-caption {
+    font-size: 9px;
   }
 
   .panel-inner {

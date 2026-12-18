@@ -136,6 +136,9 @@ const CONFIG = {
     bonus: CONFIG.bonuses[0],
     recipientName: "",
     senderName: "",
+    clientPhone: "",
+    clientTelegram: "",
+    clientViber: "",
     wish: CONFIG.wishPresets[0],
     deliveryId: CONFIG.deliveryMethods[0].id,
     deliveryContacts: {
@@ -193,7 +196,11 @@ const CONFIG = {
     bonusSelect: document.getElementById("bonus-select"),
     wishPresets: document.getElementById("wish-presets"),
     wishInput: document.getElementById("wish-input"),
+    clientPhoneInput: document.getElementById("client-phone-input"),
+    clientTgInput: document.getElementById("client-tg-input"),
+    clientViberInput: document.getElementById("client-viber-input"),
     deliverySelect: document.getElementById("delivery-select"),
+    deliveryContactBlock: document.getElementById("delivery-contact-block"),
     deliveryContactLabel: document.getElementById("delivery-contact-label"),
     deliveryContactInput: document.getElementById("delivery-contact-input"),
     formStart: document.getElementById("form-start"),
@@ -203,13 +210,6 @@ const CONFIG = {
     confirmPackBtn: document.getElementById("confirm-pack-btn"),
     reviewEditBtn: document.getElementById("review-edit-btn"),
     ctaHelper: document.getElementById("cta-helper"),
-
-    brandAddressLine: document.getElementById("brand-address-line"),
-    footerQrSiteLink: document.getElementById("footer-qr-site-link"),
-    footerQrTgLink: document.getElementById("footer-qr-tg-link"),
-    footerQrTgImg: document.getElementById("footer-qr-tg-img"),
-    footerQrIgLink: document.getElementById("footer-qr-ig-link"),
-    footerQrYtLink: document.getElementById("footer-qr-yt-link"),
 
     overlay: document.getElementById("envelope-overlay"),
     overlayBackdrop: document.getElementById("overlay-backdrop"),
@@ -339,7 +339,16 @@ const CONFIG = {
   }
 
   function getActiveDeliveryContact() {
-    return (state.deliveryContacts[state.deliveryId] || "").trim();
+    if (state.deliveryId === "email" || state.deliveryId === "instagram") {
+      return (state.deliveryContacts[state.deliveryId] || "").trim();
+    }
+    if (state.deliveryId === "telegram") {
+      return (state.clientTelegram || state.clientPhone || "").trim();
+    }
+    if (state.deliveryId === "viber") {
+      return (state.clientViber || state.clientPhone || "").trim();
+    }
+    return (state.clientPhone || state.clientTelegram || state.clientViber || "").trim();
   }
 
   function isElectronicChannel(deliveryId) {
@@ -359,6 +368,9 @@ const CONFIG = {
       state.recipientName.trim().toLowerCase(),
       state.senderName.trim().toLowerCase(),
       state.wish.trim().toLowerCase(),
+      state.clientPhone.trim().toLowerCase(),
+      state.clientTelegram.trim().toLowerCase(),
+      state.clientViber.trim().toLowerCase(),
       state.deliveryId,
       getActiveDeliveryContact().toLowerCase()
     ].join("|");
@@ -465,6 +477,7 @@ const CONFIG = {
       const cols = [
         "orderId", "serial", "issueDate", "createdAt", "packageTitle", "price", "bonus",
         "recipient", "sender", "wish", "certificateType",
+        "clientPhone", "clientTelegram", "clientViber",
         "deliveryChannel", "deliveryLabel", "deliveryContact",
         "paymentMethod", "paymentStatus", "paidAt", "adminApproved", "approvedAt",
         "deliveryStatus", "sentAt", "adminRoute"
@@ -584,7 +597,7 @@ const CONFIG = {
     });
   }
 
-  // 100% CLEAN Certificate Text for Client / Print / Email (service + bonus only, zero price or technical lines)
+  // 100% CLEAN Certificate Text (certificate_poster_4qr_2027.jpg: ONLY КОМУ, ПОСЛУГА, БОНУС, ВІД КОГО — zero date/serial/price/contacts!)
   function buildCleanCertificateText() {
     const pkg = getActivePackage();
     const cleanName = state.recipientName.trim();
@@ -602,18 +615,11 @@ const CONFIG = {
       "────────────────────────",
       `КОМУ: ${cleanName || "—"}`,
       `ПОСЛУГА: ${pkg.title}`,
-      `БОНУС: ${cleanBonus}`
-    ];
-
-    if (cleanSender) {
-      lines.push(`ВІД КОГО: ${cleanSender}`);
-    }
-
-    lines.push(
-      `ДАТА ВИДАЧІ: ${state.issueDate}   ${state.serial}`,
+      `БОНУС: ${cleanBonus}`,
+      `ВІД КОГО: ${cleanSender || "—"}`,
       "────────────────────────",
       `З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027`
-    );
+    ];
 
     if (cleanWish) {
       lines.push(`ПОБАЖАННЯ: «${cleanWish}»`);
@@ -637,7 +643,7 @@ const CONFIG = {
     return lines.join("\n");
   }
 
-  // Internal Admin Order Payload (keeps package price + delivery channel + contact for admin ONLY!)
+  // Internal Admin Order Payload (keeps ID, serial, date, price, client Phone/TG/Viber & channel for admin ONLY!)
   function buildAdminRequestMessage() {
     const pkg = getActivePackage();
     const delivery = getActiveDelivery();
@@ -657,12 +663,15 @@ const CONFIG = {
     const adminLines = [
       "",
       "────────────────────────",
-      `ID заявки: ${order ? order.orderId : "—"}`,
+      `ID заявки: ${order ? order.orderId : "—"} (${state.serial} · ${state.issueDate})`,
       `Вартість пакета: ${pkg.price}`,
       `Бонус: ${state.bonus}`,
       `Тип: ${certTypeLabel}`,
       `Канал отримання: ${delivery.label}`,
-      `${delivery.contactLabel}: ${contactVal || "не вказано"}`,
+      `Телефон клієнта: ${state.clientPhone.trim() || "не вказано"}`,
+      `Telegram клієнта: ${state.clientTelegram.trim() || "не вказано"}`,
+      `Viber клієнта: ${state.clientViber.trim() || "не вказано"}`,
+      `Контакт доставки: ${contactVal || "не вказано"}`,
       `Спосіб оплати: ${payMethodLabel}`,
       `Статус оплати: ${payStatus}`
     ];
@@ -739,7 +748,7 @@ const CONFIG = {
 
     if (els.certVcardAddress) els.certVcardAddress.textContent = CONFIG.addressFull;
     if (els.certVcardMeta) {
-      const metaParts = [CONFIG.schedule];
+      const metaParts = [CONFIG.schedule, CONFIG.bookingUrl.replace(/^https?:\/\//, "")];
       if (adminPhone) metaParts.push(adminPhone);
       els.certVcardMeta.textContent = metaParts.join(" · ");
     }
@@ -757,17 +766,6 @@ const CONFIG = {
     if (els.ctaHelper) {
       els.ctaHelper.textContent = "Спочатку покажемо готовий сертифікат для перевірки, потім упакуємо у конверт";
     }
-
-    if (els.brandAddressLine) {
-      const addrParts = [CONFIG.addressShort, CONFIG.schedule];
-      if (adminPhone) addrParts.push(adminPhone);
-      els.brandAddressLine.textContent = addrParts.join(" · ");
-    }
-    if (els.footerQrSiteLink) els.footerQrSiteLink.href = CONFIG.bookingUrl;
-    if (els.footerQrTgLink) els.footerQrTgLink.href = tgUrl;
-    if (els.footerQrTgImg) els.footerQrTgImg.src = qrTgSrc;
-    if (els.footerQrIgLink) els.footerQrIgLink.href = CONFIG.instagramUrl;
-    if (els.footerQrYtLink) els.footerQrYtLink.href = CONFIG.youtubeUrl;
 
     if (els.overlayVcardAddress) els.overlayVcardAddress.textContent = CONFIG.addressShort;
     if (els.overlayVcardSchedule) {
@@ -900,6 +898,10 @@ const CONFIG = {
 
   function syncDeliveryContactField() {
     const method = getActiveDelivery();
+    const needsExtraField = method.id === "email" || method.id === "instagram";
+    if (els.deliveryContactBlock) {
+      els.deliveryContactBlock.hidden = !needsExtraField;
+    }
     if (els.deliveryContactLabel) {
       els.deliveryContactLabel.textContent = method.contactLabel;
     }
@@ -949,6 +951,9 @@ const CONFIG = {
       sender: state.senderName.trim(),
       wish: state.wish.trim(),
       certificateType: electronic ? "electronic" : "envelope",
+      clientPhone: state.clientPhone.trim(),
+      clientTelegram: state.clientTelegram.trim(),
+      clientViber: state.clientViber.trim(),
       deliveryChannel: delivery.id,
       deliveryLabel: delivery.label,
       deliveryContact: getActiveDeliveryContact(),
@@ -1229,12 +1234,11 @@ const CONFIG = {
     }
 
     if (els.senderRow && els.senderValue) {
+      els.senderRow.hidden = false;
       if (cleanSender) {
-        els.senderRow.hidden = false;
         els.senderValue.textContent = cleanSender;
         els.senderValue.classList.remove("is-empty");
       } else {
-        els.senderRow.hidden = true;
         els.senderValue.textContent = "—";
         els.senderValue.classList.add("is-empty");
       }
@@ -1403,47 +1407,44 @@ const CONFIG = {
     ctx.font = "600 24px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
     ctx.fillText(CONFIG.docSubtitle, W / 2, cursorY + 44);
 
-    // Clean Certificate Fields ONLY (service + bonus only, zero price or delivery/contact info)
+    // Clean Certificate Fields ONLY (exact certificate_poster_4qr_2027.jpg: КОМУ, ПОСЛУГА, БОНУС, ВІД КОГО — ZERO date, serial, price or client contacts!)
     const rows = [
       ["КОМУ:", cleanName],
       ["ПОСЛУГА:", pkg.title],
-      ["БОНУС:", state.bonus]
+      ["БОНУС:", state.bonus],
+      ["ВІД КОГО:", cleanSender || "—"]
     ];
-    if (cleanSender) {
-      rows.push(["ВІД КОГО:", cleanSender]);
-    }
-    rows.push(["ДАТА ВИДАЧІ:", `${state.issueDate}   ·   ${state.serial}`]);
 
-    let rowY = cursorY + 122;
+    let rowY = cursorY + 126;
     const leftX = 126;
     const rightX = W - 126;
     rows.forEach(([label, val]) => {
       ctx.textAlign = "left";
       ctx.fillStyle = "#B5AEA0";
-      ctx.font = "600 23px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.font = "600 24px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText(label, leftX, rowY);
 
       ctx.textAlign = "right";
       ctx.fillStyle = label.includes("ПОСЛУГА") ? "#C89D54" : "#E8E2D5";
-      ctx.font = "700 27px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.font = "700 28px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText(val, rightX, rowY);
 
-      ctx.strokeStyle = "rgba(139, 109, 54, 0.44)";
+      ctx.strokeStyle = "rgba(139, 109, 54, 0.48)";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(leftX, rowY + 18);
       ctx.lineTo(rightX, rowY + 18);
       ctx.stroke();
-      rowY += 74;
+      rowY += 78;
     });
 
     // Holiday Plaque & Wish
     const plaqueY = rowY + 18;
     ctx.fillStyle = "rgba(13, 27, 19, 0.74)";
-    ctx.fillRect(126, plaqueY, W - 252, 114);
+    ctx.fillRect(126, plaqueY, W - 252, 118);
     ctx.strokeStyle = "rgba(200, 157, 84, 0.68)";
     ctx.lineWidth = 2;
-    ctx.strokeRect(126, plaqueY, W - 252, 114);
+    ctx.strokeRect(126, plaqueY, W - 252, 118);
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#C89D54";
@@ -1452,27 +1453,14 @@ const CONFIG = {
 
     ctx.fillStyle = "#E2C17A";
     ctx.font = "italic 28px 'Cormorant Garamond', Georgia, serif";
-    const wishLines = wrapCanvasText(ctx, cleanWish ? `«${cleanWish}»` : "«З найкращими побажаннями»", W - 320);
+    const wishLines = wrapCanvasText(ctx, cleanWish ? `«${cleanWish}»` : `«${CONFIG.wishPresets[0]}»`, W - 320);
     wishLines.slice(0, 2).forEach((line, i) => {
       ctx.fillText(line, W / 2, plaqueY + 78 + i * 30);
     });
 
-    // Barbershop Contact Header
-    const contactY = plaqueY + 150;
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#C89D54";
-    ctx.font = "700 22px 'Manrope', -apple-system, sans-serif";
-    ctx.fillText("THE DAPPERS BARBERSHOP · ДНІПРО", W / 2, contactY);
-
-    const scheduleParts = [CONFIG.addressShort, CONFIG.schedule];
-    if (adminPhone) scheduleParts.push(adminPhone);
-    ctx.fillStyle = "#E8E2D5";
-    ctx.font = "500 19px 'Manrope', -apple-system, sans-serif";
-    ctx.fillText(scheduleParts.join(" · "), W / 2, contactY + 32);
-
-    // 4 Proportional Branded QR Codes (Site, Telegram, Instagram, YouTube)
-    const qrY = contactY + 56;
-    const qrSize = 132;
+    // 4 Proportional Branded QR Codes Row ABOVE Barbershop Contacts (exact certificate_poster_4qr_2027.jpg order!)
+    const qrY = plaqueY + 148;
+    const qrSize = 136;
     const qrGap = 44;
     const totalQrW = qrSize * 4 + qrGap * 3;
     const startQrX = Math.round((W - totalQrW) / 2);
@@ -1492,9 +1480,26 @@ const CONFIG = {
       }
       ctx.textAlign = "center";
       ctx.fillStyle = "#E2C17A";
-      ctx.font = "600 17px 'Manrope', -apple-system, sans-serif";
-      ctx.fillText(item.label, qx + qrSize / 2, qrY + qrSize + 24);
+      ctx.font = "600 18px 'Manrope', -apple-system, sans-serif";
+      ctx.fillText(item.label, qx + qrSize / 2, qrY + qrSize + 26);
     });
+
+    // Barbershop Contact Footer below 4 QRs
+    const contactY = qrY + qrSize + 72;
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#C89D54";
+    ctx.font = "700 22px 'Manrope', -apple-system, sans-serif";
+    ctx.fillText("THE DAPPERS BARBERSHOP · ДНІПРО", W / 2, contactY);
+
+    ctx.fillStyle = "#E8E2D5";
+    ctx.font = "500 19px 'Manrope', -apple-system, sans-serif";
+    ctx.fillText(CONFIG.addressFull, W / 2, contactY + 32);
+
+    const scheduleParts = [CONFIG.schedule, CONFIG.bookingUrl.replace(/^https?:\/\//, "")];
+    if (adminPhone) scheduleParts.push(adminPhone);
+    ctx.fillStyle = "#B5AEA0";
+    ctx.font = "500 18px 'Manrope', -apple-system, sans-serif";
+    ctx.fillText(scheduleParts.join(" · "), W / 2, contactY + 62);
 
     try {
       const link = document.createElement("a");
@@ -1638,6 +1643,27 @@ const CONFIG = {
       state.wish = event.target.value;
       updateUI();
     });
+
+    if (els.clientPhoneInput) {
+      els.clientPhoneInput.addEventListener("input", (event) => {
+        state.clientPhone = event.target.value;
+        updateOverlayContent();
+      });
+    }
+
+    if (els.clientTgInput) {
+      els.clientTgInput.addEventListener("input", (event) => {
+        state.clientTelegram = event.target.value;
+        updateOverlayContent();
+      });
+    }
+
+    if (els.clientViberInput) {
+      els.clientViberInput.addEventListener("input", (event) => {
+        state.clientViber = event.target.value;
+        updateOverlayContent();
+      });
+    }
 
     if (els.deliverySelect) {
       els.deliverySelect.addEventListener("change", (event) => {

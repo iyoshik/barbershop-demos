@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=2027-20">
+  <link rel="stylesheet" href="styles.css?v=2027-21">
 </head>
 <body>
   <div class="page">
@@ -147,6 +147,46 @@
               ></textarea>
             </div>
 
+            <!-- Client Base Contacts (for fulfillment only — NEVER printed on certificate) -->
+            <div class="control-block">
+              <label class="control-label" for="client-phone-input">Телефон для зв'язку</label>
+              <input
+                id="client-phone-input"
+                class="text-input"
+                type="tel"
+                inputmode="tel"
+                maxlength="24"
+                autocomplete="tel"
+                placeholder="+38 (0__) ___-__-__"
+              >
+            </div>
+
+            <div class="client-contacts-grid">
+              <div class="control-block">
+                <label class="control-label" for="client-tg-input">Telegram</label>
+                <input
+                  id="client-tg-input"
+                  class="text-input"
+                  type="text"
+                  maxlength="40"
+                  autocomplete="off"
+                  placeholder="@username"
+                >
+              </div>
+              <div class="control-block">
+                <label class="control-label" for="client-viber-input">Viber</label>
+                <input
+                  id="client-viber-input"
+                  class="text-input"
+                  type="tel"
+                  inputmode="tel"
+                  maxlength="24"
+                  autocomplete="tel"
+                  placeholder="+38 (0__) ..."
+                >
+              </div>
+            </div>
+
             <div class="control-block">
               <label class="control-label" for="delivery-select">Спосіб отримання</label>
               <div class="select-wrap">
@@ -168,8 +208,8 @@
                 autocomplete="email"
                 placeholder="name@example.com"
               >
-              <p class="field-privacy-note">Контакт потрібен лише для доставки — на самому сертифікаті не відображається</p>
             </div>
+            <p class="field-privacy-note">Контактні дані використовуються лише для доставки та зв'язку — на самому сертифікаті не відображаються</p>
 
             <div class="cta-block">
               <button
@@ -228,11 +268,11 @@
                 <p id="cert-doc-subtitle" class="cert-doc-subtitle">НА ПОСЛУГИ БАРБЕРШОПУ</p>
               </div>
 
-              <!-- Clean Printable Certificate Fields (service + bonus only, zero price or technical lines) -->
+              <!-- Clean Printable Certificate Fields (certificate_poster_4qr_2027.jpg: ONLY КОМУ, ПОСЛУГА, БОНУС, ВІД КОГО) -->
               <div class="cert-structured-grid">
                 <dl class="cert-fields">
                   <div class="cert-field-row">
-                    <dt>Для кого:</dt>
+                    <dt>Кому:</dt>
                     <dd id="cert-recipient-value" class="is-empty">—</dd>
                   </div>
                   <div class="cert-field-row">
@@ -243,13 +283,9 @@
                     <dt>Бонус:</dt>
                     <dd id="cert-bonus-value">Гоління</dd>
                   </div>
-                  <div class="cert-field-row" id="cert-sender-row" hidden>
+                  <div class="cert-field-row" id="cert-sender-row">
                     <dt>Від кого:</dt>
                     <dd id="cert-sender-value" class="is-empty">—</dd>
-                  </div>
-                  <div class="cert-field-row cert-field-row--meta">
-                    <dt>Дата видачі:</dt>
-                    <dd><span id="cert-issue-date">18.12.2026</span> · <span id="cert-serial">№ 2027-017</span></dd>
                   </div>
                 </dl>
               </div>
@@ -260,30 +296,30 @@
                 <p id="cert-wish-preview" class="cert-wish-preview">«Щоб у 2027-му рівними були не лише канти, а й справи!»</p>
               </div>
 
-              <!-- Built-In Barbershop Contact Block + 4 Branded Clickable QR Codes (Site, Telegram, Instagram, YouTube) -->
+              <!-- 4 Compact Golden QR Codes Row + Barbershop Contacts (exact certificate_poster_4qr_2027.jpg order) -->
               <div class="cert-mini-vcard">
-                <div class="cert-mini-vcard-head">THE DAPPERS BARBERSHOP · ДНІПРО</div>
-                <div class="cert-mini-vcard-lines">
-                  <span id="cert-vcard-address">Дніпро, вул. Короленка, 2К, ЖК «MOZART», 2-й поверх</span>
-                  <span id="cert-vcard-meta">Пн–Нд 10:00–21:00</span>
-                </div>
-                <div class="qr-grid-4 cert-qr-strip">
-                  <a id="cert-qr-booking-link" class="qr-card" href="https://dappers.altegio.me" target="_blank" rel="noopener noreferrer">
+                <div class="cert-qr-row-4">
+                  <a id="cert-qr-booking-link" class="qr-card qr-card--compact" href="https://dappers.altegio.me" target="_blank" rel="noopener noreferrer">
                     <img id="qr-booking-img" class="qr-img" src="assets/decor/qr_booking.png" alt="QR Сайт" width="240" height="240" decoding="async">
                     <span class="qr-caption">Сайт</span>
                   </a>
-                  <a id="cert-qr-tg-link" class="qr-card" href="https://t.me/Vl_Yosh" target="_blank" rel="noopener noreferrer">
+                  <a id="cert-qr-tg-link" class="qr-card qr-card--compact" href="https://t.me/Vl_Yosh" target="_blank" rel="noopener noreferrer">
                     <img id="qr-tg-img" class="qr-img" src="assets/decor/qr_tg_test.png" alt="QR Telegram" width="240" height="240" decoding="async">
                     <span class="qr-caption">Telegram</span>
                   </a>
-                  <a id="cert-qr-ig-link" class="qr-card" href="https://instagram.com/the_dappers" target="_blank" rel="noopener noreferrer">
+                  <a id="cert-qr-ig-link" class="qr-card qr-card--compact" href="https://instagram.com/the_dappers" target="_blank" rel="noopener noreferrer">
                     <img id="qr-ig-img" class="qr-img" src="assets/decor/qr_instagram.png" alt="QR Instagram" width="240" height="240" decoding="async">
                     <span class="qr-caption">Instagram</span>
                   </a>
-                  <a id="cert-qr-yt-link" class="qr-card" href="https://youtube.com/@the_dappers" target="_blank" rel="noopener noreferrer">
+                  <a id="cert-qr-yt-link" class="qr-card qr-card--compact" href="https://youtube.com/@the_dappers" target="_blank" rel="noopener noreferrer">
                     <img id="qr-yt-img" class="qr-img" src="assets/decor/qr_youtube.png" alt="QR YouTube" width="240" height="240" decoding="async">
                     <span class="qr-caption">YouTube</span>
                   </a>
+                </div>
+                <div class="cert-mini-vcard-head">THE DAPPERS BARBERSHOP · ДНІПРО</div>
+                <div class="cert-mini-vcard-lines">
+                  <span id="cert-vcard-address">Дніпро, вул. Короленка, 2К, ЖК «MOZART», 2-й поверх</span>
+                  <span id="cert-vcard-meta">Пн–Нд 10:00–21:00 · dappers.altegio.me</span>
                 </div>
               </div>
             </div>
@@ -326,32 +362,6 @@
             <button id="registry-export-json-btn" class="btn-chip btn-chip--sm btn-chip--gold" type="button">Експорт JSON</button>
             <button id="registry-clear-btn" class="btn-chip btn-chip--sm btn-chip--muted" type="button">Очистити</button>
           </div>
-        </div>
-      </section>
-
-      <!-- 4 Branded Clickable QR Codes (NO old vcard plaque, NO duplicate buttons) -->
-      <section class="brand-qr-showcase" aria-label="Посилання та QR-коди THE DAPPERS">
-        <div class="brand-qr-head">
-          <p class="brand-qr-kicker">THE DAPPERS · ДНІПРО</p>
-          <p id="brand-address-line" class="brand-qr-meta">вул. Короленка, 2К, ЖК «MOZART», 2-й поверх · Пн–Нд 10:00–21:00</p>
-        </div>
-        <div class="qr-grid-4">
-          <a id="footer-qr-site-link" class="qr-card" href="https://dappers.altegio.me" target="_blank" rel="noopener noreferrer">
-            <img class="qr-img" src="assets/decor/qr_booking.png" alt="QR Сайт THE DAPPERS" width="240" height="240" loading="lazy" decoding="async">
-            <span class="qr-caption">Сайт</span>
-          </a>
-          <a id="footer-qr-tg-link" class="qr-card" href="https://t.me/Vl_Yosh" target="_blank" rel="noopener noreferrer">
-            <img id="footer-qr-tg-img" class="qr-img" src="assets/decor/qr_tg_test.png" alt="QR Telegram THE DAPPERS" width="240" height="240" loading="lazy" decoding="async">
-            <span class="qr-caption">Telegram</span>
-          </a>
-          <a id="footer-qr-ig-link" class="qr-card" href="https://instagram.com/the_dappers" target="_blank" rel="noopener noreferrer">
-            <img class="qr-img" src="assets/decor/qr_instagram.png" alt="QR Instagram THE DAPPERS" width="240" height="240" loading="lazy" decoding="async">
-            <span class="qr-caption">Instagram</span>
-          </a>
-          <a id="footer-qr-yt-link" class="qr-card" href="https://youtube.com/@the_dappers" target="_blank" rel="noopener noreferrer">
-            <img class="qr-img" src="assets/decor/qr_youtube.png" alt="QR YouTube THE DAPPERS" width="240" height="240" loading="lazy" decoding="async">
-            <span class="qr-caption">YouTube</span>
-          </a>
         </div>
       </section>
 
@@ -744,6 +754,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2027-20"></script>
+  <script src="app.js?v=2027-21"></script>
 </body>
 </html>
