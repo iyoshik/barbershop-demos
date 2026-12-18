@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=2027-18">
+  <link rel="stylesheet" href="styles.css?v=2027-19">
 </head>
 <body>
   <div class="page">
@@ -125,6 +125,16 @@
             </div>
 
             <div class="control-block">
+              <label class="control-label" for="bonus-select">Бонус</label>
+              <div class="select-wrap">
+                <select id="bonus-select" class="text-input select-input" aria-label="Оберіть бонус до сертифіката">
+                  <!-- Rendered by app.js -->
+                </select>
+                <span class="select-chevron" aria-hidden="true">&#9662;</span>
+              </div>
+            </div>
+
+            <div class="control-block">
               <span class="control-label" id="wish-group-label">Новорічне побажання</span>
               <div class="wish-presets" role="group" aria-labelledby="wish-group-label" id="wish-presets">
                 <!-- Rendered by app.js -->
@@ -219,7 +229,7 @@
                 <p id="cert-doc-subtitle" class="cert-doc-subtitle">НА ПОСЛУГИ БАРБЕРШОПУ</p>
               </div>
 
-              <!-- Clean Printable Certificate Fields (ZERO technical delivery/contact data!) -->
+              <!-- Clean Printable Certificate Fields (service + bonus only, zero price or technical lines) -->
               <div class="cert-structured-grid">
                 <dl class="cert-fields">
                   <div class="cert-field-row">
@@ -227,12 +237,12 @@
                     <dd id="cert-recipient-value" class="is-empty">—</dd>
                   </div>
                   <div class="cert-field-row">
-                    <dt>Пакет:</dt>
-                    <dd id="cert-package-name">Стрижка комплексна</dd>
+                    <dt>Послуга:</dt>
+                    <dd id="cert-package-name" class="is-gold">Стрижка комплексна</dd>
                   </div>
                   <div class="cert-field-row">
-                    <dt>Сума / номінал:</dt>
-                    <dd id="cert-package-price" class="is-gold">800–1 100 грн</dd>
+                    <dt>Бонус:</dt>
+                    <dd id="cert-bonus-value">Гоління</dd>
                   </div>
                   <div class="cert-field-row" id="cert-sender-row" hidden>
                     <dt>Від кого:</dt>
@@ -240,7 +250,7 @@
                   </div>
                   <div class="cert-field-row cert-field-row--meta">
                     <dt>Дата видачі:</dt>
-                    <dd><span id="cert-issue-date">17.12.2026</span> · <span id="cert-serial">№ 2027-017</span></dd>
+                    <dd><span id="cert-issue-date">18.12.2026</span> · <span id="cert-serial">№ 2027-017</span></dd>
                   </div>
                 </dl>
               </div>
@@ -251,23 +261,29 @@
                 <p id="cert-wish-preview" class="cert-wish-preview">«З Новим роком 2027!»</p>
               </div>
 
-              <!-- Built-In Barbershop Contact Block + Scannable Branded QR Codes -->
+              <!-- Built-In Barbershop Contact Block + 4 Branded Clickable QR Codes (Site, Telegram, Instagram, YouTube) -->
               <div class="cert-mini-vcard">
                 <div class="cert-mini-vcard-head">THE DAPPERS BARBERSHOP · ДНІПРО</div>
                 <div class="cert-mini-vcard-lines">
                   <span id="cert-vcard-address">Дніпро, вул. Короленка, 2К, ЖК «MOZART», 2-й поверх</span>
                   <span id="cert-vcard-meta">Пн–Нд 10:00–21:00</span>
                 </div>
-                <div class="cert-qr-strip">
+                <div class="qr-grid-4 cert-qr-strip">
                   <a id="cert-qr-booking-link" class="qr-card" href="https://dappers.altegio.me" target="_blank" rel="noopener noreferrer">
-                    <img id="qr-booking-img" class="qr-img" src="assets/decor/qr_booking.png" alt="QR онлайн-запис" width="186" height="186" decoding="async">
-                    <span class="qr-caption">Онлайн-запис</span>
-                    <span class="qr-sub">dappers.altegio.me &#8599;</span>
+                    <img id="qr-booking-img" class="qr-img" src="assets/decor/qr_booking.png" alt="QR Сайт" width="240" height="240" decoding="async">
+                    <span class="qr-caption">Сайт</span>
                   </a>
                   <a id="cert-qr-tg-link" class="qr-card" href="https://t.me/Vl_Yosh" target="_blank" rel="noopener noreferrer">
-                    <img id="qr-tg-img" class="qr-img" src="assets/decor/qr_tg_test.png" alt="QR Telegram" width="186" height="186" decoding="async">
+                    <img id="qr-tg-img" class="qr-img" src="assets/decor/qr_tg_test.png" alt="QR Telegram" width="240" height="240" decoding="async">
                     <span class="qr-caption">Telegram</span>
-                    <span id="cert-qr-tg-handle" class="qr-sub">@Vl_Yosh &#8599;</span>
+                  </a>
+                  <a id="cert-qr-ig-link" class="qr-card" href="https://instagram.com/the_dappers" target="_blank" rel="noopener noreferrer">
+                    <img id="qr-ig-img" class="qr-img" src="assets/decor/qr_instagram.png" alt="QR Instagram" width="240" height="240" decoding="async">
+                    <span class="qr-caption">Instagram</span>
+                  </a>
+                  <a id="cert-qr-yt-link" class="qr-card" href="https://youtube.com/@the_dappers" target="_blank" rel="noopener noreferrer">
+                    <img id="qr-yt-img" class="qr-img" src="assets/decor/qr_youtube.png" alt="QR YouTube" width="240" height="240" decoding="async">
+                    <span class="qr-caption">YouTube</span>
                   </a>
                 </div>
               </div>
@@ -314,63 +330,46 @@
         </div>
       </section>
 
-      <!-- Mini Business Card with Corner-Anchored Full Garland (clickable QR cards only, no duplicate buttons) -->
-      <div class="plaque-shell">
-        <div class="garland-rig garland-rig--panel" data-garland="vcard" aria-hidden="true">
-          <img class="garland-rope-img" src="assets/decor/rope_pine_arch.png" alt="" width="912" height="396" loading="lazy" decoding="async">
+      <!-- 4 Branded Clickable QR Codes (NO old vcard plaque, NO duplicate buttons) -->
+      <section class="brand-qr-showcase" aria-label="Посилання та QR-коди THE DAPPERS">
+        <div class="brand-qr-head">
+          <p class="brand-qr-kicker">THE DAPPERS · ДНІПРО</p>
+          <p id="brand-address-line" class="brand-qr-meta">вул. Короленка, 2К, ЖК «MOZART», 2-й поверх · Пн–Нд 10:00–21:00</p>
         </div>
+        <div class="qr-grid-4">
+          <a id="footer-qr-site-link" class="qr-card" href="https://dappers.altegio.me" target="_blank" rel="noopener noreferrer">
+            <img class="qr-img" src="assets/decor/qr_booking.png" alt="QR Сайт THE DAPPERS" width="240" height="240" loading="lazy" decoding="async">
+            <span class="qr-caption">Сайт</span>
+          </a>
+          <a id="footer-qr-tg-link" class="qr-card" href="https://t.me/Vl_Yosh" target="_blank" rel="noopener noreferrer">
+            <img id="footer-qr-tg-img" class="qr-img" src="assets/decor/qr_tg_test.png" alt="QR Telegram THE DAPPERS" width="240" height="240" loading="lazy" decoding="async">
+            <span class="qr-caption">Telegram</span>
+          </a>
+          <a id="footer-qr-ig-link" class="qr-card" href="https://instagram.com/the_dappers" target="_blank" rel="noopener noreferrer">
+            <img class="qr-img" src="assets/decor/qr_instagram.png" alt="QR Instagram THE DAPPERS" width="240" height="240" loading="lazy" decoding="async">
+            <span class="qr-caption">Instagram</span>
+          </a>
+          <a id="footer-qr-yt-link" class="qr-card" href="https://youtube.com/@the_dappers" target="_blank" rel="noopener noreferrer">
+            <img class="qr-img" src="assets/decor/qr_youtube.png" alt="QR YouTube THE DAPPERS" width="240" height="240" loading="lazy" decoding="async">
+            <span class="qr-caption">YouTube</span>
+          </a>
+        </div>
+      </section>
 
-        <section class="framed-block vcard" aria-labelledby="vcard-title">
-          <div class="panel-inner">
-            <div class="vcard-header">
-              <div>
-                <p class="vcard-kicker">Міні-візитка</p>
-                <h2 id="vcard-title" class="vcard-title">THE DAPPERS</h2>
-              </div>
-              <span id="vcard-hours-pill" class="vcard-hours-pill">Пн–Нд 10:00–21:00</span>
-            </div>
-
-            <dl class="vcard-details">
-              <div class="vcard-row">
-                <dt>Адреса</dt>
-                <dd id="vcard-address">Дніпро, вул. Короленка, 2К, ЖК «MOZART», 2-й поверх</dd>
-              </div>
-              <div class="vcard-row">
-                <dt>Графік</dt>
-                <dd id="vcard-schedule">Пн–Нд 10:00–21:00</dd>
-              </div>
-              <div class="vcard-row">
-                <dt>Telegram</dt>
-                <dd><a id="vcard-tg-inline" class="vcard-inline-link" href="https://t.me/Vl_Yosh" target="_blank" rel="noopener noreferrer">@Vl_Yosh</a></dd>
-              </div>
-              <div class="vcard-row" id="vcard-phone-row" hidden>
-                <dt>Телефон</dt>
-                <dd><a id="vcard-phone-link" class="vcard-inline-link" href="#"></a></dd>
-              </div>
-            </dl>
-
-            <ul id="vcard-notes" class="vcard-notes">
-              <li>Вартість послуги залежить від категорії майстра</li>
-              <li>Діють знижки на комплекси</li>
-              <li>Паркінг — за дзвінком адміністратору</li>
-            </ul>
-
-            <!-- Branded Clickable QR Codes inside Mini Business Card (no duplicate buttons below) -->
-            <div class="vcard-qr-grid">
-              <a id="vcard-qr-booking-link" class="qr-card" href="https://dappers.altegio.me" target="_blank" rel="noopener noreferrer">
-                <img class="qr-img" src="assets/decor/qr_booking.png" alt="QR онлайн-запис" width="186" height="186" loading="lazy" decoding="async">
-                <span class="qr-caption">Онлайн-запис</span>
-                <span class="qr-sub">dappers.altegio.me &#8599;</span>
-              </a>
-              <a id="vcard-qr-tg-link" class="qr-card" href="https://t.me/Vl_Yosh" target="_blank" rel="noopener noreferrer">
-                <img id="vcard-qr-tg-img" class="qr-img" src="assets/decor/qr_tg_test.png" alt="QR Telegram" width="186" height="186" loading="lazy" decoding="async">
-                <span class="qr-caption">Telegram</span>
-                <span id="vcard-qr-tg-handle" class="qr-sub">@Vl_Yosh &#8599;</span>
-              </a>
-            </div>
-          </div>
-        </section>
-      </div>
+      <!-- Blended Festive Footer Scene (replaces old business card; melts smoothly into #0E0F12) -->
+      <section class="footer-scene-section" aria-hidden="true">
+        <div class="footer-scene-frame">
+          <img
+            class="footer-scene-img"
+            src="assets/decor/footer_scene_2027.jpg"
+            alt=""
+            width="1344"
+            height="756"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
@@ -427,7 +426,7 @@
                     <span class="env-mini-year">2027</span>
                   </div>
                   <p id="env-card-package" class="env-mini-pkg">Стрижка комплексна</p>
-                  <p id="env-card-price" class="env-mini-price">800–1 100 грн</p>
+                  <p id="env-card-bonus" class="env-mini-price">Бонус: Гоління</p>
                   <p id="env-card-recipient" class="env-mini-to">Для кого: —</p>
                 </div>
               </div>
@@ -498,8 +497,12 @@
                 <dd id="env-sum-from">—</dd>
               </div>
               <div class="env-summary-row">
-                <dt>Пакет</dt>
-                <dd id="env-sum-package">Стрижка комплексна (800–1 100 грн)</dd>
+                <dt>Послуга</dt>
+                <dd id="env-sum-package">Стрижка комплексна</dd>
+              </div>
+              <div class="env-summary-row">
+                <dt>Бонус</dt>
+                <dd id="env-sum-bonus">Гоління</dd>
               </div>
               <div class="env-summary-row">
                 <dt>Побажання</dt>
@@ -601,6 +604,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2027-18"></script>
+  <script src="app.js?v=2027-19"></script>
 </body>
 </html>

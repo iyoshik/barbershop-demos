@@ -10,10 +10,14 @@ const CONFIG = {
   qrBookingSrc: "assets/decor/qr_booking.png",
   qrTgTestSrc: "assets/decor/qr_tg_test.png",
   qrTgBrandSrc: "assets/decor/qr_tg_brand.png",
+  qrInstagramSrc: "assets/decor/qr_instagram.png",
+  qrYoutubeSrc: "assets/decor/qr_youtube.png",
   addressShort: "вул. Короленка, 2К, ЖК «MOZART», 2-й поверх",
   addressFull: "Дніпро, вул. Короленка, 2К, ЖК «MOZART», 2-й поверх",
   schedule: "Пн–Нд 10:00–21:00",
   bookingUrl: "https://dappers.altegio.me",
+  instagramUrl: "https://instagram.com/the_dappers",
+  youtubeUrl: "https://youtube.com/@the_dappers",
   brandTelegram: "the_dappers",
   contactType: "tg",
   contactValue: "Vl_Yosh",
@@ -50,6 +54,11 @@ const CONFIG = {
       price: "от 600 грн",
       desc: "Камуфляж бороди або волосся, догляд чи підбір образу."
     }
+  ],
+  bonuses: [
+    "Гоління",
+    "Ваксинг",
+    "Маска-скраб для шкіри голови"
   ],
   wishPresets: [
     "З Новим роком 2027!",
@@ -123,6 +132,7 @@ const CONFIG = {
 
   const state = {
     packageId: CONFIG.packages[0].id,
+    bonus: CONFIG.bonuses[0],
     recipientName: "",
     senderName: "",
     wish: CONFIG.wishPresets[0],
@@ -146,7 +156,7 @@ const CONFIG = {
     docTitle: document.getElementById("cert-doc-title"),
     docSubtitle: document.getElementById("cert-doc-subtitle"),
     packageName: document.getElementById("cert-package-name"),
-    packagePrice: document.getElementById("cert-package-price"),
+    bonusValue: document.getElementById("cert-bonus-value"),
     recipientValue: document.getElementById("cert-recipient-value"),
     senderRow: document.getElementById("cert-sender-row"),
     senderValue: document.getElementById("cert-sender-value"),
@@ -157,9 +167,12 @@ const CONFIG = {
     certVcardMeta: document.getElementById("cert-vcard-meta"),
     certQrBookingLink: document.getElementById("cert-qr-booking-link"),
     certQrTgLink: document.getElementById("cert-qr-tg-link"),
-    certQrTgHandle: document.getElementById("cert-qr-tg-handle"),
+    certQrIgLink: document.getElementById("cert-qr-ig-link"),
+    certQrYtLink: document.getElementById("cert-qr-yt-link"),
     qrBookingImg: document.getElementById("qr-booking-img"),
     qrTgImg: document.getElementById("qr-tg-img"),
+    qrIgImg: document.getElementById("qr-ig-img"),
+    qrYtImg: document.getElementById("qr-yt-img"),
 
     adminCertBar: document.getElementById("admin-cert-bar"),
     adminExitBtn: document.getElementById("admin-exit-btn"),
@@ -176,6 +189,7 @@ const CONFIG = {
     recipientInput: document.getElementById("recipient-input"),
     recipientClear: document.getElementById("recipient-clear"),
     senderInput: document.getElementById("sender-input"),
+    bonusSelect: document.getElementById("bonus-select"),
     wishPresets: document.getElementById("wish-presets"),
     wishInput: document.getElementById("wish-input"),
     deliverySelect: document.getElementById("delivery-select"),
@@ -189,24 +203,19 @@ const CONFIG = {
     reviewEditBtn: document.getElementById("review-edit-btn"),
     ctaHelper: document.getElementById("cta-helper"),
 
-    vcardHoursPill: document.getElementById("vcard-hours-pill"),
-    vcardAddress: document.getElementById("vcard-address"),
-    vcardSchedule: document.getElementById("vcard-schedule"),
-    vcardTgInline: document.getElementById("vcard-tg-inline"),
-    vcardPhoneRow: document.getElementById("vcard-phone-row"),
-    vcardPhoneLink: document.getElementById("vcard-phone-link"),
-    vcardNotes: document.getElementById("vcard-notes"),
-    vcardQrBookingLink: document.getElementById("vcard-qr-booking-link"),
-    vcardQrTgLink: document.getElementById("vcard-qr-tg-link"),
-    vcardQrTgImg: document.getElementById("vcard-qr-tg-img"),
-    vcardQrTgHandle: document.getElementById("vcard-qr-tg-handle"),
+    brandAddressLine: document.getElementById("brand-address-line"),
+    footerQrSiteLink: document.getElementById("footer-qr-site-link"),
+    footerQrTgLink: document.getElementById("footer-qr-tg-link"),
+    footerQrTgImg: document.getElementById("footer-qr-tg-img"),
+    footerQrIgLink: document.getElementById("footer-qr-ig-link"),
+    footerQrYtLink: document.getElementById("footer-qr-yt-link"),
 
     overlay: document.getElementById("envelope-overlay"),
     overlayBackdrop: document.getElementById("overlay-backdrop"),
     overlayClose: document.getElementById("overlay-close"),
     envelopeStage: document.getElementById("envelope-stage"),
     envCardPackage: document.getElementById("env-card-package"),
-    envCardPrice: document.getElementById("env-card-price"),
+    envCardBonus: document.getElementById("env-card-bonus"),
     envCardRecipient: document.getElementById("env-card-recipient"),
     envSummaryScenario: document.getElementById("env-summary-scenario"),
     envSumTo: document.getElementById("env-sum-to"),
@@ -214,6 +223,7 @@ const CONFIG = {
     envSumFrom: document.getElementById("env-sum-from"),
     envSumDelivery: document.getElementById("env-sum-delivery"),
     envSumPackage: document.getElementById("env-sum-package"),
+    envSumBonus: document.getElementById("env-sum-bonus"),
     envSumWish: document.getElementById("env-sum-wish"),
     envSumSerial: document.getElementById("env-sum-serial"),
 
@@ -344,6 +354,7 @@ const CONFIG = {
   function makeOrderFingerprint() {
     return [
       state.packageId,
+      state.bonus.trim().toLowerCase(),
       state.recipientName.trim().toLowerCase(),
       state.senderName.trim().toLowerCase(),
       state.wish.trim().toLowerCase(),
@@ -451,7 +462,7 @@ const CONFIG = {
 
     toCsv() {
       const cols = [
-        "orderId", "serial", "issueDate", "createdAt", "packageTitle", "price",
+        "orderId", "serial", "issueDate", "createdAt", "packageTitle", "price", "bonus",
         "recipient", "sender", "wish", "certificateType",
         "deliveryChannel", "deliveryLabel", "deliveryContact",
         "paymentMethod", "paymentStatus", "paidAt", "adminApproved", "approvedAt",
@@ -572,12 +583,13 @@ const CONFIG = {
     });
   }
 
-  // 100% CLEAN Certificate Text for Client / Email / Direct / Viber (ZERO technical or admin info!)
+  // 100% CLEAN Certificate Text for Client / Print / Email (service + bonus only, zero price or technical lines)
   function buildCleanCertificateText() {
     const pkg = getActivePackage();
     const cleanName = state.recipientName.trim();
     const cleanSender = state.senderName.trim();
     const cleanWish = state.wish.trim();
+    const cleanBonus = (state.bonus || CONFIG.bonuses[0]).trim();
     const adminPhone = (CONFIG.phone || "").trim();
     const tgHandle = getActiveTelegramHandle();
     const tgUrl = getActiveTelegramUrl();
@@ -588,8 +600,8 @@ const CONFIG = {
       `${CONFIG.docTitle} — ${CONFIG.docSubtitle}`,
       "────────────────────────",
       `КОМУ: ${cleanName || "—"}`,
-      `ПАКЕТ: ${pkg.title}`,
-      `СУМА / НОМІНАЛ: ${pkg.price}`
+      `ПОСЛУГА: ${pkg.title}`,
+      `БОНУС: ${cleanBonus}`
     ];
 
     if (cleanSender) {
@@ -611,26 +623,29 @@ const CONFIG = {
       `THE DAPPERS BARBERSHOP · ДНІПРО`,
       `Адреса: ${CONFIG.addressFull}`,
       `Графік: ${CONFIG.schedule}`,
-      `Telegram: @${tgHandle} (${tgUrl})`
+      `Сайт: ${CONFIG.bookingUrl}`,
+      `Telegram: @${tgHandle} (${tgUrl})`,
+      `Instagram: ${CONFIG.instagramUrl}`,
+      `YouTube: ${CONFIG.youtubeUrl}`
     );
 
     if (adminPhone) {
       lines.push(`Телефон: ${adminPhone}`);
     }
 
-    lines.push(`Онлайн-запис: ${CONFIG.bookingUrl}`);
     return lines.join("\n");
   }
 
-  // Internal Admin Order Payload (routed to @Vl_Yosh in testMode; hidden from regular clients!)
+  // Internal Admin Order Payload (keeps package price + delivery channel + contact for admin ONLY!)
   function buildAdminRequestMessage() {
+    const pkg = getActivePackage();
     const delivery = getActiveDelivery();
     const contactVal = getActiveDeliveryContact();
     const cleanCert = buildCleanCertificateText();
     const order = state.activeOrder;
     const payStatus = order
       ? formatPaymentLabel(order.paymentStatus)
-      : (isElectronicChannel(delivery.id) ? "Очікує оплати" : "При отриманні");
+      : "Очікує вибору оплати";
     const certTypeLabel = isElectronicChannel(delivery.id) ? "Електронний" : "У фірмовому конверті";
     const approvalStatus = order && order.adminApproved ? "Підтверджено ✓" : "Потребує підтвердження";
 
@@ -642,6 +657,8 @@ const CONFIG = {
       "",
       "────────────────────────",
       `ID заявки: ${order ? order.orderId : "—"}`,
+      `Вартість пакета: ${pkg.price}`,
+      `Бонус: ${state.bonus}`,
       `Тип: ${certTypeLabel}`,
       `Канал отримання: ${delivery.label}`,
       `${delivery.contactLabel}: ${contactVal || "не вказано"}`,
@@ -728,46 +745,28 @@ const CONFIG = {
 
     if (els.certQrBookingLink) els.certQrBookingLink.href = CONFIG.bookingUrl;
     if (els.certQrTgLink) els.certQrTgLink.href = tgUrl;
-    if (els.certQrTgHandle) els.certQrTgHandle.textContent = `@${tgHandle} ↗`;
+    if (els.certQrIgLink) els.certQrIgLink.href = CONFIG.instagramUrl;
+    if (els.certQrYtLink) els.certQrYtLink.href = CONFIG.youtubeUrl;
     if (els.qrBookingImg) els.qrBookingImg.src = CONFIG.qrBookingSrc;
     if (els.qrTgImg) els.qrTgImg.src = qrTgSrc;
+    if (els.qrIgImg) els.qrIgImg.src = CONFIG.qrInstagramSrc;
+    if (els.qrYtImg) els.qrYtImg.src = CONFIG.qrYoutubeSrc;
 
     if (els.reviewCtaText) els.reviewCtaText.textContent = "Перевірити сертифікат";
     if (els.ctaHelper) {
       els.ctaHelper.textContent = "Спочатку покажемо готовий сертифікат для перевірки, потім упакуємо у конверт";
     }
 
-    if (els.vcardHoursPill) els.vcardHoursPill.textContent = CONFIG.schedule;
-    if (els.vcardAddress) els.vcardAddress.textContent = CONFIG.addressFull;
-    if (els.vcardSchedule) els.vcardSchedule.textContent = CONFIG.schedule;
-    if (els.vcardTgInline) {
-      els.vcardTgInline.href = tgUrl;
-      els.vcardTgInline.textContent = `@${tgHandle}`;
+    if (els.brandAddressLine) {
+      const addrParts = [CONFIG.addressShort, CONFIG.schedule];
+      if (adminPhone) addrParts.push(adminPhone);
+      els.brandAddressLine.textContent = addrParts.join(" · ");
     }
-
-    if (els.vcardPhoneRow && els.vcardPhoneLink) {
-      if (adminPhone) {
-        els.vcardPhoneRow.hidden = false;
-        els.vcardPhoneLink.textContent = adminPhone;
-        els.vcardPhoneLink.href = `tel:${adminPhone.replace(/[^\d+]/g, "")}`;
-      } else {
-        els.vcardPhoneRow.hidden = true;
-      }
-    }
-
-    if (els.vcardNotes) {
-      els.vcardNotes.innerHTML = "";
-      CONFIG.notes.forEach((note) => {
-        const li = document.createElement("li");
-        li.textContent = note;
-        els.vcardNotes.appendChild(li);
-      });
-    }
-
-    if (els.vcardQrBookingLink) els.vcardQrBookingLink.href = CONFIG.bookingUrl;
-    if (els.vcardQrTgLink) els.vcardQrTgLink.href = tgUrl;
-    if (els.vcardQrTgImg) els.vcardQrTgImg.src = qrTgSrc;
-    if (els.vcardQrTgHandle) els.vcardQrTgHandle.textContent = `@${tgHandle} ↗`;
+    if (els.footerQrSiteLink) els.footerQrSiteLink.href = CONFIG.bookingUrl;
+    if (els.footerQrTgLink) els.footerQrTgLink.href = tgUrl;
+    if (els.footerQrTgImg) els.footerQrTgImg.src = qrTgSrc;
+    if (els.footerQrIgLink) els.footerQrIgLink.href = CONFIG.instagramUrl;
+    if (els.footerQrYtLink) els.footerQrYtLink.href = CONFIG.youtubeUrl;
 
     if (els.overlayVcardAddress) els.overlayVcardAddress.textContent = CONFIG.addressShort;
     if (els.overlayVcardSchedule) {
@@ -850,6 +849,21 @@ const CONFIG = {
     });
   }
 
+  function renderBonuses() {
+    if (!els.bonusSelect) return;
+    els.bonusSelect.innerHTML = "";
+    CONFIG.bonuses.forEach((bonusName) => {
+      const opt = document.createElement("option");
+      opt.value = bonusName;
+      opt.textContent = bonusName;
+      if (bonusName === state.bonus) {
+        opt.selected = true;
+      }
+      els.bonusSelect.appendChild(opt);
+    });
+    els.bonusSelect.value = state.bonus;
+  }
+
   function renderWishPresets() {
     els.wishPresets.innerHTML = "";
     CONFIG.wishPresets.forEach((presetText) => {
@@ -929,6 +943,7 @@ const CONFIG = {
       packageId: pkg.id,
       packageTitle: pkg.title,
       price: pkg.price,
+      bonus: state.bonus,
       recipient: state.recipientName.trim() || "—",
       sender: state.senderName.trim(),
       wish: state.wish.trim(),
@@ -1153,7 +1168,7 @@ const CONFIG = {
     const cleanWish = state.wish.trim();
 
     els.envCardPackage.textContent = pkg.title;
-    els.envCardPrice.textContent = pkg.price;
+    if (els.envCardBonus) els.envCardBonus.textContent = `Бонус: ${state.bonus}`;
     els.envCardRecipient.textContent = `Для кого: ${cleanName || "—"}`;
 
     if (els.envSummaryScenario) {
@@ -1167,7 +1182,8 @@ const CONFIG = {
       els.envSumFrom.textContent = cleanSender || "—";
     }
     if (els.envSumDelivery) els.envSumDelivery.textContent = delivery.label;
-    els.envSumPackage.textContent = `${pkg.title} (${pkg.price})`;
+    els.envSumPackage.textContent = pkg.title;
+    if (els.envSumBonus) els.envSumBonus.textContent = state.bonus;
     els.envSumWish.textContent = cleanWish || "—";
     if (els.envSumSerial) els.envSumSerial.textContent = `${state.issueDate} · ${state.serial}`;
 
@@ -1188,6 +1204,10 @@ const CONFIG = {
       chip.setAttribute("aria-pressed", String(chip.dataset.preset === cleanWish));
     });
 
+    if (els.bonusSelect && els.bonusSelect.value !== state.bonus) {
+      els.bonusSelect.value = state.bonus;
+    }
+
     if (els.deliverySelect && els.deliverySelect.value !== state.deliveryId) {
       els.deliverySelect.value = state.deliveryId;
     }
@@ -1195,7 +1215,7 @@ const CONFIG = {
     if (els.docTitle) els.docTitle.textContent = CONFIG.docTitle;
     if (els.docSubtitle) els.docSubtitle.textContent = CONFIG.docSubtitle;
     els.packageName.textContent = pkg.title;
-    els.packagePrice.textContent = pkg.price;
+    if (els.bonusValue) els.bonusValue.textContent = state.bonus;
     if (els.issueDate) els.issueDate.textContent = state.issueDate;
     if (els.serial) els.serial.textContent = state.serial;
 
@@ -1382,18 +1402,18 @@ const CONFIG = {
     ctx.font = "600 24px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
     ctx.fillText(CONFIG.docSubtitle, W / 2, cursorY + 44);
 
-    // Clean Certificate Fields ONLY (ZERO delivery channel or buyer contact info!)
+    // Clean Certificate Fields ONLY (service + bonus only, zero price or delivery/contact info)
     const rows = [
       ["КОМУ:", cleanName],
-      ["ПАКЕТ:", pkg.title],
-      ["СУМА / НОМІНАЛ:", pkg.price]
+      ["ПОСЛУГА:", pkg.title],
+      ["БОНУС:", state.bonus]
     ];
     if (cleanSender) {
       rows.push(["ВІД КОГО:", cleanSender]);
     }
     rows.push(["ДАТА ВИДАЧІ:", `${state.issueDate}   ·   ${state.serial}`]);
 
-    let rowY = cursorY + 126;
+    let rowY = cursorY + 122;
     const leftX = 126;
     const rightX = W - 126;
     rows.forEach(([label, val]) => {
@@ -1403,8 +1423,8 @@ const CONFIG = {
       ctx.fillText(label, leftX, rowY);
 
       ctx.textAlign = "right";
-      ctx.fillStyle = label.includes("СУМА") ? "#C89D54" : "#E8E2D5";
-      ctx.font = "700 28px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillStyle = label.includes("ПОСЛУГА") ? "#C89D54" : "#E8E2D5";
+      ctx.font = "700 27px 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText(val, rightX, rowY);
 
       ctx.strokeStyle = "rgba(139, 109, 54, 0.44)";
@@ -1413,74 +1433,67 @@ const CONFIG = {
       ctx.moveTo(leftX, rowY + 18);
       ctx.lineTo(rightX, rowY + 18);
       ctx.stroke();
-      rowY += 78;
+      rowY += 74;
     });
 
-    // Holiday Plaque & Wish (fix_ref_02 / ref_05)
-    const plaqueY = rowY + 24;
+    // Holiday Plaque & Wish
+    const plaqueY = rowY + 18;
     ctx.fillStyle = "rgba(13, 27, 19, 0.74)";
-    ctx.fillRect(126, plaqueY, W - 252, 122);
+    ctx.fillRect(126, plaqueY, W - 252, 114);
     ctx.strokeStyle = "rgba(200, 157, 84, 0.68)";
     ctx.lineWidth = 2;
-    ctx.strokeRect(126, plaqueY, W - 252, 122);
+    ctx.strokeRect(126, plaqueY, W - 252, 114);
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#C89D54";
     ctx.font = "700 20px 'Manrope', -apple-system, sans-serif";
-    ctx.fillText("З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027", W / 2, plaqueY + 42);
+    ctx.fillText("З НОВИМ РОКОМ 2027 · HAPPY NEW YEAR 2027", W / 2, plaqueY + 38);
 
     ctx.fillStyle = "#E2C17A";
-    ctx.font = "italic 29px 'Cormorant Garamond', Georgia, serif";
+    ctx.font = "italic 28px 'Cormorant Garamond', Georgia, serif";
     const wishLines = wrapCanvasText(ctx, cleanWish ? `«${cleanWish}»` : "«З найкращими побажаннями»", W - 320);
     wishLines.slice(0, 2).forEach((line, i) => {
-      ctx.fillText(line, W / 2, plaqueY + 84 + i * 30);
+      ctx.fillText(line, W / 2, plaqueY + 78 + i * 30);
     });
 
-    // Bottom Barbershop Contact Block + Scannable Branded QR Codes (proportional square QRs!)
-    const qrY = plaqueY + 156;
-    const qrSize = 148;
-    if (els.qrBookingImg && els.qrBookingImg.complete && els.qrBookingImg.naturalWidth > 0) {
-      drawContained(ctx, els.qrBookingImg, 134, qrY, qrSize, qrSize);
-      ctx.strokeStyle = "rgba(200, 157, 84, 0.55)";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(134, qrY, qrSize, qrSize);
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#E2C17A";
-      ctx.font = "600 17px 'Manrope', -apple-system, sans-serif";
-      ctx.fillText("Онлайн-запис", 134 + qrSize / 2, qrY + qrSize + 24);
-    }
-
-    if (els.qrTgImg && els.qrTgImg.complete && els.qrTgImg.naturalWidth > 0) {
-      const rightQrX = W - 134 - qrSize;
-      drawContained(ctx, els.qrTgImg, rightQrX, qrY, qrSize, qrSize);
-      ctx.strokeStyle = "rgba(200, 157, 84, 0.55)";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(rightQrX, qrY, qrSize, qrSize);
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#E2C17A";
-      ctx.font = "600 17px 'Manrope', -apple-system, sans-serif";
-      ctx.fillText(`@${tgHandle}`, rightQrX + qrSize / 2, qrY + qrSize + 24);
-    }
-
-    // Center Barbershop Contact Info between QRs
+    // Barbershop Contact Header
+    const contactY = plaqueY + 150;
     ctx.textAlign = "center";
     ctx.fillStyle = "#C89D54";
     ctx.font = "700 22px 'Manrope', -apple-system, sans-serif";
-    ctx.fillText("THE DAPPERS BARBERSHOP · ДНІПРО", W / 2, qrY + 34);
+    ctx.fillText("THE DAPPERS BARBERSHOP · ДНІПРО", W / 2, contactY);
 
-    ctx.fillStyle = "#E8E2D5";
-    ctx.font = "500 20px 'Manrope', -apple-system, sans-serif";
-    ctx.fillText(CONFIG.addressShort, W / 2, qrY + 70);
-
-    const scheduleParts = [CONFIG.schedule];
+    const scheduleParts = [CONFIG.addressShort, CONFIG.schedule];
     if (adminPhone) scheduleParts.push(adminPhone);
-    ctx.fillStyle = "#B5AEA0";
+    ctx.fillStyle = "#E8E2D5";
     ctx.font = "500 19px 'Manrope', -apple-system, sans-serif";
-    ctx.fillText(scheduleParts.join(" · "), W / 2, qrY + 104);
+    ctx.fillText(scheduleParts.join(" · "), W / 2, contactY + 32);
 
-    ctx.fillStyle = "#E2C17A";
-    ctx.font = "600 20px 'Manrope', -apple-system, sans-serif";
-    ctx.fillText(`${CONFIG.bookingUrl.replace(/^https?:\/\//, "")}  ·  @${tgHandle}`, W / 2, qrY + 140);
+    // 4 Proportional Branded QR Codes (Site, Telegram, Instagram, YouTube)
+    const qrY = contactY + 56;
+    const qrSize = 132;
+    const qrGap = 44;
+    const totalQrW = qrSize * 4 + qrGap * 3;
+    const startQrX = Math.round((W - totalQrW) / 2);
+    const qrList = [
+      { img: els.qrBookingImg, label: "Сайт" },
+      { img: els.qrTgImg, label: "Telegram" },
+      { img: els.qrIgImg, label: "Instagram" },
+      { img: els.qrYtImg, label: "YouTube" }
+    ];
+    qrList.forEach((item, idx) => {
+      const qx = startQrX + idx * (qrSize + qrGap);
+      if (item.img && item.img.complete && item.img.naturalWidth > 0) {
+        drawContained(ctx, item.img, qx, qrY, qrSize, qrSize);
+        ctx.strokeStyle = "rgba(200, 157, 84, 0.55)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(qx, qrY, qrSize, qrSize);
+      }
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#E2C17A";
+      ctx.font = "600 17px 'Manrope', -apple-system, sans-serif";
+      ctx.fillText(item.label, qx + qrSize / 2, qrY + qrSize + 24);
+    });
 
     try {
       const link = document.createElement("a");
@@ -1609,6 +1622,13 @@ const CONFIG = {
     if (els.senderInput) {
       els.senderInput.addEventListener("input", (event) => {
         state.senderName = event.target.value;
+        updateUI();
+      });
+    }
+
+    if (els.bonusSelect) {
+      els.bonusSelect.addEventListener("change", (event) => {
+        state.bonus = event.target.value;
         updateUI();
       });
     }
@@ -1956,6 +1976,7 @@ const CONFIG = {
   setupLogoFallback();
   renderStaticFromConfig();
   renderPackages();
+  renderBonuses();
   renderWishPresets();
   renderDeliveryMethods();
   syncDeliveryContactField();
