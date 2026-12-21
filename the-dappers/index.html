@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@500;600;700&family=Marck+Script&display=swap">
-  <link rel="stylesheet" href="styles.css?v=2027-25">
+  <link rel="stylesheet" href="styles.css?v=2027-26">
 </head>
 <body>
   <div class="page">
@@ -577,29 +577,54 @@
             </dl>
           </section>
 
-          <!-- Step 3: Payment via Telegram Bot with Order Code -->
-          <section id="payment-choice-box" class="payment-gate-box" aria-label="Оплата через Telegram-бот">
+          <!-- Step 3: Two Payment Scenarios (Online via Telegram Bot vs Cash at Barbershop) -->
+          <section id="payment-choice-box" class="payment-gate-box" aria-label="Спосіб оплати сертифіката">
             <div class="payment-gate-head">
               <span class="payment-gate-title">Оплата сертифіката</span>
-              <span id="payment-status-pill" class="payment-status-pill is-pending">Очікує оплати</span>
+              <span id="payment-status-pill" class="payment-status-pill is-pending">Очікує вибору</span>
             </div>
-            <p id="payment-gate-note" class="payment-gate-note">Перейдіть у Telegram-бот, щоб отримати реквізити на оплату та надіслати фото або PDF чека.</p>
+            <p id="payment-gate-note" class="payment-gate-note">Оберіть зручний спосіб оплати: онлайн через Telegram-бот або готівкою при отриманні в барбершопі.</p>
 
             <div class="order-code-row">
               <span class="order-code-label">Код заявки</span>
               <code id="payment-order-code" class="order-code-value">—</code>
             </div>
 
-            <a
-              id="bot-pay-link"
-              class="btn-primary"
-              href="https://t.me/dappers_certificates_bot"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span id="bot-pay-text">Перейти в Telegram-бот для оплати</span>
-              <span class="btn-arrow" aria-hidden="true">&#8599;</span>
-            </a>
+            <div id="payment-choice-buttons" class="payment-choice-grid">
+              <a
+                id="bot-pay-link"
+                class="btn-primary"
+                href="https://t.me/dappers_certificates_bot"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span id="bot-pay-text">Оплатити онлайн у Telegram-боті</span>
+                <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+
+              <button id="pay-cash-btn" class="btn-secondary btn-secondary--accent" type="button">
+                <span id="pay-cash-text">Оплата готівкою при отриманні</span>
+              </button>
+            </div>
+
+            <div id="cash-reserved-box" class="cash-reserved-box" hidden>
+              <p id="cash-reserved-note" class="cash-reserved-note">
+                Заявку зарезервовано — оплата готівкою в барбершопі (вул. Короленка, 2К, ЖК «MOZART», Пн–Нд 10:00–21:00). Чек надсилати не потрібно.
+              </p>
+              <a
+                id="bot-cash-link"
+                class="btn-primary"
+                href="https://t.me/dappers_certificates_bot"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Підтвердити бронь у Telegram-боті</span>
+                <span class="btn-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+              <button id="cash-switch-online-btn" class="btn-secondary" type="button">
+                Перейти до онлайн-оплати
+              </button>
+            </div>
             <p id="e-delivery-status" class="e-delivery-status" hidden></p>
           </section>
 
@@ -650,6 +675,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2027-25"></script>
+  <script src="app.js?v=2027-26"></script>
 </body>
 </html>

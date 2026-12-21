@@ -1,0 +1,17 @@
+{
+  "name": "the-dappers-telegram-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Telegram bot for THE DAPPERS gift certificate payment details and receipt moderation",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.4",
+    "dotenv": "^16.4.7",
+    "grammy": "^1.35.0"
+  }
+}

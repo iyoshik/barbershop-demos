@@ -190,8 +190,15 @@ const CONFIG = {
     paymentStatusPill: document.getElementById("payment-status-pill"),
     paymentGateNote: document.getElementById("payment-gate-note"),
     paymentOrderCode: document.getElementById("payment-order-code"),
+    paymentChoiceButtons: document.getElementById("payment-choice-buttons"),
     botPayLink: document.getElementById("bot-pay-link"),
     botPayText: document.getElementById("bot-pay-text"),
+    payCashBtn: document.getElementById("pay-cash-btn"),
+    payCashText: document.getElementById("pay-cash-text"),
+    cashReservedBox: document.getElementById("cash-reserved-box"),
+    cashReservedNote: document.getElementById("cash-reserved-note"),
+    botCashLink: document.getElementById("bot-cash-link"),
+    cashSwitchOnlineBtn: document.getElementById("cash-switch-online-btn"),
     eDeliveryStatus: document.getElementById("e-delivery-status"),
 
     adminOverlayBox: document.getElementById("admin-overlay-box"),
@@ -303,9 +310,14 @@ const CONFIG = {
   }
 
   function makeUniqueOrderId() {
-    const ts = Date.now().toString(36).toUpperCase().slice(-5);
-    const rnd = Math.floor(1000 + Math.random() * 9000);
-    return `TD-2027-${ts}${rnd}`;
+    const existing = new Set(CertificateRegistry.getAll().map((r) => r.orderId));
+    for (let attempt = 0; attempt < 25; attempt += 1) {
+      const num = Math.floor(1000 + Math.random() * 9000);
+      const code = `TD-2027-${num}`;
+      if (!existing.has(code)) return code;
+    }
+    const tail = Date.now().toString(36).toUpperCase().slice(-4);
+    return `TD-2027-${tail}`;
   }
 
   function makeOrderFingerprint() {
@@ -461,13 +473,15 @@ const CONFIG = {
 
   function formatPaymentLabel(status) {
     if (status === "paid") return "Підтверджено адміном ✓";
+    if (status === "cash_reserved") return "Зарезервовано — оплата в барбершопі";
     if (status === "awaiting_receipt") return "Перехід у бот · Очікує чек";
-    return "Очікує оплати в боті";
+    return "Очікує вибору оплати";
   }
 
   function formatDeliveryStatusLabel(status) {
     if (status === "sent") return "Картинку відправлено ✓";
     if (status === "approved_ready_to_send") return "Дозволено до відправки ✓";
+    if (status === "cash_reserved") return "Наличка / в касі";
     if (status === "awaiting_admin_approval") return "Очікує перевірки чека в боті";
     if (status === "preparing") return "У підготовці (конверт)";
     return "Очікує оплати";
@@ -617,11 +631,50 @@ const CONFIG = {
     return `${cleanCert}${adminLines.join("\n")}`;
   }
 
-  function buildBotStartUrl(orderCode) {
+  function encodeBase64UrlUtf8(str, maxEncodedLen) {
+    const clean = String(str || "").trim();
+    if (!clean || maxEncodedLen < 4) return "";
+    try {
+      const toB64Url = (s) => {
+        const bytes = typeof TextEncoder !== "undefined"
+          ? Array.from(new TextEncoder().encode(s))
+          : Array.from(unescape(encodeURIComponent(s)), (c) => c.charCodeAt(0));
+        let bin = "";
+        for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+      };
+      let candidate = clean;
+      let encoded = toB64Url(candidate);
+      while (encoded.length > maxEncodedLen && candidate.length > 0) {
+        candidate = Array.from(candidate).slice(0, -1).join("");
+        encoded = candidate ? toB64Url(candidate) : "";
+      }
+      return encoded;
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function buildBotStartPayload(orderCode, mode = "online") {
+    const code = String(orderCode || "").trim().replace(/[^A-Za-z0-9_-]/g, "");
+    if (!code) return "";
+
+    const pkgIdx = Math.max(0, CONFIG.packages.findIndex((p) => p.id === state.packageId)) + 1;
+    const bonusIdx = Math.max(0, CONFIG.bonuses.indexOf(state.bonus)) + 1;
+    const deliveryChar = state.deliveryId === "email" ? "E" : (state.deliveryId === "envelope" ? "C" : "T");
+    const modeChar = mode === "cash" ? "K" : "O";
+
+    const prefix = `${code}__${pkgIdx}${bonusIdx}${deliveryChar}${modeChar}`;
+    const maxNameB64 = 64 - prefix.length - 1;
+    const nameB64 = encodeBase64UrlUtf8(state.recipientName, maxNameB64);
+    return nameB64 ? `${prefix}_${nameB64}` : prefix;
+  }
+
+  function buildBotStartUrl(orderCode, mode = "online") {
     const botUser = (CONFIG.botUsername || "dappers_certificates_bot").replace(/^@/, "");
-    const code = String(orderCode || "").trim();
-    return code
-      ? `https://t.me/${botUser}?start=${encodeURIComponent(code)}`
+    const payload = buildBotStartPayload(orderCode, mode);
+    return payload
+      ? `https://t.me/${botUser}?start=${encodeURIComponent(payload)}`
       : `https://t.me/${botUser}`;
   }
 
@@ -870,6 +923,7 @@ const CONFIG = {
       packageId: pkg.id,
       packageTitle: pkg.title,
       price: pkg.price,
+      amountUah: parseInt(String(pkg.price || "").replace(/\D/g, ""), 10) || 0,
       bonus: state.bonus,
       recipient: state.recipientName.trim() || "—",
       sender: state.senderName.trim(),
@@ -880,7 +934,7 @@ const CONFIG = {
       deliveryChannel: delivery.id,
       deliveryLabel: delivery.label,
       deliveryContact: getActiveDeliveryContact(),
-      paymentMethod: "telegram_bot",
+      paymentMethod: "online",
       paymentStatus: "pending",
       paidAt: null,
       adminApproved: false,
@@ -899,33 +953,66 @@ const CONFIG = {
     const pkg = getActivePackage();
     const order = state.activeOrder;
     const orderCode = order ? order.orderId : "";
+    const isCashReserved = Boolean(order && order.paymentStatus === "cash_reserved");
     const isAwaitingReceipt = Boolean(order && order.paymentStatus === "awaiting_receipt");
     const adminMessage = buildAdminRequestMessage();
     const adminTgUrl = buildAdminTelegramUrl(adminMessage);
-    const botStartUrl = buildBotStartUrl(orderCode);
+    const botOnlineUrl = buildBotStartUrl(orderCode, "online");
+    const botCashUrl = buildBotStartUrl(orderCode, "cash");
 
     if (els.paymentStatusPill) {
-      els.paymentStatusPill.textContent = isAwaitingReceipt ? "Очікує чек у боті" : "Очікує оплати";
+      if (isCashReserved) {
+        els.paymentStatusPill.textContent = "Зарезервовано — оплата в барбершопі";
+      } else if (isAwaitingReceipt) {
+        els.paymentStatusPill.textContent = "Очікує чек у боті";
+      } else {
+        els.paymentStatusPill.textContent = "Очікує вибору";
+      }
+      els.paymentStatusPill.classList.toggle("is-reserved", isCashReserved);
+      els.paymentStatusPill.classList.toggle("is-pending", !isCashReserved);
       els.paymentStatusPill.classList.remove("is-paid");
-      els.paymentStatusPill.classList.add("is-pending");
     }
 
     if (els.paymentGateNote) {
-      els.paymentGateNote.textContent = isAwaitingReceipt
-        ? `Надішліть фото або PDF чека в Telegram-боті за кодом ${orderCode}. Після перевірки адміністратором сертифікат буде підтверджено.`
-        : `Перейдіть у Telegram-бот, щоб отримати реквізити на оплату (${pkg.price}) та надіслати фото або PDF чека.`;
+      if (isCashReserved) {
+        els.paymentGateNote.textContent = `Заявку ${orderCode} зарезервовано під оплату готівкою (${pkg.price}) в барбершопі. Чек надсилати не потрібно.`;
+      } else if (isAwaitingReceipt) {
+        els.paymentGateNote.textContent = `У Telegram-боті натисніть «Запустити» — реквізити на ${pkg.price} та код ${orderCode} підтягнуться автоматично. Після оплати надішліть фото або PDF чека.`;
+      } else {
+        els.paymentGateNote.textContent = `Оберіть спосіб оплати (${pkg.price}): онлайн у Telegram-боті або готівкою при отриманні в барбершопі.`;
+      }
     }
 
     if (els.paymentOrderCode) {
       els.paymentOrderCode.textContent = orderCode || "—";
     }
 
+    if (els.paymentChoiceButtons) {
+      els.paymentChoiceButtons.hidden = isCashReserved;
+    }
+
+    if (els.cashReservedBox) {
+      els.cashReservedBox.hidden = !isCashReserved;
+    }
+
+    if (els.cashReservedNote) {
+      els.cashReservedNote.textContent = `Зарезервовано — оплата в барбершопі THE DAPPERS (${CONFIG.addressShort}, ${CONFIG.schedule}). Код заявки: ${orderCode || "—"}.`;
+    }
+
     if (els.botPayLink) {
-      els.botPayLink.href = botStartUrl;
+      els.botPayLink.href = botOnlineUrl;
     }
 
     if (els.botPayText) {
-      els.botPayText.textContent = `Перейти в Telegram-бот · ${pkg.price}`;
+      els.botPayText.textContent = `Оплатити онлайн у Telegram-боті · ${pkg.price}`;
+    }
+
+    if (els.payCashText) {
+      els.payCashText.textContent = "Оплата готівкою при отриманні";
+    }
+
+    if (els.botCashLink) {
+      els.botCashLink.href = botCashUrl;
     }
 
     if (els.eDeliveryStatus) {
@@ -958,13 +1045,49 @@ const CONFIG = {
       state.activeOrder = CertificateRegistry.update(
         state.activeOrder.orderId,
         {
-          paymentMethod: "telegram_bot",
+          paymentMethod: "online",
           paymentStatus: "awaiting_receipt",
           deliveryStatus: "awaiting_admin_approval"
         },
         "order.bot_opened"
       ) || state.activeOrder;
     }
+
+    renderAdminRegistry();
+    updatePaymentAndDeliveryUI();
+  }
+
+  function handleCashReserve() {
+    if (!state.activeOrder) {
+      createOrUpdateActiveOrder();
+    }
+    if (!state.activeOrder) return;
+
+    state.activeOrder = CertificateRegistry.update(
+      state.activeOrder.orderId,
+      {
+        paymentMethod: "cash",
+        paymentStatus: "cash_reserved",
+        deliveryStatus: "cash_reserved"
+      },
+      "order.cash_reserved"
+    ) || state.activeOrder;
+
+    renderAdminRegistry();
+    updatePaymentAndDeliveryUI();
+  }
+
+  function handleSwitchBackToOnline() {
+    if (!state.activeOrder) return;
+    state.activeOrder = CertificateRegistry.update(
+      state.activeOrder.orderId,
+      {
+        paymentMethod: "online",
+        paymentStatus: "pending",
+        deliveryStatus: "awaiting_payment"
+      },
+      "order.switched_online"
+    ) || state.activeOrder;
 
     renderAdminRegistry();
     updatePaymentAndDeliveryUI();
@@ -1798,6 +1921,8 @@ const CONFIG = {
     if (els.overlayCopyCleanBtn) els.overlayCopyCleanBtn.addEventListener("click", copyCleanCertificateText);
 
     if (els.botPayLink) els.botPayLink.addEventListener("click", handleBotPaymentOpen);
+    if (els.payCashBtn) els.payCashBtn.addEventListener("click", handleCashReserve);
+    if (els.cashSwitchOnlineBtn) els.cashSwitchOnlineBtn.addEventListener("click", handleSwitchBackToOnline);
 
     if (els.registryExportCsvBtn) {
       els.registryExportCsvBtn.addEventListener("click", () => {

@@ -2891,6 +2891,29 @@ textarea {
   color: var(--accent-bright, #E6C78A);
 }
 
+.payment-status-pill.is-reserved {
+  border-color: rgba(200, 157, 84, 0.72);
+  background: rgba(200, 157, 84, 0.14);
+  color: var(--accent-bright, #E6C78A);
+}
+
+.cash-reserved-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(200, 157, 84, 0.08);
+  border: 1px solid rgba(200, 157, 84, 0.36);
+}
+
+.cash-reserved-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text, #E8E2D5);
+}
+
 .btn-secondary.is-locked {
   opacity: 0.48;
   cursor: not-allowed;
