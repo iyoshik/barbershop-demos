@@ -161,30 +161,16 @@
               >
             </div>
 
-            <div class="client-contacts-grid">
-              <div class="control-block">
-                <label class="control-label" for="client-tg-input">Telegram</label>
-                <input
-                  id="client-tg-input"
-                  class="text-input"
-                  type="text"
-                  maxlength="40"
-                  autocomplete="off"
-                  placeholder="@username"
-                >
-              </div>
-              <div class="control-block">
-                <label class="control-label" for="client-viber-input">Viber</label>
-                <input
-                  id="client-viber-input"
-                  class="text-input"
-                  type="tel"
-                  inputmode="tel"
-                  maxlength="24"
-                  autocomplete="tel"
-                  placeholder="+38 (0__) ..."
-                >
-              </div>
+            <div class="control-block">
+              <label class="control-label" for="client-tg-input">Telegram</label>
+              <input
+                id="client-tg-input"
+                class="text-input"
+                type="text"
+                maxlength="40"
+                autocomplete="off"
+                placeholder="@username"
+              >
             </div>
 
             <div class="control-block">
@@ -581,56 +567,48 @@
                 <dd id="env-sum-delivery">Email</dd>
               </div>
               <div class="env-summary-row">
+                <dt>Код заявки</dt>
+                <dd id="env-sum-order-code">—</dd>
+              </div>
+              <div class="env-summary-row">
                 <dt>Номер</dt>
                 <dd id="env-sum-serial">№ 2027-017</dd>
               </div>
             </dl>
           </section>
 
-          <!-- Step 3: Payment Method Choice Under Sealed Envelope (Online vs Cash) -->
-          <section id="payment-choice-box" class="payment-gate-box" aria-label="Вибір способу оплати">
+          <!-- Step 3: Payment via Telegram Bot with Order Code -->
+          <section id="payment-choice-box" class="payment-gate-box" aria-label="Оплата через Telegram-бот">
             <div class="payment-gate-head">
-              <span class="payment-gate-title">Оберіть спосіб оплати</span>
-              <span id="payment-status-pill" class="payment-status-pill is-pending">Очікує вибору</span>
+              <span class="payment-gate-title">Оплата сертифіката</span>
+              <span id="payment-status-pill" class="payment-status-pill is-pending">Очікує оплати</span>
             </div>
-            <p id="payment-gate-note" class="payment-gate-note">Оберіть зручний варіант оплати, щоб завершити оформлення подарункового сертифіката.</p>
+            <p id="payment-gate-note" class="payment-gate-note">Перейдіть у Telegram-бот, щоб отримати реквізити на оплату та надіслати фото або PDF чека.</p>
 
-            <div id="payment-choice-buttons" class="payment-choice-grid">
-              <button id="pay-online-btn" class="btn-primary" type="button">
-                <span id="pay-online-text">Оплатити онлайн</span>
-                <span class="btn-arrow" aria-hidden="true">&#8594;</span>
-              </button>
-              <button id="pay-cash-btn" class="btn-secondary btn-secondary--accent" type="button">
-                <span id="pay-cash-text">Оплата готівкою</span>
-              </button>
+            <div class="order-code-row">
+              <span class="order-code-label">Код заявки</span>
+              <code id="payment-order-code" class="order-code-value">—</code>
             </div>
 
             <a
-              id="order-finish-btn"
+              id="bot-pay-link"
               class="btn-primary"
-              href="https://t.me/Vl_Yosh"
+              href="https://t.me/dappers_certificates_bot"
               target="_blank"
               rel="noopener noreferrer"
-              hidden
             >
-              <span id="order-finish-text">Завершити оформлення</span>
+              <span id="bot-pay-text">Перейти в Telegram-бот для оплати</span>
               <span class="btn-arrow" aria-hidden="true">&#8599;</span>
             </a>
             <p id="e-delivery-status" class="e-delivery-status" hidden></p>
           </section>
 
-          <!-- Hidden Admin-Only Approval, Print, PNG & Dispatch Tools (NEVER visible to regular clients) -->
+          <!-- Hidden Admin-Only Print, PNG & Order Payload Tools (NEVER visible to regular clients) -->
           <section id="admin-overlay-box" class="admin-export-box" hidden aria-label="Інструменти адміністратора">
             <div class="admin-export-head">
-              <span class="control-label">Адмін · Підтвердження та видача</span>
+              <span class="control-label">Адмін · Видача сертифіката</span>
               <span id="admin-order-id-tag" class="admin-export-tag">PDF / PNG / TG</span>
             </div>
-            <button id="admin-approve-btn" class="btn-chip btn-chip--gold" type="button" hidden>
-              <span id="admin-approve-text">Підтвердити оплату та дозволити відправку картинки</span>
-            </button>
-            <button id="admin-dispatch-image-btn" class="btn-chip" type="button" hidden disabled>
-              <span id="admin-dispatch-image-text">Відправити картинку клієнту (потрібна оплата + підтвердження)</span>
-            </button>
             <div class="overlay-actions-row">
               <button id="overlay-print-btn" class="btn-chip" type="button">Друкувати / PDF</button>
               <button id="overlay-png-btn" class="btn-chip btn-chip--gold" type="button">Зберегти PNG</button>

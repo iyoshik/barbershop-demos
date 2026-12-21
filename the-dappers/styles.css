@@ -2864,6 +2864,33 @@ textarea {
   line-height: 1.42;
 }
 
+.order-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(14, 15, 18, 0.72);
+  border: 1px solid rgba(200, 157, 84, 0.3);
+}
+
+.order-code-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.order-code-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent-bright, #E6C78A);
+}
+
 .btn-secondary.is-locked {
   opacity: 0.48;
   cursor: not-allowed;

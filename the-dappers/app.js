@@ -19,6 +19,7 @@ const CONFIG = {
   instagramUrl: "https://instagram.com/the_dappers",
   youtubeUrl: "https://youtube.com/@the_dappers",
   brandTelegram: "the_dappers",
+  botUsername: "dappers_certificates_bot",
   contactType: "tg",
   contactValue: "Vl_Yosh",
   phone: "",
@@ -68,15 +69,6 @@ const CONFIG = {
   ],
   deliveryMethods: [
     {
-      id: "email",
-      label: "Email",
-      contactLabel: "Email отримувача або покупця",
-      placeholder: "name@example.com",
-      inputType: "email",
-      inputMode: "email",
-      autocomplete: "email"
-    },
-    {
       id: "telegram",
       label: "Telegram",
       contactLabel: "Telegram для доставки",
@@ -86,22 +78,13 @@ const CONFIG = {
       autocomplete: "off"
     },
     {
-      id: "instagram",
-      label: "Instagram Direct",
-      contactLabel: "Instagram Direct",
-      placeholder: "@username в Instagram (для відправки в Direct)",
-      inputType: "text",
-      inputMode: "text",
-      autocomplete: "off"
-    },
-    {
-      id: "viber",
-      label: "Viber",
-      contactLabel: "Viber для доставки",
-      placeholder: "Номер телефону для Viber",
-      inputType: "tel",
-      inputMode: "tel",
-      autocomplete: "tel"
+      id: "email",
+      label: "Email",
+      contactLabel: "Email отримувача або покупця",
+      placeholder: "name@example.com",
+      inputType: "email",
+      inputMode: "email",
+      autocomplete: "email"
     },
     {
       id: "envelope",
@@ -138,14 +121,11 @@ const CONFIG = {
     senderName: "",
     clientPhone: "",
     clientTelegram: "",
-    clientViber: "",
     wish: CONFIG.wishPresets[0],
     deliveryId: CONFIG.deliveryMethods[0].id,
     deliveryContacts: {
       email: "",
       telegram: "",
-      instagram: "",
-      viber: "",
       envelope: ""
     },
     issueDate: formatToday(),
@@ -176,7 +156,6 @@ const CONFIG = {
     wishInput: document.getElementById("wish-input"),
     clientPhoneInput: document.getElementById("client-phone-input"),
     clientTgInput: document.getElementById("client-tg-input"),
-    clientViberInput: document.getElementById("client-viber-input"),
     deliverySelect: document.getElementById("delivery-select"),
     deliveryContactBlock: document.getElementById("delivery-contact-block"),
     deliveryContactLabel: document.getElementById("delivery-contact-label"),
@@ -204,26 +183,19 @@ const CONFIG = {
     envSumPackage: document.getElementById("env-sum-package"),
     envSumBonus: document.getElementById("env-sum-bonus"),
     envSumWish: document.getElementById("env-sum-wish"),
+    envSumOrderCode: document.getElementById("env-sum-order-code"),
     envSumSerial: document.getElementById("env-sum-serial"),
 
     paymentChoiceBox: document.getElementById("payment-choice-box"),
     paymentStatusPill: document.getElementById("payment-status-pill"),
     paymentGateNote: document.getElementById("payment-gate-note"),
-    paymentChoiceButtons: document.getElementById("payment-choice-buttons"),
-    payOnlineBtn: document.getElementById("pay-online-btn"),
-    payOnlineText: document.getElementById("pay-online-text"),
-    payCashBtn: document.getElementById("pay-cash-btn"),
-    payCashText: document.getElementById("pay-cash-text"),
-    orderFinishBtn: document.getElementById("order-finish-btn"),
-    orderFinishText: document.getElementById("order-finish-text"),
+    paymentOrderCode: document.getElementById("payment-order-code"),
+    botPayLink: document.getElementById("bot-pay-link"),
+    botPayText: document.getElementById("bot-pay-text"),
     eDeliveryStatus: document.getElementById("e-delivery-status"),
 
     adminOverlayBox: document.getElementById("admin-overlay-box"),
     adminOrderIdTag: document.getElementById("admin-order-id-tag"),
-    adminApproveBtn: document.getElementById("admin-approve-btn"),
-    adminApproveText: document.getElementById("admin-approve-text"),
-    adminDispatchImageBtn: document.getElementById("admin-dispatch-image-btn"),
-    adminDispatchImageText: document.getElementById("admin-dispatch-image-text"),
     overlayPrintBtn: document.getElementById("overlay-print-btn"),
     overlayPngBtn: document.getElementById("overlay-png-btn"),
     overlayCopyCleanBtn: document.getElementById("overlay-copy-clean-btn"),
@@ -317,16 +289,13 @@ const CONFIG = {
   }
 
   function getActiveDeliveryContact() {
-    if (state.deliveryId === "email" || state.deliveryId === "instagram") {
-      return (state.deliveryContacts[state.deliveryId] || "").trim();
+    if (state.deliveryId === "email") {
+      return (state.deliveryContacts.email || "").trim();
     }
     if (state.deliveryId === "telegram") {
       return (state.clientTelegram || state.clientPhone || "").trim();
     }
-    if (state.deliveryId === "viber") {
-      return (state.clientViber || state.clientPhone || "").trim();
-    }
-    return (state.clientPhone || state.clientTelegram || state.clientViber || "").trim();
+    return (state.clientPhone || state.clientTelegram || "").trim();
   }
 
   function isElectronicChannel(deliveryId) {
@@ -348,7 +317,6 @@ const CONFIG = {
       state.wish.trim().toLowerCase(),
       state.clientPhone.trim().toLowerCase(),
       state.clientTelegram.trim().toLowerCase(),
-      state.clientViber.trim().toLowerCase(),
       state.deliveryId,
       getActiveDeliveryContact().toLowerCase()
     ].join("|");
@@ -455,7 +423,7 @@ const CONFIG = {
       const cols = [
         "orderId", "serial", "issueDate", "createdAt", "packageTitle", "price", "bonus",
         "recipient", "sender", "wish", "certificateType",
-        "clientPhone", "clientTelegram", "clientViber",
+        "clientPhone", "clientTelegram",
         "deliveryChannel", "deliveryLabel", "deliveryContact",
         "paymentMethod", "paymentStatus", "paidAt", "adminApproved", "approvedAt",
         "deliveryStatus", "sentAt", "adminRoute"
@@ -492,16 +460,15 @@ const CONFIG = {
   }
 
   function formatPaymentLabel(status) {
-    if (status === "paid") return "Онлайн · Оплачено ✓";
-    if (status === "cash_pending") return "Готівкою · Очікує зв'язку";
-    return "Очікує вибору оплати";
+    if (status === "paid") return "Підтверджено адміном ✓";
+    if (status === "awaiting_receipt") return "Перехід у бот · Очікує чек";
+    return "Очікує оплати в боті";
   }
 
   function formatDeliveryStatusLabel(status) {
     if (status === "sent") return "Картинку відправлено ✓";
     if (status === "approved_ready_to_send") return "Дозволено до відправки ✓";
-    if (status === "awaiting_admin_approval") return "Очікує підтвердження адміна";
-    if (status === "cash_callback_requested") return "Заявка на зв'язок (готівка)";
+    if (status === "awaiting_admin_approval") return "Очікує перевірки чека в боті";
     if (status === "preparing") return "У підготовці (конверт)";
     return "Очікує оплати";
   }
@@ -621,7 +588,7 @@ const CONFIG = {
     return lines.join("\n");
   }
 
-  // Internal Admin Order Payload (keeps ID, serial, date, price, client Phone/TG/Viber & channel for admin ONLY!)
+  // Internal Admin Order Payload (keeps ID, serial, date, price, client Phone/TG & channel for admin ONLY!)
   function buildAdminRequestMessage() {
     const pkg = getActivePackage();
     const delivery = getActiveDelivery();
@@ -630,13 +597,8 @@ const CONFIG = {
     const order = state.activeOrder;
     const payStatus = order
       ? formatPaymentLabel(order.paymentStatus)
-      : "Очікує вибору оплати";
+      : "Очікує оплати в боті";
     const certTypeLabel = isElectronicChannel(delivery.id) ? "Електронний" : "У фірмовому конверті";
-    const approvalStatus = order && order.adminApproved ? "Підтверджено ✓" : "Потребує підтвердження";
-
-    const payMethodLabel = order && order.paymentMethod === "cash"
-      ? "Оплата готівкою (зв'язатися з клієнтом)"
-      : (order && order.paymentMethod === "online" ? "Оплата онлайн" : "Ще не обрано");
 
     const adminLines = [
       "",
@@ -648,17 +610,19 @@ const CONFIG = {
       `Канал отримання: ${delivery.label}`,
       `Телефон клієнта: ${state.clientPhone.trim() || "не вказано"}`,
       `Telegram клієнта: ${state.clientTelegram.trim() || "не вказано"}`,
-      `Viber клієнта: ${state.clientViber.trim() || "не вказано"}`,
       `Контакт доставки: ${contactVal || "не вказано"}`,
-      `Спосіб оплати: ${payMethodLabel}`,
       `Статус оплати: ${payStatus}`
     ];
 
-    if (isElectronicChannel(delivery.id)) {
-      adminLines.push(`Підтвердження відправки картинки: ${approvalStatus}`);
-    }
-
     return `${cleanCert}${adminLines.join("\n")}`;
+  }
+
+  function buildBotStartUrl(orderCode) {
+    const botUser = (CONFIG.botUsername || "dappers_certificates_bot").replace(/^@/, "");
+    const code = String(orderCode || "").trim();
+    return code
+      ? `https://t.me/${botUser}?start=${encodeURIComponent(code)}`
+      : `https://t.me/${botUser}`;
   }
 
   function buildAdminTelegramUrl(message) {
@@ -858,7 +822,7 @@ const CONFIG = {
 
   function syncDeliveryContactField() {
     const method = getActiveDelivery();
-    const needsExtraField = method.id === "email" || method.id === "instagram";
+    const needsExtraField = method.id === "email";
     if (els.deliveryContactBlock) {
       els.deliveryContactBlock.hidden = !needsExtraField;
     }
@@ -913,18 +877,17 @@ const CONFIG = {
       certificateType: electronic ? "electronic" : "envelope",
       clientPhone: state.clientPhone.trim(),
       clientTelegram: state.clientTelegram.trim(),
-      clientViber: state.clientViber.trim(),
       deliveryChannel: delivery.id,
       deliveryLabel: delivery.label,
       deliveryContact: getActiveDeliveryContact(),
-      paymentMethod: null,
-      paymentStatus: "unselected",
+      paymentMethod: "telegram_bot",
+      paymentStatus: "pending",
       paidAt: null,
       adminApproved: false,
       approvedAt: null,
-      deliveryStatus: electronic ? "awaiting_payment" : "preparing",
+      deliveryStatus: "awaiting_payment",
       sentAt: null,
-      adminRoute: `@${CONFIG.contactValue}`
+      adminRoute: `@${CONFIG.botUsername || CONFIG.contactValue}`
     };
 
     state.activeOrder = CertificateRegistry.upsert(record, "order.created");
@@ -934,90 +897,43 @@ const CONFIG = {
 
   function updatePaymentAndDeliveryUI() {
     const pkg = getActivePackage();
-    const delivery = getActiveDelivery();
-    const electronic = isElectronicChannel(delivery.id);
     const order = state.activeOrder;
-    const isPaid = Boolean(order && order.paymentStatus === "paid");
-    const isCash = Boolean(order && order.paymentMethod === "cash");
-    const isApproved = Boolean(order && order.adminApproved === true);
-    const isSent = Boolean(order && order.deliveryStatus === "sent");
-    const hasChosenPayment = isPaid || isCash;
-    const canDispatchImage = CertificateRegistry.canSendElectronicImage(order);
+    const orderCode = order ? order.orderId : "";
+    const isAwaitingReceipt = Boolean(order && order.paymentStatus === "awaiting_receipt");
     const adminMessage = buildAdminRequestMessage();
     const adminTgUrl = buildAdminTelegramUrl(adminMessage);
+    const botStartUrl = buildBotStartUrl(orderCode);
 
     if (els.paymentStatusPill) {
-      if (isSent) {
-        els.paymentStatusPill.textContent = "Надіслано ✓";
-      } else if (isPaid) {
-        els.paymentStatusPill.textContent = "Оплату підтверджено ✓";
-      } else if (isCash) {
-        els.paymentStatusPill.textContent = "Оформлено ✓";
-      } else {
-        els.paymentStatusPill.textContent = "Очікує вибору";
-      }
-      els.paymentStatusPill.classList.toggle("is-paid", isPaid || isCash || isSent);
-      els.paymentStatusPill.classList.toggle("is-pending", !hasChosenPayment && !isSent);
+      els.paymentStatusPill.textContent = isAwaitingReceipt ? "Очікує чек у боті" : "Очікує оплати";
+      els.paymentStatusPill.classList.remove("is-paid");
+      els.paymentStatusPill.classList.add("is-pending");
     }
 
     if (els.paymentGateNote) {
-      if (isSent) {
-        els.paymentGateNote.textContent = `Сертифікат підтверджено та підготовлено до отримання у ${delivery.label}.`;
-      } else if (isPaid) {
-        els.paymentGateNote.textContent = electronic
-          ? `Дякуємо за онлайн-оплату! Після фінальної перевірки сертифікат буде надіслано у ${delivery.label}.`
-          : `Дякуємо за онлайн-оплату! Ми підготуємо ваш сертифікат у фірмовому конверті THE DAPPERS і зв'яжемося для зручного отримання.`;
-      } else if (isCash) {
-        els.paymentGateNote.textContent = `Дякуємо! Ми зв'яжемося з вами найближчим часом, щоб узгодити оплату готівкою та зручне отримання сертифіката.`;
-      } else {
-        els.paymentGateNote.textContent = `Оберіть зручний спосіб оплати — онлайн (${pkg.price}) або готівкою при отриманні.`;
-      }
+      els.paymentGateNote.textContent = isAwaitingReceipt
+        ? `Надішліть фото або PDF чека в Telegram-боті за кодом ${orderCode}. Після перевірки адміністратором сертифікат буде підтверджено.`
+        : `Перейдіть у Telegram-бот, щоб отримати реквізити на оплату (${pkg.price}) та надіслати фото або PDF чека.`;
     }
 
-    if (els.paymentChoiceButtons) {
-      els.paymentChoiceButtons.hidden = hasChosenPayment;
+    if (els.paymentOrderCode) {
+      els.paymentOrderCode.textContent = orderCode || "—";
     }
 
-    if (els.payOnlineText) {
-      els.payOnlineText.textContent = `Оплатити онлайн · ${pkg.price}`;
+    if (els.botPayLink) {
+      els.botPayLink.href = botStartUrl;
     }
 
-    if (els.payCashText) {
-      els.payCashText.textContent = "Оплата готівкою";
-    }
-
-    if (els.orderFinishBtn && els.orderFinishText) {
-      els.orderFinishBtn.hidden = !hasChosenPayment;
-      els.orderFinishBtn.href = adminTgUrl;
-      els.orderFinishText.textContent = "Завершити оформлення";
+    if (els.botPayText) {
+      els.botPayText.textContent = `Перейти в Telegram-бот · ${pkg.price}`;
     }
 
     if (els.eDeliveryStatus) {
-      els.eDeliveryStatus.hidden = !isSent;
-      if (isSent) {
-        els.eDeliveryStatus.textContent = `Картинку сертифіката дозволено та передано (${delivery.label}) ✓`;
-      }
+      els.eDeliveryStatus.hidden = true;
     }
 
-    // Admin-only approval & gated image dispatch controls
     if (els.adminOrderIdTag) {
-      els.adminOrderIdTag.textContent = order ? order.orderId : "PDF / PNG / TG";
-    }
-    if (els.adminApproveBtn && els.adminApproveText) {
-      els.adminApproveBtn.hidden = !electronic || !order;
-      els.adminApproveBtn.disabled = !isPaid || isApproved;
-      els.adminApproveText.textContent = !isPaid
-        ? "Спочатку очікується онлайн-оплата клієнта"
-        : (isApproved ? "Оплату та видачу підтверджено адміном ✓" : "Підтвердити оплату та дозволити відправку картинки");
-    }
-    if (els.adminDispatchImageBtn && els.adminDispatchImageText) {
-      els.adminDispatchImageBtn.hidden = !electronic || !order;
-      els.adminDispatchImageBtn.disabled = !canDispatchImage;
-      els.adminDispatchImageText.textContent = isSent
-        ? `Картинку відправлено (${delivery.label}) ✓`
-        : (canDispatchImage
-          ? `Відправити картинку сертифіката (${delivery.label}) ✓`
-          : "Відправка картинки заблокована (потрібна оплата + підтвердження адміна)");
+      els.adminOrderIdTag.textContent = orderCode || "PDF / PNG / TG";
     }
 
     if (els.overlayAdminSendLink) {
@@ -1031,96 +947,24 @@ const CONFIG = {
     }
   }
 
-  function handleOnlinePaymentConfirm() {
+  function handleBotPaymentOpen() {
     if (!state.activeOrder) {
       createOrUpdateActiveOrder();
     }
-    // Idempotent guard: never duplicate online payment confirmation
-    if (state.activeOrder.paymentStatus === "paid") return;
+    if (!state.activeOrder) return;
 
-    const gateway = (CONFIG.paymentGatewayUrl || "").trim();
-    if (gateway && typeof window !== "undefined" && typeof window.open === "function") {
-      const sep = gateway.includes("?") ? "&" : "?";
-      window.open(
-        `${gateway}${sep}orderId=${encodeURIComponent(state.activeOrder.orderId)}&serial=${encodeURIComponent(state.serial)}`,
-        "_blank",
-        "noopener,noreferrer"
-      );
+    // Never mark order as paid on client side — only mark awaiting receipt in bot
+    if (state.activeOrder.paymentStatus !== "awaiting_receipt") {
+      state.activeOrder = CertificateRegistry.update(
+        state.activeOrder.orderId,
+        {
+          paymentMethod: "telegram_bot",
+          paymentStatus: "awaiting_receipt",
+          deliveryStatus: "awaiting_admin_approval"
+        },
+        "order.bot_opened"
+      ) || state.activeOrder;
     }
-
-    const electronic = isElectronicChannel(state.activeOrder.deliveryChannel);
-    state.activeOrder = CertificateRegistry.update(
-      state.activeOrder.orderId,
-      {
-        paymentMethod: "online",
-        paymentStatus: "paid",
-        paidAt: new Date().toISOString(),
-        adminApproved: false,
-        deliveryStatus: electronic ? "awaiting_admin_approval" : "preparing"
-      },
-      "order.paid"
-    ) || state.activeOrder;
-
-    renderAdminRegistry();
-    updatePaymentAndDeliveryUI();
-  }
-
-  function handleCashPaymentConfirm() {
-    if (!state.activeOrder) {
-      createOrUpdateActiveOrder();
-    }
-    // Idempotent guard: never overwrite an already paid online order or duplicate cash selection
-    if (state.activeOrder.paymentStatus === "paid" || state.activeOrder.paymentMethod === "cash") return;
-
-    state.activeOrder = CertificateRegistry.update(
-      state.activeOrder.orderId,
-      {
-        paymentMethod: "cash",
-        paymentStatus: "cash_pending",
-        adminApproved: false,
-        deliveryStatus: "cash_callback_requested"
-      },
-      "order.cash_selected"
-    ) || state.activeOrder;
-
-    renderAdminRegistry();
-    updatePaymentAndDeliveryUI();
-  }
-
-  function handleAdminApproveElectronic() {
-    if (!state.activeOrder || state.activeOrder.certificateType !== "electronic") return;
-    // Hard gate: administrator can only approve after online payment succeeded
-    if (state.activeOrder.paymentStatus !== "paid") return;
-    if (state.activeOrder.adminApproved === true) return;
-
-    state.activeOrder = CertificateRegistry.update(
-      state.activeOrder.orderId,
-      {
-        adminApproved: true,
-        approvedAt: new Date().toISOString(),
-        deliveryStatus: "approved_ready_to_send"
-      },
-      "order.admin_approved"
-    ) || state.activeOrder;
-
-    renderAdminRegistry();
-    updatePaymentAndDeliveryUI();
-  }
-
-  function handleAdminDispatchElectronicImage() {
-    // Hard dual-gate: NEVER dispatch electronic certificate image without BOTH online payment AND admin approval!
-    if (!CertificateRegistry.canSendElectronicImage(state.activeOrder)) return;
-
-    exportCertificatePng();
-
-    state.activeOrder = CertificateRegistry.update(
-      state.activeOrder.orderId,
-      {
-        deliveryStatus: "sent",
-        sentAt: new Date().toISOString()
-      },
-      "order.dispatched"
-    ) || state.activeOrder;
 
     renderAdminRegistry();
     updatePaymentAndDeliveryUI();
@@ -1151,6 +995,9 @@ const CONFIG = {
     els.envSumPackage.textContent = pkg.title;
     if (els.envSumBonus) els.envSumBonus.textContent = state.bonus;
     els.envSumWish.textContent = cleanWish || "—";
+    if (els.envSumOrderCode) {
+      els.envSumOrderCode.textContent = state.activeOrder ? state.activeOrder.orderId : "—";
+    }
     if (els.envSumSerial) els.envSumSerial.textContent = `${state.issueDate} · ${state.serial}`;
 
     updatePaymentAndDeliveryUI();
@@ -1929,13 +1776,6 @@ const CONFIG = {
       });
     }
 
-    if (els.clientViberInput) {
-      els.clientViberInput.addEventListener("input", (event) => {
-        state.clientViber = event.target.value;
-        updateOverlayContent();
-      });
-    }
-
     if (els.deliverySelect) {
       els.deliverySelect.addEventListener("change", (event) => {
         state.deliveryId = event.target.value;
@@ -1957,10 +1797,7 @@ const CONFIG = {
     if (els.overlayPngBtn) els.overlayPngBtn.addEventListener("click", exportCertificatePng);
     if (els.overlayCopyCleanBtn) els.overlayCopyCleanBtn.addEventListener("click", copyCleanCertificateText);
 
-    if (els.payOnlineBtn) els.payOnlineBtn.addEventListener("click", handleOnlinePaymentConfirm);
-    if (els.payCashBtn) els.payCashBtn.addEventListener("click", handleCashPaymentConfirm);
-    if (els.adminApproveBtn) els.adminApproveBtn.addEventListener("click", handleAdminApproveElectronic);
-    if (els.adminDispatchImageBtn) els.adminDispatchImageBtn.addEventListener("click", handleAdminDispatchElectronicImage);
+    if (els.botPayLink) els.botPayLink.addEventListener("click", handleBotPaymentOpen);
 
     if (els.registryExportCsvBtn) {
       els.registryExportCsvBtn.addEventListener("click", () => {
